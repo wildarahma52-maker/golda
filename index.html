@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wilda Rahma | Portfolio</title>
+  <title>Wilda Rahma | Beranda</title>
   <link rel="icon" type="image/png" href="sehat-ai-logo.png?v=2">
 
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
   
   <!-- Font Awesome untuk ikon -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -15,8 +16,6 @@
   <!-- Font -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Leaflet CSS untuk Peta -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
   <style>
     body {
@@ -290,7 +289,7 @@ body.dark .mobile-menu {
 header { z-index: 50; }
 
 /* Support for iPhone Notch */
-header {
+header.fixed {
   padding-top: env(safe-area-inset-top);
 }
 
@@ -425,43 +424,586 @@ button, input, select, textarea { font: inherit; }
   #contact .contact-button { width: 100%; }
 }
 
-#home {
-  isolation: isolate;
-  background-color: #e8f5e8;
-}
-
-#home::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(135deg, rgba(253, 246, 236, .72), rgba(232, 245, 232, .68));
-  pointer-events: none;
-}
-
-#home .hero-background-video {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-body.dark #home { background-color: #0f172a; }
-body.dark #home::before {
-  background: linear-gradient(135deg, rgba(30, 41, 59, .72), rgba(15, 23, 42, .68));
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+  /* Layout refinements: retain the existing palette, content, and interactions. */
+  header.fixed {
+    top: 1rem;
+    left: 1.25rem;
+    width: calc(100% - 2.5rem);
+    border: 1px solid rgba(16, 185, 129, 0.16);
+    border-radius: 1.5rem;
+    overflow: visible;
+  }
+
+  header > .max-w-7xl {
+    position: relative;
+  }
+
+  header > .max-w-7xl > .flex {
+    min-height: 4.75rem;
+    height: auto;
+  }
+
+  #modeToggle {
+    position: fixed;
+    z-index: 51;
+    top: 1.7rem;
+    right: max(2.5rem, calc((100vw - 80rem) / 2 + 2.5rem));
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.65rem;
+    display: grid;
+    place-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    header nav.hidden.md\:flex {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      gap: clamp(0.65rem, 1.1vw, 1.15rem);
+      white-space: nowrap;
+    }
+
+    header nav.hidden.md\:flex a {
+      font-size: 0.86rem;
+    }
+  }
+
+  section:not(#home) {
+    padding-top: clamp(4rem, 7vw, 6.5rem);
+    padding-bottom: clamp(4rem, 7vw, 6.5rem);
+    scroll-margin-top: 7rem;
+  }
+
+  #home {
+    min-height: min(52rem, 100svh);
+    padding-top: 7rem;
+    padding-bottom: 4rem;
+  }
+
+  #home > .max-w-6xl {
+    max-width: 76rem;
+  }
+
+  #home .grid {
+    column-gap: clamp(2.5rem, 7vw, 7rem);
+  }
+
+  #home h1 {
+    font-size: clamp(2.7rem, 5vw, 4.4rem);
+    line-height: 1.08;
+  }
+
+  #home .grid > div:last-child > .relative > .relative.z-10 {
+    width: clamp(18rem, 34vw, 25rem);
+    height: clamp(18rem, 34vw, 25rem);
+  }
+
+  #about .max-w-6xl,
+  #story .max-w-6xl,
+  #skills .max-w-6xl,
+  #biodata .max-w-6xl,
+  #portfolio .max-w-6xl,
+  #contact .max-w-6xl {
+    width: min(100%, 76rem);
+  }
+
+  #about .max-w-6xl {
+    gap: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .gallery-stage,
+  .gallery-controls {
+    max-width: 860px;
+    width: 100%;
+  }
+
+  .gallery-stage {
+    border-radius: 2rem;
+  }
+
+  #portfolioGrid {
+    align-items: stretch;
+  }
+
+  #portfolioGrid > .group > .relative {
+    height: clamp(14rem, 23vw, 18rem);
+    flex-basis: clamp(14rem, 23vw, 18rem);
+  }
+
+  #portfolioGrid > .group > .p-8 {
+    min-height: 0;
+    padding: clamp(1.25rem, 2.2vw, 2rem);
+  }
+
+  #lokasi .max-w-7xl {
+    width: min(100%, 76rem);
+  }
+
+  #lokasi .grid > div:first-child {
+    border-radius: 2rem;
+  }
+
+  #contact .max-w-6xl > .grid {
+    align-items: start;
+  }
+
+  #contact .max-w-6xl > .grid > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  #contact .max-w-6xl > .grid > div:first-child > .mt-10 {
+    margin-top: 0;
+  }
+
+  footer .max-w-6xl {
+    width: min(100%, 76rem);
+  }
+
+  @media (max-width: 1023px) {
+    header.fixed {
+      top: 0.75rem;
+      left: 0.75rem;
+      width: calc(100% - 1.5rem);
+    }
+
+    header nav.hidden.md\:flex {
+      display: none !important;
+    }
+
+    #mobile-menu-btn {
+      display: flex !important;
+      margin-left: auto;
+      margin-right: 0 !important;
+    }
+
+    #modeToggle {
+      top: 1.45rem;
+      right: 4.5rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    header.fixed {
+      top: 0.5rem;
+      left: 0.5rem;
+      width: calc(100% - 1rem);
+      border-radius: 1.25rem;
+    }
+
+    header > .max-w-7xl {
+      padding-left: 0.75rem;
+      padding-right: 0.5rem;
+    }
+
+    header > .max-w-7xl > .flex {
+      min-height: 4.25rem;
+    }
+
+    #mobile-menu-btn {
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-right: 0 !important;
+    }
+
+    #modeToggle {
+      top: 1.25rem;
+      right: 4.15rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      padding: 0.55rem;
+    }
+
+    #home {
+      min-height: auto;
+      padding-top: 8rem;
+      padding-bottom: 4rem;
+    }
+
+    #home .grid {
+      gap: 3rem;
+    }
+
+    #home .grid > div:last-child > .relative > .relative.z-10 {
+      width: min(72vw, 21rem);
+      height: min(72vw, 21rem);
+    }
+
+    #home h1 {
+      font-size: clamp(2.35rem, 11vw, 3.5rem);
+    }
+
+    #home .grid-cols-3 {
+      gap: 0.75rem;
+    }
+
+    #home .grid-cols-3 p {
+      font-size: 0.72rem;
+    }
+
+    #about .max-w-6xl {
+      gap: 3.5rem;
+    }
+
+    #biodata .grid {
+      gap: 1.25rem;
+    }
+
+    #biodata .rounded-\[3\.5rem\] {
+      border-radius: 1.75rem;
+      padding: 1.5rem;
+    }
+
+    #portfolioGrid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #portfolioGrid > .group > .relative {
+      height: 15rem;
+      flex-basis: 15rem;
+    }
+
+    #contact .max-w-6xl > .grid {
+      gap: 2.5rem;
+    }
+
+    #contact .max-w-6xl > .grid > div:first-child {
+      position: static;
+    }
+
+    #contact .contact-glass,
+    #contact .contact-card,
+    #contact .social-card {
+      min-width: 0;
+    }
+
+    #contact form,
+    #contact form > div {
+      min-width: 0;
+    }
+  }
+
+  @media (max-width: 380px) {
+    #home .flex.flex-wrap.gap-4 > a {
+      width: 100%;
+      justify-content: center;
+    }
+
+    #home .grid-cols-3 h4 {
+      font-size: 1.25rem;
+    }
+
+    #contact .social-card {
+      padding: 0.75rem;
+    }
+  }
+
+  #home {
+    isolation: isolate;
+  }
+
+  #heroBackgroundVideo {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+    pointer-events: none;
+  }
+
+  #home.has-background-video #heroBackgroundVideo {
+    display: block;
+  }
+
+  #home .hero-photo-frame {
+    transition: opacity 0.3s ease;
+  }
+
+  .hero-video-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(135deg, rgba(253, 246, 236, 0.28), rgba(232, 245, 232, 0.24));
+    transition: opacity 0.35s ease;
+  }
+
+  body.dark .hero-video-overlay {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.42), rgba(15, 23, 42, 0.38));
+  }
+
+  #home.has-background-video .hero-video-overlay {
+    opacity: 1;
+    transition: none !important;
+  }
+
+  #home > .max-w-6xl {
+    position: relative;
+    z-index: 2;
+  }
+
+  @media (max-width: 767px) {
+    #heroBackgroundVideo {
+      object-position: center 32%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #home.has-background-video #heroBackgroundVideo {
+      opacity: 0;
+    }
+
+    #home.has-background-video .hero-video-overlay {
+      opacity: 1;
+    }
+  }
+
+  .personal-album-card,
+  .personal-photo-card {
+    min-width: 0;
+  }
+
+  .mobile-menu {
+    overflow-y: auto;
+  }
+
+  .personal-album-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .personal-album-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .personal-album-cover {
+    height: 15rem;
+    object-fit: cover;
+  }
+
+  .personal-gallery-masonry {
+    columns: 1;
+    column-gap: 1.25rem;
+  }
+
+  .personal-photo-card {
+    break-inside: avoid;
+    margin-bottom: 1.25rem;
+  }
+
+  .personal-photo-card:nth-child(4n + 1) img { height: 23rem; }
+  .personal-photo-card:nth-child(4n + 2) img { height: 17rem; }
+  .personal-photo-card:nth-child(4n + 3) img { height: 20rem; }
+  .personal-photo-card:nth-child(4n) img { height: 15rem; }
+
+  .personal-gallery-lightbox-image {
+    max-height: min(72vh, 52rem);
+    object-fit: contain;
+  }
+
+  @media (min-width: 640px) {
+    .personal-gallery-masonry { columns: 2; }
+  }
+
+  @media (min-width: 1024px) {
+    .personal-gallery-masonry { columns: 3; }
+  }
+
+  @media (max-width: 639px) {
+    .personal-album-cover { height: 13rem; }
+    .personal-photo-card:nth-child(n) img { height: 17rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .personal-album-card { transition: none; }
+    .personal-album-card:hover { transform: none; }
+  }
+  </style>
+
+  <style>
+    body[data-page] section { display: none !important; }
+    body[data-page="home"] #home { display: block !important; }
+    body[data-page="home"] #home-welcome,
+    body[data-page="home"] #home-highlights,
+    body[data-page="home"] #home-interests,
+    body[data-page="home"] #home-featured-projects,
+    body[data-page="home"] #home-gallery,
+    body[data-page="home"] #home-journey,
+    body[data-page="home"] #home-connect { display: block !important; }
+    body[data-page="home"] footer { display: block !important; }
+  </style>
+
+  <style>
+    body[data-page] { animation: multipage-enter 260ms ease-out both; }
+    @keyframes multipage-enter { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { body[data-page] { animation: none; } }
+  </style>
+  <style>
+    #home h1 .home-title-name {
+      display: inline-block;
+      animation: home-name-enter 0.9s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    @keyframes home-name-enter {
+      from { opacity: 0; transform: translateY(0.35em); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .home-editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(1.25rem, 3vw, 2.5rem);
+    }
+
+    .home-highlight-card,
+    .home-interest-card,
+    .home-project-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .home-highlight-card:hover,
+    .home-interest-card:hover,
+    .home-project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 44px rgba(6, 78, 59, 0.14);
+    }
+
+    .home-project-image { height: 13rem; }
+    .home-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-rows: 5.25rem;
+      gap: 0.85rem;
+    }
+
+    .home-gallery-item {
+      position: relative;
+      grid-column: span 4;
+      grid-row: span 3;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+
+    .home-gallery-item:nth-child(1) { grid-column: span 5; grid-row: span 5; }
+    .home-gallery-item:nth-child(2) { grid-column: span 4; grid-row: span 3; }
+    .home-gallery-item:nth-child(3) { grid-column: span 3; grid-row: span 4; }
+    .home-gallery-item:nth-child(4) { grid-column: span 4; grid-row: span 3; }
+
+    .home-gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .home-gallery-item:hover img { transform: scale(1.06); }
+
+    .home-journey-step {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .home-journey-step::before {
+      position: absolute;
+      content: '';
+      left: 0;
+      top: 0.35rem;
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.12);
+    }
+
+    .home-journey-step:not(:last-child)::after {
+      position: absolute;
+      content: '';
+      left: 0.34rem;
+      top: 1.2rem;
+      bottom: -1.35rem;
+      width: 2px;
+      background: rgba(16, 185, 129, 0.3);
+    }
+
+    body.home-motion-ready .home-reveal:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+
+    .home-reveal {
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .home-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 767px) {
+      .home-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 8rem;
+        gap: 0.65rem;
+      }
+
+      .home-gallery-item:nth-child(n) { grid-column: span 1; grid-row: span 2; }
+      .home-gallery-item:nth-child(1) { grid-row: span 3; }
+      .home-gallery-item:nth-child(4) { grid-column: span 2; grid-row: span 2; }
+      .home-project-image { height: 12rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #home h1 .home-title-name { animation: none; }
+      .home-highlight-card,
+      .home-interest-card,
+      .home-project-card,
+      .home-gallery-item img,
+      .home-reveal { transition: none; }
+      .home-highlight-card:hover,
+      .home-interest-card:hover,
+      .home-project-card:hover,
+      .home-gallery-item:hover img { transform: none; }
+      body.home-motion-ready .home-reveal:not(.is-visible) {
+        opacity: 1;
+        transform: none;
+      }
+    }
   </style>
 </head>
 
-<body class="relative">
+<body class="relative" data-page="home">
+<script>
+(() => {
+  const ids = [
+    'personalGallery','galleryDots','galleryPrev','galleryNext','galleryCounter','contactForm',
+    'bioName','bioBirth','bioAddress','bioEducation','cvName','cvBirth','cvAddress','cvEducation',
+    'profilePhoto','photoUpload','routeForm','startLocation','userOrigin','modalFormLocation'
+  ];
+  ids.forEach(id => {
+    if (!document.getElementById(id)) {
+      const dummy = document.createElement(id === 'profilePhoto' || id === 'photoUpload' ? 'img' : 'div');
+      dummy.id = id;
+      dummy.style.display = 'none';
+      if (id.endsWith('Form') || id === 'contactForm') dummy.setAttribute('data-page-dummy', 'true');
+      document.body.insertBefore(dummy, document.body.firstChild);
+    }
+  });
+})();
+</script>
 
 <!-- 🌸 Toggle Mode Button -->
 <button id="modeToggle" class="fixed top-6 right-6 z-50 mode-toggle p-3 rounded-2xl shadow-2xl glow-emerald">
@@ -477,9 +1019,9 @@ body.dark #home::before {
     <div class="flex justify-between items-center h-20">
       
       <!-- Logo WR -->
-      <a href="#home" class="flex items-center space-x-3 group">
+      <a href="index.html" class="flex items-center space-x-3 group">
         <div class="w-11 h-11 rounded-xl overflow-hidden border-2 border-emerald-500 glow-emerald transition-transform group-hover:scale-110">
-          <img src=""C:\Users\Admin\Downloads\3x4.png"" alt="Logo" class="w-full h-full object-cover">
+          <img src="3x4.png" alt="Logo" class="w-full h-full object-cover">
         </div>
         <div class="flex flex-col">
           <span class="font-black text-emerald-700 dark:text-emerald-400 text-lg leading-none">WILDA</span>
@@ -489,14 +1031,15 @@ body.dark #home::before {
 
       <!-- Desktop Menu (Hidden on Mobile) -->
       <nav class="hidden md:flex items-center gap-5">
-        <a href="#home" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors">Beranda</a>
-        <a href="#about" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors">Tentang</a>
-        <a href="#story" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors">Cerita</a>
-        <a href="#skills" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors">Keahlian</a>
-        <a href="#biodata" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors">Biodata</a>
-        <a href="#lokasi" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors">Lokasi</a>
-        <a href="#portfolio" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors">Portfolio</a>
-        <a href="#contact" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors">Kontak</a>
+        <a href="index.html" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors text-emerald-700 dark:text-emerald-300 border-b-2 border-emerald-500" aria-current="page">Beranda</a>
+        <a href="about.html" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors" aria-current="false">Tentang</a>
+        <a href="story.html" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors" aria-current="false">Cerita</a>
+        
+        <a href="skills.html" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors" aria-current="false">Keahlian</a>
+        <a href="biodata.html" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors" aria-current="false">Biodata</a>
+        <a href="lokasi.html" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors" aria-current="false">Lokasi</a>
+        <a href="portfolio.html" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors" aria-current="false">Portfolio</a>
+        <a href="contact.html" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors" aria-current="false">Kontak</a>
       </nav>
 
       <!-- Mobile Menu Button -->
@@ -516,28 +1059,29 @@ body.dark #home::before {
     </div>
     
     <nav class="flex flex-col space-y-6">
-      <a href="#home" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200">
+      <a href="index.html" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200 text-emerald-700 dark:text-emerald-300" aria-current="page">
         <i class="fas fa-home w-8 text-emerald-500"></i> <span>Beranda</span>
       </a>
-      <a href="#about" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200">
+      <a href="about.html" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200" aria-current="false">
         <i class="fas fa-user w-8 text-emerald-500"></i> <span>Tentang</span>
       </a>
-      <a href="#story" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200">
+      <a href="story.html" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200" aria-current="false">
         <i class="fas fa-images w-8 text-emerald-500"></i> <span>Cerita Saya</span>
       </a>
-      <a href="#skills" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200">
+      
+      <a href="skills.html" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200" aria-current="false">
         <i class="fas fa-code w-8 text-emerald-500"></i> <span>Keahlian</span>
       </a>
-      <a href="#biodata" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200">
+      <a href="biodata.html" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200" aria-current="false">
         <i class="fas fa-id-card w-8 text-emerald-500"></i> <span>Biodata</span>
       </a>
-      <a href="#lokasi" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200">
+      <a href="lokasi.html" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200" aria-current="false">
         <i class="fas fa-location-dot w-8 text-emerald-500"></i> <span>Lokasi</span>
       </a>
-      <a href="#portfolio" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200">
+      <a href="portfolio.html" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200" aria-current="false">
         <i class="fas fa-briefcase w-8 text-emerald-500"></i> <span>Portfolio</span>
       </a>
-      <a href="#contact" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200">
+      <a href="contact.html" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200" aria-current="false">
         <i class="fas fa-envelope w-8 text-emerald-500"></i> <span>Kontak</span>
       </a>
     </nav>
@@ -554,12 +1098,13 @@ body.dark #home::before {
 
 <!-- 🌿 HERO / HOME SECTION -->
 <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
-  <video class="hero-background-video" src="hero-background.mp4" autoplay muted loop playsinline preload="metadata" poster="https://i.pinimg.com/736x/7c/8f/08/7c8f0867971a9d005771844d73f69102.jpg" aria-hidden="true" tabindex="-1"></video>
+  <video id="heroBackgroundVideo" src="hero-background.mp4" autoplay muted loop playsinline preload="none" poster="3x4.png" aria-hidden="true" tabindex="-1"></video>
+  <div class="hero-video-overlay" aria-hidden="true"></div>
   <!-- Elemen Dekoratif Background -->
   <div class="absolute top-20 left-10 w-64 h-64 bg-emerald-200/30 dark:bg-emerald-900/20 rounded-full blur-3xl animate-pulse"></div>
   <div class="absolute bottom-10 right-10 w-80 h-80 bg-emerald-300/20 dark:bg-emerald-800/10 rounded-full blur-3xl animate-bounce" style="animation-duration: 10s;"></div>
 
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
     <div class="grid lg:grid-cols-2 gap-12 items-center">
       
       <!-- Konten Teks -->
@@ -573,7 +1118,7 @@ body.dark #home::before {
         </div>
 
         <h1 class="text-4xl lg:text-4xl font-black text-gray-900 dark:text-white leading-tight mb-6">
-          Hi, I'm <span class="text-emerald-600 dark:text-emerald-400">Wilda Rahma</span>
+          Hi, I'm <span class="home-title-name text-emerald-600 dark:text-emerald-400">Wilda Rahma</span>
           <span class="inline-block animate-bounce">🌸</span>
         </h1>
 
@@ -582,12 +1127,15 @@ body.dark #home::before {
         </p>
 
         <div class="flex flex-wrap gap-4">
-          <a href="#contact" class="px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-bold transition-all shadow-lg glow-emerald hover:scale-105 flex items-center">
+          <a href="contact.html" class="px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-bold transition-all shadow-lg glow-emerald hover:scale-105 flex items-center">
             Let's Talk <i class="fas fa-paper-plane ml-2 text-sm"></i>
           </a>
-          <a href="#portfolio" class="px-8 py-4 bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 border-2 border-emerald-600 dark:border-emerald-500 rounded-2xl font-bold transition-all hover:bg-emerald-50 dark:hover:bg-slate-700">
-            View Work
+          <a href="portfolio.html" class="px-8 py-4 bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 border-2 border-emerald-600 dark:border-emerald-500 rounded-2xl font-bold transition-all hover:bg-emerald-50 dark:hover:bg-slate-700">
+            Explore My Portfolio
           </a>
+          <button type="button" id="heroVideoSettings" aria-label="Atur video background Hero" title="Atur video background Hero" class="px-5 py-4 bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 border-2 border-emerald-200 dark:border-slate-600 rounded-2xl font-bold transition-all hover:bg-emerald-50 dark:hover:bg-slate-700">
+            <i class="fas fa-video mr-2" aria-hidden="true"></i>Video Background
+          </button>
         </div>
 
         <!-- Statistik Singkat -->
@@ -611,8 +1159,8 @@ body.dark #home::before {
       <div class="order-1 lg:order-2 flex justify-center items-center fade-in-up" style="animation-delay: 0.3s;">
         <div class="relative">
           <!-- Frame Foto Hero -->
-          <div class="relative z-10 w-72 h-72 md:w-96 md:h-96 rounded-[3rem] overflow-hidden border-8 border-white dark:border-slate-800 shadow-2xl rotate-3 float">
-            <img src="https://i.pinimg.com/736x/7c/8f/08/7c8f0867971a9d005771844d73f69102.jpg" alt="Wilda Rahma" class="w-full h-full object-cover">
+          <div class="hero-photo-frame relative z-10 w-72 h-72 md:w-96 md:h-96 rounded-[3rem] overflow-hidden border-8 border-white dark:border-slate-800 shadow-2xl rotate-3 float">
+            <img src="3x4.png" alt="Wilda Rahma" class="w-full h-full object-cover">
           </div>
           
           <!-- Elemen Melayang -->
@@ -631,6 +1179,218 @@ body.dark #home::before {
     </div>
   </div>
 </section>
+
+<section id="home-welcome" class="py-20 md:py-28 px-4 bg-white dark:bg-slate-800 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto home-editorial-grid items-center">
+    <div class="col-span-12 lg:col-span-5 home-reveal">
+      <div class="relative max-w-md mx-auto lg:mx-0">
+        <div class="absolute -inset-4 rounded-[3rem] bg-gradient-to-br from-emerald-300/40 to-pink-300/35 blur-2xl"></div>
+        <img src="https://i.pinimg.com/736x/5e/17/08/5e17087c3c06eeb40baa5052c11e1036.jpg" alt="Wilda Rahma" loading="lazy" class="relative w-full h-[25rem] md:h-[32rem] object-cover rounded-[2.5rem] border-8 border-white dark:border-slate-700 shadow-2xl">
+        <div class="absolute -bottom-5 right-4 md:-right-5 rounded-2xl bg-white/90 dark:bg-slate-700/95 px-5 py-4 shadow-xl border border-emerald-100 dark:border-slate-600">
+          <p class="text-xs font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-300">Based in</p>
+          <p class="font-bold text-gray-900 dark:text-white mt-1">Sigli, Aceh</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-span-12 lg:col-span-7 home-reveal">
+      <p class="text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-[0.22em] mb-4">Welcome to My World</p>
+      <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white leading-tight">Technology, creativity, and stories that feel personal.</h2>
+      <p class="text-lg md:text-xl text-gray-600 dark:text-slate-300 leading-relaxed mt-6">Saya Wilda Rahma, mahasiswi Teknik Informatika yang tertarik pada Web Development, UI/UX, fotografi, dan kreativitas. Saya senang menggabungkan teknologi dan ide visual untuk membangun pengalaman digital yang fungsional sekaligus menyenangkan.</p>
+      <a href="about.html" class="inline-flex items-center gap-3 mt-8 px-7 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg transition-all hover:-translate-y-1">
+        Read My Story <i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="home-highlights" class="py-16 md:py-20 px-4 bg-emerald-50/70 dark:bg-slate-900/60">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-9 home-reveal">
+      <div>
+        <p class="text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-[0.2em] mb-2">My Highlights</p>
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 dark:text-white">Small milestones, steady progress.</h2>
+      </div>
+      <a href="story.html" class="text-sm font-bold text-emerald-700 dark:text-emerald-300 hover:underline">Discover my journey <i class="fas fa-arrow-right ml-1" aria-hidden="true"></i></a>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-4 md:gap-6">
+      <article class="home-highlight-card home-reveal rounded-3xl bg-white dark:bg-slate-800 border border-emerald-100 dark:border-slate-700 p-7 md:p-9 shadow-md">
+        <span class="text-emerald-600 text-sm font-bold uppercase tracking-widest">Learning</span>
+        <p class="text-5xl md:text-6xl font-black text-gray-900 dark:text-white mt-4">2+</p>
+        <p class="text-gray-600 dark:text-slate-300 mt-2">Tahun Belajar</p>
+      </article>
+      <article class="home-highlight-card home-reveal rounded-3xl bg-white dark:bg-slate-800 border border-emerald-100 dark:border-slate-700 p-7 md:p-9 shadow-md" style="transition-delay: 80ms">
+        <span class="text-pink-500 text-sm font-bold uppercase tracking-widest">Building</span>
+        <p class="text-5xl md:text-6xl font-black text-gray-900 dark:text-white mt-4">3+</p>
+        <p class="text-gray-600 dark:text-slate-300 mt-2">Projek Selesai</p>
+      </article>
+      <article class="home-highlight-card home-reveal rounded-3xl bg-white dark:bg-slate-800 border border-emerald-100 dark:border-slate-700 p-7 md:p-9 shadow-md" style="transition-delay: 160ms">
+        <span class="text-emerald-600 text-sm font-bold uppercase tracking-widest">Commitment</span>
+        <p class="text-5xl md:text-6xl font-black text-gray-900 dark:text-white mt-4">100%</p>
+        <p class="text-gray-600 dark:text-slate-300 mt-2">Dedikasi</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="home-interests" class="py-20 md:py-28 px-4 bg-white dark:bg-slate-800">
+  <div class="max-w-6xl mx-auto">
+    <div class="max-w-3xl mb-10 md:mb-14 home-reveal">
+      <p class="text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-[0.2em] mb-3">What I Love</p>
+      <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white">A few things that inspire the way I create.</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+      <article class="home-interest-card home-reveal rounded-3xl p-6 md:p-7 bg-emerald-50 dark:bg-slate-700 border border-emerald-100 dark:border-slate-600">
+        <span class="grid place-items-center w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 text-emerald-600 text-2xl shadow-sm"><i class="fas fa-code" aria-hidden="true"></i></span>
+        <h3 class="text-xl font-black text-gray-900 dark:text-white mt-6">Web Development</h3>
+        <p class="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mt-3">Membangun website dan sistem yang fungsional dari ide hingga dapat digunakan.</p>
+      </article>
+      <article class="home-interest-card home-reveal rounded-3xl p-6 md:p-7 bg-pink-50 dark:bg-slate-700 border border-pink-100 dark:border-slate-600" style="transition-delay: 60ms">
+        <span class="grid place-items-center w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 text-pink-500 text-2xl shadow-sm"><i class="fas fa-pen-ruler" aria-hidden="true"></i></span>
+        <h3 class="text-xl font-black text-gray-900 dark:text-white mt-6">UI/UX Design</h3>
+        <p class="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mt-3">Merancang tampilan yang menarik, mudah dipahami, dan nyaman digunakan.</p>
+      </article>
+      <article class="home-interest-card home-reveal rounded-3xl p-6 md:p-7 bg-emerald-50 dark:bg-slate-700 border border-emerald-100 dark:border-slate-600" style="transition-delay: 120ms">
+        <span class="grid place-items-center w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 text-emerald-600 text-2xl shadow-sm"><i class="fas fa-camera-retro" aria-hidden="true"></i></span>
+        <h3 class="text-xl font-black text-gray-900 dark:text-white mt-6">Photography</h3>
+        <p class="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mt-3">Mengabadikan momen dan menemukan cerita lewat perspektif visual.</p>
+      </article>
+      <article class="home-interest-card home-reveal rounded-3xl p-6 md:p-7 bg-pink-50 dark:bg-slate-700 border border-pink-100 dark:border-slate-600" style="transition-delay: 180ms">
+        <span class="grid place-items-center w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 text-pink-500 text-2xl shadow-sm"><i class="fas fa-lightbulb" aria-hidden="true"></i></span>
+        <h3 class="text-xl font-black text-gray-900 dark:text-white mt-6">Creative Technology</h3>
+        <p class="text-sm text-gray-600 dark:text-slate-300 leading-relaxed mt-3">Memadukan teknologi dan kreativitas untuk menerjemahkan ide digital.</p>
+      </article>
+    </div>
+    <div class="mt-7 text-right home-reveal">
+      <a href="skills.html" class="font-bold text-emerald-700 dark:text-emerald-300 hover:underline">Explore my skills <i class="fas fa-arrow-right ml-1" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</section>
+
+<section id="home-featured-projects" class="py-20 md:py-28 px-4 bg-emerald-50/60 dark:bg-slate-900/60">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10 md:mb-14 home-reveal">
+      <div>
+        <p class="text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-[0.2em] mb-3">Featured Projects</p>
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white">A glimpse of what I've been building.</h2>
+      </div>
+      <a href="portfolio.html" class="inline-flex items-center gap-2 font-bold text-emerald-700 dark:text-emerald-300 hover:underline">View All Projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+      <article class="home-project-card home-reveal overflow-hidden rounded-3xl bg-white dark:bg-slate-800 border border-emerald-100 dark:border-slate-700 shadow-md">
+        <a href="https://daskiagotik2-ux.github.io/trevel/" target="_blank" rel="noopener noreferrer" class="block overflow-hidden">
+          <img src="https://i1-c.pinimg.com/1200x/af/d8/54/afd854b830730184efc2511ba46ac8d5.jpg" alt="Preview project Travel Korea" loading="lazy" class="home-project-image w-full object-cover transition-transform duration-500 hover:scale-105">
+        </a>
+        <div class="p-6">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600">Web Application</p>
+          <h3 class="text-xl font-black text-gray-900 dark:text-white mt-2">Travel Korea</h3>
+          <p class="text-sm text-gray-600 dark:text-slate-300 mt-3 leading-relaxed">Eksplorasi Korea, tanpa batas. Website travel dengan desain modern dan fitur interaktif.</p>
+        </div>
+      </article>
+      <article class="home-project-card home-reveal overflow-hidden rounded-3xl bg-white dark:bg-slate-800 border border-emerald-100 dark:border-slate-700 shadow-md" style="transition-delay: 80ms">
+        <a href="https://wildarahma52-maker.github.io/_proyekMegaAceh/" target="_blank" rel="noopener noreferrer" class="block overflow-hidden">
+          <img src="https://i1-c.pinimg.com/1200x/93/0b/ef/930befe4b46589caa831e809d6d9bb8c.jpg" alt="Preview project Perbaikan Jalan Jabal Ghafur ACEH" loading="lazy" class="home-project-image w-full object-cover transition-transform duration-500 hover:scale-105">
+        </a>
+        <div class="p-6">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600">UI/UX Design</p>
+          <h3 class="text-xl font-black text-gray-900 dark:text-white mt-2">Perbaikan Jalan Jabal Ghafur ACEH</h3>
+          <p class="text-sm text-gray-600 dark:text-slate-300 mt-3 leading-relaxed">Platform pelaporan dan monitoring infrastruktur jalan yang responsif.</p>
+        </div>
+      </article>
+      <article class="home-project-card home-reveal overflow-hidden rounded-3xl bg-white dark:bg-slate-800 border border-emerald-100 dark:border-slate-700 shadow-md md:col-span-2 lg:col-span-1" style="transition-delay: 160ms">
+        <a href="https://daskiagotik2-ux.github.io/trevel/" target="_blank" rel="noopener noreferrer" class="block overflow-hidden">
+          <img src="https://i.pinimg.com/736x/a0/bd/07/a0bd079166e18140b785b97dbf43a04d.jpg" alt="Preview project Protopolio Pribadi" loading="lazy" class="home-project-image w-full object-cover transition-transform duration-500 hover:scale-105">
+        </a>
+        <div class="p-6">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600">Portfolio Site</p>
+          <h3 class="text-xl font-black text-gray-900 dark:text-white mt-2">Protopolio Pribadi</h3>
+          <p class="text-sm text-gray-600 dark:text-slate-300 mt-3 leading-relaxed">Website portfolio pribadi dengan animasi halus dan tema garden yang elegan.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="home-gallery" class="py-20 md:py-28 px-4 bg-white dark:bg-slate-800">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16 items-center">
+      <div class="home-reveal">
+        <p class="text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-[0.2em] mb-3">My Personal Gallery</p>
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white leading-tight">Little moments, kept close.</h2>
+        <p class="text-lg text-gray-600 dark:text-slate-300 leading-relaxed mt-5">Potret, aktivitas, perjalanan, dan cerita kecil yang menjadi bagian dari perjalanan hidup saya.</p>
+        <a href="portfolio.html#personal-gallery" class="inline-flex items-center gap-3 mt-7 px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg transition-all hover:-translate-y-1">
+          Explore My Album <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+      <div class="home-gallery-grid home-reveal" aria-label="Preview foto personal">
+        <button type="button" class="home-gallery-item" data-home-photo="0" aria-label="Lihat potret Wilda Rahma">
+          <img src="3x4.png" alt="Potret Wilda Rahma" loading="lazy">
+        </button>
+        <button type="button" class="home-gallery-item" data-home-photo="1" aria-label="Lihat momen aktivitas belajar">
+          <img src="https://i.pinimg.com/736x/e6/c0/20/e6c020a521915501bea4c6d2389392f4.jpg" alt="Aktivitas belajar" loading="lazy">
+        </button>
+        <button type="button" class="home-gallery-item" data-home-photo="2" aria-label="Lihat momen pribadi">
+          <img src="https://i.pinimg.com/736x/dc/8a/4b/dc8a4b14c4d043397bb3ca817e70ce50.jpg" alt="Momen pribadi" loading="lazy">
+        </button>
+        <button type="button" class="home-gallery-item" data-home-photo="3" aria-label="Lihat workspace dan proses desain">
+          <img src="https://i.pinimg.com/736x/c4/29/36/c429364c671817d8742518d56ad6bdc5.jpg" alt="Workspace dan proses desain" loading="lazy">
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="home-journey" class="py-20 md:py-28 px-4 bg-emerald-50/60 dark:bg-slate-900/60">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid lg:grid-cols-[0.7fr_1.3fr] gap-10 lg:gap-20">
+      <div class="home-reveal">
+        <p class="text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-[0.2em] mb-3">My Journey</p>
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white leading-tight">Learning, building, and growing.</h2>
+        <p class="text-gray-600 dark:text-slate-300 leading-relaxed mt-5">Perjalanan saya dimulai dari dasar pemrograman dan terus berkembang lewat berbagai project.</p>
+        <a href="story.html" class="inline-flex items-center gap-3 mt-7 px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-800 border-2 border-emerald-600 dark:border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold hover:bg-emerald-50 dark:hover:bg-slate-700 transition-all">
+          Discover My Journey <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-x-8 gap-y-7">
+        <article class="home-journey-step home-reveal"><p class="text-xs font-black text-emerald-600 uppercase tracking-widest">01</p><h3 class="font-black text-gray-900 dark:text-white mt-1">Programming Basics</h3><p class="text-sm text-gray-600 dark:text-slate-300 mt-1">Mengenal pemrograman melalui pendidikan Teknik Informatika.</p></article>
+        <article class="home-journey-step home-reveal"><p class="text-xs font-black text-pink-500 uppercase tracking-widest">02</p><h3 class="font-black text-gray-900 dark:text-white mt-1">First Website</h3><p class="text-sm text-gray-600 dark:text-slate-300 mt-1">Mempelajari HTML dan CSS serta struktur website.</p></article>
+        <article class="home-journey-step home-reveal"><p class="text-xs font-black text-emerald-600 uppercase tracking-widest">03</p><h3 class="font-black text-gray-900 dark:text-white mt-1">Interactive Web</h3><p class="text-sm text-gray-600 dark:text-slate-300 mt-1">Mulai menggunakan JavaScript untuk interaksi website.</p></article>
+        <article class="home-journey-step home-reveal"><p class="text-xs font-black text-pink-500 uppercase tracking-widest">04</p><h3 class="font-black text-gray-900 dark:text-white mt-1">Backend & Database</h3><p class="text-sm text-gray-600 dark:text-slate-300 mt-1">Belajar PHP, MySQL, CRUD, login, dan dashboard.</p></article>
+        <article class="home-journey-step home-reveal"><p class="text-xs font-black text-emerald-600 uppercase tracking-widest">05</p><h3 class="font-black text-gray-900 dark:text-white mt-1">Building Projects</h3><p class="text-sm text-gray-600 dark:text-slate-300 mt-1">Menerapkan ide melalui portfolio, sistem, dan website UMKM.</p></article>
+        <article class="home-journey-step home-reveal"><p class="text-xs font-black text-pink-500 uppercase tracking-widest">06</p><h3 class="font-black text-gray-900 dark:text-white mt-1">Today</h3><p class="text-sm text-gray-600 dark:text-slate-300 mt-1">Terus belajar, membangun, dan mengembangkan kemampuan.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="home-connect" class="py-20 md:py-24 px-4 bg-white dark:bg-slate-800">
+  <div class="max-w-6xl mx-auto rounded-[2rem] md:rounded-[3rem] bg-emerald-800 text-white px-6 py-10 md:px-14 md:py-14 shadow-2xl relative overflow-hidden">
+    <div class="absolute -right-10 -top-16 text-[12rem] opacity-10 pointer-events-none">🌸</div>
+    <div class="relative z-10 grid lg:grid-cols-[1fr_auto] gap-8 items-center">
+      <div class="home-reveal">
+        <p class="text-emerald-200 font-bold uppercase tracking-[0.2em] mb-3">Let's Connect</p>
+        <h2 class="text-3xl md:text-5xl font-black leading-tight">Have an idea? Let's build something meaningful.</h2>
+        <p class="text-emerald-100 leading-relaxed mt-4 max-w-2xl">Saya terbuka untuk berdiskusi tentang website, teknologi, dan kolaborasi digital.</p>
+        <a href="contact.html" class="inline-flex items-center gap-3 mt-7 px-7 py-4 rounded-2xl bg-white text-emerald-800 font-black hover:-translate-y-1 transition-transform shadow-lg">
+          Contact Me <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+      <div class="home-reveal flex flex-wrap lg:flex-col gap-3">
+        <a href="https://wa.me/6285358655291" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="grid place-items-center w-12 h-12 rounded-xl bg-white/10 border border-white/20 hover:bg-emerald-600 transition-colors"><i class="fab fa-whatsapp text-xl" aria-hidden="true"></i></a>
+        <a href="https://www.instagram.com/wilda_rahma_wilda/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="grid place-items-center w-12 h-12 rounded-xl bg-white/10 border border-white/20 hover:bg-emerald-600 transition-colors"><i class="fab fa-instagram text-xl" aria-hidden="true"></i></a>
+        <a href="https://github.com/wildarahma52-maker" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="grid place-items-center w-12 h-12 rounded-xl bg-white/10 border border-white/20 hover:bg-emerald-600 transition-colors"><i class="fab fa-github text-xl" aria-hidden="true"></i></a>
+        <a href="contact.html" aria-label="LinkedIn melalui halaman kontak" class="grid place-items-center w-12 h-12 rounded-xl bg-white/10 border border-white/20 hover:bg-emerald-600 transition-colors"><i class="fab fa-linkedin-in text-xl" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="homeGalleryLightbox" class="fixed inset-0 z-[190] hidden items-center justify-center bg-black/90 p-4" aria-hidden="true">
+  <div class="relative flex w-full max-w-5xl flex-col items-center" role="dialog" aria-modal="true" aria-label="Foto personal">
+    <button type="button" id="homeGalleryLightboxClose" aria-label="Tutup foto" class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/15 text-white text-xl hover:bg-white/25"><i class="fas fa-times" aria-hidden="true"></i></button>
+    <img id="homeGalleryLightboxImage" src="" alt="" class="max-w-[88vw] max-h-[78vh] object-contain rounded-xl">
+    <p id="homeGalleryLightboxCaption" class="mt-4 text-center text-white font-semibold"></p>
+  </div>
+</div>
 
 <!-- 🌿 ABOUT SECTION -->
 <section id="about" class="py-24 px-4 bg-white dark:bg-slate-800 relative overflow-hidden">
@@ -716,7 +1476,7 @@ body.dark #home::before {
     <div class="text-center fade-in-up">
       <h3 class="text-3xl md:text-4xl font-black text-gray-900 dark:text-white mb-6">Mari lihat apa yang telah saya bangun.</h3>
       <div class="flex flex-wrap justify-center gap-4">
-        <a href="#portfolio" class="inline-flex items-center gap-3 px-7 py-4 bg-emerald-600 text-white rounded-2xl font-bold shadow-lg hover:bg-emerald-700 hover:-translate-y-1 transition-all">Explore My Projects <i class="fas fa-arrow-right"></i></a>
+        <a href="portfolio.html" class="inline-flex items-center gap-3 px-7 py-4 bg-emerald-600 text-white rounded-2xl font-bold shadow-lg hover:bg-emerald-700 hover:-translate-y-1 transition-all">Explore My Projects <i class="fas fa-arrow-right"></i></a>
         <a href="CV_Wilda_Rahma.pdf" download="CV_Wilda_Rahma.pdf" class="inline-flex items-center gap-3 px-7 py-4 bg-emerald-50 dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 rounded-2xl font-bold border-2 border-emerald-600 hover:bg-emerald-600 hover:text-white transition-all"><i class="fas fa-download"></i>Download CV</a>
       </div>
     </div>
@@ -760,6 +1520,108 @@ body.dark #home::before {
     </div>
   </div>
 </section>
+
+<!-- 🌿 MY PERSONAL GALLERY -->
+<section id="personal-gallery" class="py-24 px-4 bg-emerald-50/50 dark:bg-slate-900/50 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+      <div class="fade-in-up">
+        <p class="text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-[0.2em] mb-3">My Personal Gallery</p>
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white mb-4">Every Picture Tells a Story</h2>
+        <p class="max-w-2xl text-gray-600 dark:text-slate-400 text-lg">Kumpulan foto terbaik, momen berharga, perjalanan, dan cerita kecil yang menjadi bagian dari perjalanan hidup saya.</p>
+      </div>
+      <button type="button" id="personalGalleryManage" class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg transition-all">
+        <i class="fas fa-images" aria-hidden="true"></i>Kelola Album
+      </button>
+    </div>
+
+    <div id="personalGalleryAlbumGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite"></div>
+
+    <div id="personalGalleryAlbumView" class="hidden mt-12">
+      <div class="flex flex-wrap items-start justify-between gap-5 mb-7">
+        <div>
+          <p class="text-xs font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-[0.2em]">Album</p>
+          <h3 id="personalGalleryAlbumTitle" class="text-3xl font-black text-gray-900 dark:text-white mt-2"></h3>
+          <p id="personalGalleryAlbumDescription" class="text-gray-600 dark:text-slate-400 mt-2 max-w-3xl"></p>
+        </div>
+        <button type="button" id="personalGalleryBack" class="px-5 py-3 rounded-xl border border-emerald-200 dark:border-slate-600 text-emerald-700 dark:text-emerald-300 font-bold hover:bg-emerald-50 dark:hover:bg-slate-700 transition-colors">
+          <i class="fas fa-arrow-left mr-2" aria-hidden="true"></i>Semua Album
+        </button>
+      </div>
+      <div id="personalGalleryPhotoGrid" class="personal-gallery-masonry"></div>
+      <p id="personalGalleryNoPhotos" class="hidden rounded-2xl bg-white/80 dark:bg-slate-800 p-8 text-center text-gray-600 dark:text-slate-300">Album ini belum memiliki foto. Tambahkan foto melalui Kelola Album.</p>
+    </div>
+    <p id="personalGalleryStatus" class="mt-6 min-h-6 text-sm font-bold text-emerald-700 dark:text-emerald-300" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<div id="personalGalleryManager" class="fixed inset-0 z-[170] hidden items-center justify-center bg-black/60 backdrop-blur-md p-3 sm:p-5" aria-hidden="true">
+  <div class="w-full max-w-4xl max-h-[94vh] overflow-y-auto rounded-[2rem] bg-white dark:bg-slate-800 border border-emerald-100 dark:border-slate-600 p-5 sm:p-8 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="personalGalleryManagerTitle">
+    <div class="flex items-start justify-between gap-4 mb-6">
+      <div>
+        <h2 id="personalGalleryManagerTitle" class="text-2xl font-black text-emerald-900 dark:text-emerald-200">Kelola Personal Gallery</h2>
+        <p class="text-sm text-gray-600 dark:text-slate-300 mt-2">Album dan foto unggahan disimpan di browser ini. Agar pengunjung lain dapat melihatnya, unggah file foto ke hosting website.</p>
+      </div>
+      <button type="button" id="personalGalleryManagerClose" aria-label="Tutup pengelola album" class="shrink-0 w-10 h-10 rounded-xl bg-emerald-50 dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-slate-600">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-4 items-end">
+      <label class="block text-sm font-bold text-emerald-900 dark:text-emerald-200">Pilih album
+        <select id="personalGalleryAlbumSelect" class="mt-2 w-full rounded-xl border border-emerald-200 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-3 text-gray-800 dark:text-white"></select>
+      </label>
+      <button type="button" id="personalGalleryNewAlbum" class="px-5 py-3 rounded-xl bg-emerald-50 dark:bg-slate-700 text-emerald-800 dark:text-emerald-200 font-bold hover:bg-emerald-100 dark:hover:bg-slate-600 transition-colors">
+        <i class="fas fa-plus mr-2" aria-hidden="true"></i>Buat Album Baru
+      </button>
+      <label class="block text-sm font-bold text-emerald-900 dark:text-emerald-200">Nama album
+        <input id="personalGalleryAlbumName" maxlength="80" class="mt-2 w-full rounded-xl border border-emerald-200 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-3 text-gray-800 dark:text-white">
+      </label>
+      <label class="block text-sm font-bold text-emerald-900 dark:text-emerald-200">Deskripsi album
+        <textarea id="personalGalleryAlbumDescriptionInput" maxlength="300" rows="2" class="mt-2 w-full resize-y rounded-xl border border-emerald-200 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-3 text-gray-800 dark:text-white"></textarea>
+      </label>
+    </div>
+    <div class="flex flex-wrap gap-3 mt-4">
+      <button type="button" id="personalGallerySaveAlbum" class="px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition-colors">Simpan Nama & Deskripsi</button>
+      <label class="inline-flex cursor-pointer items-center justify-center gap-2 px-5 py-3 rounded-xl border-2 border-emerald-200 dark:border-slate-600 text-emerald-800 dark:text-emerald-200 font-bold hover:bg-emerald-50 dark:hover:bg-slate-700 transition-colors">
+        <i class="fas fa-upload" aria-hidden="true"></i>Pilih Banyak Foto
+        <input id="personalGalleryFileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple class="sr-only">
+      </label>
+    </div>
+
+    <div id="personalGalleryUploadPreview" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 dark:bg-slate-700">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h3 class="font-black text-emerald-900 dark:text-emerald-200">Preview foto sebelum disimpan</h3>
+        <button type="button" id="personalGallerySavePhotos" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition-colors">Simpan Foto</button>
+      </div>
+      <div id="personalGalleryPendingGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+    </div>
+
+    <div class="mt-7">
+      <h3 class="font-black text-emerald-900 dark:text-emerald-200 mb-3">Foto dalam album</h3>
+      <div id="personalGalleryManagePhotoList" class="space-y-3"></div>
+    </div>
+    <p id="personalGalleryManagerStatus" class="mt-5 min-h-6 text-sm font-bold text-emerald-700 dark:text-emerald-300" role="status" aria-live="polite"></p>
+    <input id="personalGalleryReplaceInput" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+  </div>
+</div>
+
+<div id="personalGalleryLightbox" class="fixed inset-0 z-[180] hidden items-center justify-center bg-black/90 p-3 sm:p-8" aria-hidden="true">
+  <div class="relative flex w-full max-w-6xl flex-col items-center" role="dialog" aria-modal="true" aria-label="Foto galeri">
+    <button type="button" id="personalGalleryLightboxClose" aria-label="Tutup foto" class="absolute -top-11 right-0 sm:top-0 sm:-right-12 w-10 h-10 rounded-full bg-white/15 text-white text-xl hover:bg-white/25 transition-colors">
+      <i class="fas fa-times" aria-hidden="true"></i>
+    </button>
+    <button type="button" id="personalGalleryLightboxPrevious" aria-label="Foto sebelumnya" class="absolute left-0 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors">
+      <i class="fas fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <img id="personalGalleryLightboxImage" class="personal-gallery-lightbox-image max-w-[88vw] sm:max-w-[80vw] rounded-xl" alt="">
+    <button type="button" id="personalGalleryLightboxNext" aria-label="Foto berikutnya" class="absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors">
+      <i class="fas fa-chevron-right" aria-hidden="true"></i>
+    </button>
+    <p id="personalGalleryLightboxCaption" class="mt-4 text-center text-white font-semibold"></p>
+    <p id="personalGalleryLightboxCounter" class="mt-1 text-sm text-white/70"></p>
+  </div>
+</div>
 
 <!-- 🌿 SKILLS SECTION -->
 <section id="skills" class="py-24 px-4 bg-gradient-to-b from-emerald-50 to-white dark:from-slate-900 dark:to-slate-800 relative overflow-hidden">
@@ -899,8 +1761,6 @@ body.dark #home::before {
           <h3 class="mt-10 text-3xl font-black text-emerald-900 dark:text-emerald-200 uppercase tracking-tighter">Wilda Rahma</h3>
           <div class="mt-2 px-4 py-1 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 rounded-full text-xs font-black uppercase tracking-widest">Informatics Student</div>
 
-          <label for="photoUpload" class="mt-8 w-full flex items-center justify-center gap-3 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white py-5 rounded-2xl font-black hover:scale-105 transition-all shadow-xl cursor-pointer">
-          </label>
         </div>
       </div>
 
@@ -1318,7 +2178,7 @@ body.dark #home::before {
       
       <h4 class="text-3xl font-bold mb-4">Punya Ide Projek Menarik?</h4>
       <p class="text-emerald-100 mb-8 max-w-xl mx-auto">Mari kita diskusikan bagaimana saya bisa membantu mewujudkan ide digital Anda menjadi kenyataan.</p>
-      <a href="#contact" class="inline-block px-10 py-4 bg-white text-emerald-800 font-black rounded-2xl hover:scale-110 transition-transform shadow-lg">
+      <a href="contact.html" class="inline-block px-10 py-4 bg-white text-emerald-800 font-black rounded-2xl hover:scale-110 transition-transform shadow-lg">
         Mulai Konsultasi <i class="fas fa-arrow-right ml-2"></i>
       </a>
     </div>
@@ -1344,10 +2204,10 @@ body.dark #home::before {
         <div class="mt-10"><h3 class="text-2xl font-black text-emerald-900 dark:text-emerald-200 mb-5">Temukan Saya di Internet</h3><div class="grid sm:grid-cols-3 gap-3">
           <a href="https://github.com/wildarahma52-maker" target="_blank" rel="noopener" class="social-card contact-glass rounded-2xl p-4 group"><i class="fab fa-github contact-icon text-2xl text-slate-800 dark:text-white"></i><span class="block text-sm font-bold text-gray-800 dark:text-slate-100 mt-3">GitHub</span><small class="block text-xs text-gray-500 dark:text-slate-400 mt-1">Explore my projects →</small></a>
           <a href="https://www.instagram.com/wilda_rahma_wilda/" target="_blank" rel="noopener" class="social-card contact-glass rounded-2xl p-4 group"><i class="fab fa-instagram contact-icon text-2xl text-pink-500"></i><span class="block text-sm font-bold text-gray-800 dark:text-slate-100 mt-3">Instagram</span><small class="block text-xs text-gray-500 dark:text-slate-400 mt-1">Follow my journey →</small></a>
-          <a href="#contact" class="social-card contact-glass rounded-2xl p-4 group" title="LinkedIn belum ditambahkan"><i class="fab fa-linkedin-in contact-icon text-2xl text-blue-600"></i><span class="block text-sm font-bold text-gray-800 dark:text-slate-100 mt-3">LinkedIn</span><small class="block text-xs text-gray-500 dark:text-slate-400 mt-1">Connect with me →</small></a>
+          <a href="contact.html" class="social-card contact-glass rounded-2xl p-4 group" title="LinkedIn belum ditambahkan"><i class="fab fa-linkedin-in contact-icon text-2xl text-blue-600"></i><span class="block text-sm font-bold text-gray-800 dark:text-slate-100 mt-3">LinkedIn</span><small class="block text-xs text-gray-500 dark:text-slate-400 mt-1">Connect with me →</small></a>
         </div></div>
         <!-- Kartu WhatsApp -->
-        <a href="https://wa.me/+6285358655291" target="_blank" class="block group p-8 bg-white/70 dark:bg-slate-700/50 backdrop-blur-xl rounded-[2.5rem] border border-white dark:border-slate-600 shadow-xl hover:shadow-emerald-200 dark:hover:shadow-emerald-900/20 transition-all duration-500 hover:-translate-y-2">
+        <a href="https://wa.me/6285358655291" target="_blank" class="block group p-8 bg-white/70 dark:bg-slate-700/50 backdrop-blur-xl rounded-[2.5rem] border border-white dark:border-slate-600 shadow-xl hover:shadow-emerald-200 dark:hover:shadow-emerald-900/20 transition-all duration-500 hover:-translate-y-2">
           <div class="flex items-center gap-6">
             <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/50 rounded-2xl flex items-center justify-center text-3xl text-emerald-600 group-hover:rotate-12 transition-transform">
               <i class="fab fa-whatsapp"></i>
@@ -1490,6 +2350,7 @@ body.dark #home::before {
     <div class="mb-12 space-y-4 fade-in-up">
       <h3 class="text-2xl md:text-3xl font-bold italic text-emerald-100">
         "Hidup itu kayak coding. Banyak error-nya, jarang running-nya, tapi harus tetep dicoba sampai success."
+      </h3>
       <p class="text-xl md:text-2xl font-medium text-emerald-300">
        "Masa depan saya lebih cerah dari layar monitor pas lagi Dark Mode di jam 2 pagi." <span class="inline-block animate-pulse">✨</span>
       </p>
@@ -1505,7 +2366,7 @@ body.dark #home::before {
     <!-- Informasi Copyright & Lokasi -->
     <div class="space-y-4">
       <p class="text-lg font-bold tracking-widest uppercase opacity-80">
-        &2026 <span class="text-emerald-400">Wilda Rahma</span>. All rights reserved.
+        &copy; 2026 <span class="text-emerald-400">Wilda Rahma</span>. All rights reserved.
       </p>
       <div class="flex flex-col md:flex-row items-center justify-center gap-2 text-emerald-200/60 text-sm">
         <span class="flex items-center gap-2">
@@ -1522,19 +2383,50 @@ body.dark #home::before {
    <!-- Social Media Links -->
 <div class="flex justify-center gap-6 mt-10">
   <!-- Link Instagram -->
-  <a href="https://instagram.com/username_anda" target="_blank" class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center hover:bg-emerald-500 hover:-translate-y-2 transition-all duration-300 border border-white/10 shadow-lg">
+  <a href="https://www.instagram.com/wilda_rahma_wilda/" target="_blank" class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center hover:bg-emerald-500 hover:-translate-y-2 transition-all duration-300 border border-white/10 shadow-lg">
     <i class="fab fa-instagram text-xl"></i>
   </a>
   
   <!-- Link GitHub -->
-  <a href="https://github.com/username_anda" target="_blank" class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center hover:bg-emerald-500 hover:-translate-y-2 transition-all duration-300 border border-white/10 shadow-lg">
+  <a href="https://github.com/wildarahma52-maker" target="_blank" class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center hover:bg-emerald-500 hover:-translate-y-2 transition-all duration-300 border border-white/10 shadow-lg">
     <i class="fab fa-github text-xl"></i>
   </a>
 </div>
 </footer>
 
+<div id="heroVideoModal" class="fixed inset-0 z-[160] hidden items-center justify-center bg-black/60 backdrop-blur-md p-4" aria-hidden="true">
+  <div class="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-[2rem] bg-white dark:bg-slate-800 border border-emerald-100 dark:border-slate-600 p-6 sm:p-8 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="heroVideoTitle">
+    <div class="flex items-start justify-between gap-4 mb-5">
+      <div>
+        <h2 id="heroVideoTitle" class="text-2xl font-black text-emerald-900 dark:text-emerald-200">Video Background Hero</h2>
+        <p class="text-sm text-gray-600 dark:text-slate-300 mt-2">Video publik untuk semua pengunjung menggunakan file hero-background.mp4 di repo GitHub Pages. Panel ini hanya menyimpan preview lokal; ganti file bernama sama di repo untuk memperbarui video publik.</p>
+      </div>
+      <button type="button" id="heroVideoClose" aria-label="Tutup pengaturan video" class="shrink-0 w-10 h-10 rounded-xl bg-emerald-50 dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-slate-600">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <video id="heroVideoPreview" class="hidden w-full max-h-[52vh] rounded-2xl bg-slate-900 object-contain" controls muted playsinline preload="metadata"></video>
+    <div id="heroVideoEmpty" class="min-h-48 rounded-2xl bg-emerald-50 dark:bg-slate-700 flex flex-col items-center justify-center gap-3 p-6 text-center text-emerald-700 dark:text-emerald-300">
+      <i class="fas fa-film text-4xl" aria-hidden="true"></i>
+      <p class="font-bold">Preview video akan muncul di sini</p>
+    </div>
+    <input id="heroVideoFileInput" type="file" accept="video/mp4,video/webm,.mp4,.webm" aria-label="Pilih video MP4 atau WebM" class="sr-only">
+    <p id="heroVideoStatus" class="min-h-6 mt-4 text-sm font-bold text-emerald-700 dark:text-emerald-300" role="status" aria-live="polite"></p>
+    <div class="flex flex-wrap gap-3 mt-4">
+      <button type="button" id="heroVideoChoose" class="flex-1 min-w-[9rem] px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-colors">
+        <i class="fas fa-upload mr-2" aria-hidden="true"></i>Pilih / Ganti Video
+      </button>
+      <button type="button" id="heroVideoApply" disabled class="flex-1 min-w-[9rem] px-5 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+        Gunakan Video
+      </button>
+      <button type="button" id="heroVideoRemove" disabled class="flex-1 min-w-[9rem] px-5 py-3 rounded-xl border-2 border-emerald-200 dark:border-slate-600 text-emerald-800 dark:text-emerald-200 font-bold hover:bg-emerald-50 dark:hover:bg-slate-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+        Reset ke Video Publik
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- 🌸 SCRIPT -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
   // Mode Toggle
   const modeToggle = document.getElementById('modeToggle');
@@ -1573,7 +2465,7 @@ body.dark #home::before {
     portfolioSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  document.querySelectorAll('a[href="#portfolio"]').forEach(link => {
+  document.querySelectorAll('a[href="portfolio.html"]').forEach(link => {
     link.addEventListener('click', openPortfolio);
   });
   if (window.location.hash === '#portfolio') {
@@ -1677,10 +2569,6 @@ body.dark #home::before {
   Object.entries(cvFields).forEach(([sourceId, [previewId, storageKey]]) => {
     const source = document.getElementById(sourceId);
     const preview = document.getElementById(previewId);
-    const savedValue = localStorage.getItem(storageKey);
-    if (savedValue) {
-      source.textContent = savedValue;
-    }
 
     const updateCv = () => {
       const value = source.textContent.trim();
@@ -1718,7 +2606,7 @@ function kirimKeWA() {
     }
 
     // Nomor WhatsApp Wilda (Ganti angka ini sesuai nomor kamu)
-    const noHP = "628xxxxxxxxxx"; 
+    const noHP = "6285358655291"; 
     
     const teksPesan = `Halo Wilda!%0A%0A` +
                       `*Nama:* ${nama}%0A` +
@@ -1733,48 +2621,6 @@ function kirimKeWA() {
   
 
   // 🗺️ PETA DIPERBAIKI - SATU FUNGSI SAJA
-  let map;
-  function initMap() {
-    // Koordinat Gampong Jeumpa, Sakti, Pidie
-    const lokasiJeumpa = [5.3056, 95.9525]; 
-    
-    map = L.map('map', {
-      scrollWheelZoom: false,
-      zoomControl: true
-    }).setView(lokasiJeumpa, 16);
-
-    // Tile layer OpenStreetMap
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap contributors'
-    }).addTo(map);
-
-    // Custom marker dengan ikon bunga
-    const customIcon = L.divIcon({
-      className: 'custom-marker',
-      html: '<i class="fas fa-map-marker-alt text-emerald-600 text-xl"></i>',
-      iconSize: [40, 40],
-      iconAnchor: [20, 40]
-    });
-
-    const marker = L.marker(lokasiJeumpa, {icon: customIcon}).addTo(map);
-    
-    marker.bindPopup(`
-      <div class="text-center p-4">
-        <div class="text-2xl mb-2">🌸</div>
-        <b class="text-emerald-700 dark:text-emerald-300">Wilda Rahma</b><br>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">Klik untuk mengisi form kunjungan</p>
-      </div>
-    `).openPopup();
-
-    // Event klik marker
-    marker.on('click', function() {
-      openLocationForm();
-    });
-
-    // Auto center dan zoom
-    map.setZoom(16);
-  }
-
   // Modal functions
   // Ganti fungsi lama dengan yang ini
 function openLocationForm() {
@@ -1813,10 +2659,6 @@ function closeLocationForm() {
     }, 700);
   });
 
-  // Inisialisasi saat halaman load
-  window.addEventListener('load', function() {
-    initMap();
-  });
 
   // Tutup mobile menu saat klik link
   mobileLinks.forEach(link => {
@@ -1869,15 +2711,1148 @@ function openGoogleMaps() {
     window.open(url, '_blank');
 }
 </script>
+
+<!-- Efek tambahan -->
+<style>
+  #bar{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:left;transform:scaleX(0);z-index:100;background:linear-gradient(90deg,#34d399,#ec4899,#34d399)}
+  #home h1 > span:first-child{background:linear-gradient(90deg,#059669,#ec4899,#059669);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+  #portfolioGrid > .group{border:2px solid transparent}
+  #portfolioGrid > .group:hover{border-color:#34d399;box-shadow:0 25px 50px rgba(16,185,129,.35)}
+  a[class*="rounded"],button[class*="rounded"]{position:relative}
+  #home a:hover{filter:brightness(1.08);box-shadow:0 0 30px rgba(16,185,129,.55)}
+  .reveal{opacity:0;translate:0 40px;transition:opacity .8s,translate .8s}
+  .reveal.show{opacity:1;translate:0 0}
+</style>
+<div id="bar"></div>
+<script>
+  addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    document.getElementById('bar').style.transform = `scaleX(${scrollY / max})`;
+  }, { passive: true });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(list => list.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+    }));
+    document.querySelectorAll('#about .grid > div, #skills .skill-item, #biodata .grid > div').forEach(el => {
+      if (!el.classList.contains('fade-in-up')) { el.classList.add('reveal'); io.observe(el); }
+    });
+  }
+</script>
 <script>
   (() => {
-    const heroVideo = document.querySelector('#home .hero-background-video');
-    if (heroVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      heroVideo.removeAttribute('autoplay');
-      heroVideo.pause();
+    const hero = document.getElementById('home');
+    const backgroundVideo = document.getElementById('heroBackgroundVideo');
+    const modal = document.getElementById('heroVideoModal');
+    const preview = document.getElementById('heroVideoPreview');
+    const emptyPreview = document.getElementById('heroVideoEmpty');
+    const fileInput = document.getElementById('heroVideoFileInput');
+    const status = document.getElementById('heroVideoStatus');
+    const applyButton = document.getElementById('heroVideoApply');
+    const removeButton = document.getElementById('heroVideoRemove');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const databaseName = 'wilda-portfolio-media';
+    const objectStoreName = 'media';
+    const videoKey = 'hero-background-video';
+    const publicVideoUrl = 'hero-background.mp4';
+    const allowedMimeTypes = ['video/mp4', 'video/webm'];
+    const maxVideoSize = 50 * 1024 * 1024;
+    let savedVideoRecord = null;
+    let selectedVideoFile = null;
+    let previewUrl = null;
+    let backgroundUrl = null;
+    let storageError = null;
+    let savedVideoTooLarge = false;
+    let publicVideoLoadError = false;
+    let previousFocus = null;
+    let bodyWasLocked = false;
+
+    function errorMessage(error) {
+      return error && error.message ? error.message : 'Terjadi kesalahan yang tidak diketahui.';
+    }
+
+    function setStatus(message, isError) {
+      status.textContent = message;
+      status.classList.toggle('text-red-600', isError);
+      status.classList.toggle('dark:text-red-300', isError);
+      status.classList.toggle('text-emerald-700', !isError);
+      status.classList.toggle('dark:text-emerald-300', !isError);
+    }
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('Browser ini tidak mendukung penyimpanan video lokal.'));
+          return;
+        }
+
+        const request = indexedDB.open(databaseName, 2);
+        request.onupgradeneeded = () => {
+          if (!request.result.objectStoreNames.contains(objectStoreName)) {
+            request.result.createObjectStore(objectStoreName);
+          }
+          if (!request.result.objectStoreNames.contains('gallery')) {
+            request.result.createObjectStore('gallery');
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('Database video tidak dapat dibuka.'));
+      });
+    }
+
+    async function readSavedVideo() {
+      const database = await openDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(objectStoreName, 'readonly');
+        const request = transaction.objectStore(objectStoreName).get(videoKey);
+        let record = null;
+        request.onsuccess = () => { record = request.result || null; };
+        transaction.oncomplete = () => {
+          database.close();
+          resolve(record);
+        };
+        transaction.onerror = () => {
+          database.close();
+          reject(transaction.error || new Error('Video tersimpan tidak dapat dibaca.'));
+        };
+        transaction.onabort = () => {
+          database.close();
+          reject(transaction.error || new Error('Pembacaan video tersimpan dibatalkan.'));
+        };
+      });
+    }
+
+    async function writeSavedVideo(file) {
+      const database = await openDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(objectStoreName, 'readwrite');
+        transaction.objectStore(objectStoreName).put({
+          blob: file,
+          name: file.name,
+          type: file.type
+        }, videoKey);
+        transaction.oncomplete = () => {
+          database.close();
+          resolve();
+        };
+        transaction.onerror = () => {
+          database.close();
+          reject(transaction.error || new Error('Video tidak dapat disimpan di browser ini.'));
+        };
+        transaction.onabort = () => {
+          database.close();
+          reject(transaction.error || new Error('Penyimpanan video dibatalkan.'));
+        };
+      });
+    }
+
+    async function deleteSavedVideo() {
+      const database = await openDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(objectStoreName, 'readwrite');
+        transaction.objectStore(objectStoreName).delete(videoKey);
+        transaction.oncomplete = () => {
+          database.close();
+          resolve();
+        };
+        transaction.onerror = () => {
+          database.close();
+          reject(transaction.error || new Error('Video tersimpan tidak dapat dihapus.'));
+        };
+        transaction.onabort = () => {
+          database.close();
+          reject(transaction.error || new Error('Penghapusan video dibatalkan.'));
+        };
+      });
+    }
+
+    function showPreview(blob) {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(blob);
+      if (selectedVideoFile) applyButton.disabled = true;
+      preview.src = previewUrl;
+      preview.classList.remove('hidden');
+      emptyPreview.classList.add('hidden');
+      preview.load();
+    }
+
+    function setBackgroundVideo(blob) {
+      backgroundVideo.pause();
+      backgroundVideo.removeAttribute('src');
+      backgroundVideo.load();
+      if (backgroundUrl) URL.revokeObjectURL(backgroundUrl);
+      backgroundUrl = URL.createObjectURL(blob);
+      backgroundVideo.autoplay = !reducedMotion.matches;
+      backgroundVideo.muted = true;
+      backgroundVideo.loop = true;
+      backgroundVideo.playsInline = true;
+      backgroundVideo.src = backgroundUrl;
+      backgroundVideo.load();
+      playBackgroundVideo();
+    }
+
+    function playBackgroundVideo() {
+      backgroundVideo.autoplay = !reducedMotion.matches;
+      if (reducedMotion.matches) {
+        backgroundVideo.pause();
+        hero.classList.remove('has-background-video', 'hero-video-active');
+        return;
+      }
+
+      if (backgroundVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+        hero.classList.add('has-background-video', 'hero-video-active');
+      }
+
+      const playRequest = backgroundVideo.play();
+      if (playRequest && typeof playRequest.catch === 'function') {
+        playRequest.catch(() => {
+          setStatus('Browser tidak mengizinkan autoplay. Video tetap tersimpan; coba putar dari pengaturan video.', true);
+        });
+      }
+    }
+
+    function clearBackgroundVideo() {
+      backgroundVideo.pause();
+      backgroundVideo.removeAttribute('src');
+      backgroundVideo.src = publicVideoUrl;
+      backgroundVideo.load();
+      hero.classList.remove('has-background-video', 'hero-video-active');
+      if (backgroundUrl) {
+        URL.revokeObjectURL(backgroundUrl);
+        backgroundUrl = null;
+      }
+    }
+
+    backgroundVideo.addEventListener('loadeddata', () => {
+      publicVideoLoadError = false;
+      if (!reducedMotion.matches) {
+        hero.classList.add('has-background-video', 'hero-video-active');
+      }
+    });
+
+    backgroundVideo.addEventListener('error', () => {
+      if (backgroundVideo.getAttribute('src') !== publicVideoUrl) return;
+      publicVideoLoadError = true;
+      hero.classList.remove('has-background-video', 'hero-video-active');
+      if (!modal.classList.contains('hidden') && !savedVideoRecord) {
+        setStatus(`Video publik "${publicVideoUrl}" belum ditemukan. Unggah file ini bersama HTML ke GitHub Pages. Foto tetap digunakan sebagai fallback.`, true);
+      }
+    });
+
+    async function restoreSavedVideo() {
+      try {
+        savedVideoRecord = await readSavedVideo();
+        if (savedVideoRecord && savedVideoRecord.blob instanceof Blob) {
+          removeButton.disabled = false;
+          if (savedVideoRecord.blob.size > maxVideoSize) {
+            savedVideoTooLarge = true;
+            return;
+          }
+          setBackgroundVideo(savedVideoRecord.blob);
+        } else {
+          savedVideoRecord = null;
+        }
+      } catch (error) {
+        storageError = error;
+      }
+    }
+
+    const videoReady = restoreSavedVideo();
+
+    function openModal() {
+      previousFocus = document.activeElement;
+      bodyWasLocked = document.body.classList.contains('overflow-hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('overflow-hidden');
+      document.getElementById('heroVideoClose').focus();
+
+      videoReady.then(() => {
+        if (storageError) {
+          setStatus(`Penyimpanan lokal tidak tersedia: ${errorMessage(storageError)}`, true);
+          return;
+        }
+        if (savedVideoTooLarge) {
+          setStatus('Video tersimpan melebihi batas 50 MB. Ganti dengan video yang sudah dikompres atau hapus video tersebut.', true);
+          return;
+        }
+        if (selectedVideoFile) {
+          showPreview(selectedVideoFile);
+        } else if (savedVideoTooLarge) {
+          setStatus('Video tersimpan melebihi batas 50 MB. Ganti dengan video yang sudah dikompres atau hapus video tersebut.', true);
+          return;
+        } else if (savedVideoRecord && savedVideoRecord.blob instanceof Blob) {
+          showPreview(savedVideoRecord.blob);
+          setStatus('Video background yang tersimpan saat ini.', false);
+          return;
+        }
+        if (publicVideoLoadError) {
+          setStatus(`Video publik "${publicVideoUrl}" belum ditemukan. Unggah file ini bersama HTML ke GitHub Pages. Foto tetap digunakan sebagai fallback.`, true);
+          return;
+        }
+        if (!selectedVideoFile) setStatus('Video publik ditampilkan untuk semua pengunjung. Unggahan di panel ini hanya preview lokal.', false);
+      });
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modal.setAttribute('aria-hidden', 'true');
+      if (!bodyWasLocked) document.body.classList.remove('overflow-hidden');
+      if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+    }
+
+    const handleMotionPreferenceChange = event => {
+      if (!hero.classList.contains('has-background-video')) return;
+      if (event.matches) {
+        backgroundVideo.autoplay = false;
+        backgroundVideo.pause();
+        hero.classList.remove('has-background-video', 'hero-video-active');
+      } else {
+        if (backgroundVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+          hero.classList.add('has-background-video', 'hero-video-active');
+        }
+        playBackgroundVideo();
+      }
+    };
+
+    if (typeof reducedMotion.addEventListener === 'function') {
+      reducedMotion.addEventListener('change', handleMotionPreferenceChange);
+    } else if (typeof reducedMotion.addListener === 'function') {
+      reducedMotion.addListener(handleMotionPreferenceChange);
+    }
+
+    document.getElementById('heroVideoSettings').addEventListener('click', openModal);
+    document.getElementById('heroVideoClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', event => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    document.getElementById('heroVideoChoose').addEventListener('click', () => {
+      fileInput.value = '';
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+
+      const extension = file.name.toLowerCase().split('.').pop();
+      const hasSupportedExtension = extension === 'mp4' || extension === 'webm';
+      const hasSupportedMimeType = !file.type || allowedMimeTypes.includes(file.type);
+      if (!hasSupportedExtension || !hasSupportedMimeType || file.size === 0) {
+        setStatus('Pilih file MP4 atau WebM yang valid.', true);
+        return;
+      }
+      if (file.size > maxVideoSize) {
+        setStatus('Ukuran video melebihi 50 MB. Kompres video lalu pilih kembali.', true);
+        return;
+      }
+
+      selectedVideoFile = file;
+      applyButton.disabled = true;
+      showPreview(file);
+      setStatus(`Memuat preview video: ${file.name}...`, false);
+    });
+
+    preview.addEventListener('loadedmetadata', () => {
+      if (!selectedVideoFile) return;
+      applyButton.disabled = false;
+      setStatus(`Preview siap: ${selectedVideoFile.name}. Tekan “Gunakan Video” untuk menerapkan.`, false);
+    });
+
+    preview.addEventListener('error', () => {
+      if (selectedVideoFile) applyButton.disabled = true;
+      setStatus('Preview gagal dibuka. Pastikan video memakai codec yang didukung browser.', true);
+    });
+
+    applyButton.addEventListener('click', async () => {
+      if (!selectedVideoFile) return;
+      applyButton.disabled = true;
+      setStatus('Menyimpan video secara lokal...', false);
+
+      try {
+        await writeSavedVideo(selectedVideoFile);
+        savedVideoRecord = { blob: selectedVideoFile, name: selectedVideoFile.name, type: selectedVideoFile.type };
+        savedVideoTooLarge = false;
+        storageError = null;
+        setBackgroundVideo(selectedVideoFile);
+        removeButton.disabled = false;
+        setStatus(reducedMotion.matches
+          ? 'Video tersimpan dan diterapkan. Pemutaran dinonaktifkan sesuai preferensi gerakan perangkat.'
+          : 'Video tersimpan dan diterapkan sebagai background Hero.', false);
+        selectedVideoFile = null;
+      } catch (error) {
+        applyButton.disabled = false;
+        setStatus(`Video gagal disimpan: ${errorMessage(error)}`, true);
+      }
+    });
+
+    removeButton.addEventListener('click', async () => {
+      removeButton.disabled = true;
+      setStatus('Menghapus video tersimpan...', false);
+
+      try {
+        await deleteSavedVideo();
+        savedVideoRecord = null;
+        savedVideoTooLarge = false;
+        selectedVideoFile = null;
+        applyButton.disabled = true;
+        clearBackgroundVideo();
+        if (previewUrl) {
+          URL.revokeObjectURL(previewUrl);
+          previewUrl = null;
+        }
+        preview.removeAttribute('src');
+        preview.load();
+        preview.classList.add('hidden');
+        emptyPreview.classList.remove('hidden');
+        setStatus('Preview lokal dihapus. Video publik tetap digunakan untuk semua pengunjung.', false);
+      } catch (error) {
+        removeButton.disabled = false;
+        setStatus(`Video gagal dihapus: ${errorMessage(error)}`, true);
+      }
+    });
+  })();
+</script>
+<script>
+  (() => {
+    const databaseName = 'wilda-portfolio-media';
+    const databaseVersion = 2;
+    const storeName = 'gallery';
+    const storageKey = 'personal-gallery-albums';
+    const acceptedImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    const maximumImageSize = 15 * 1024 * 1024;
+    const albumsGrid = document.getElementById('personalGalleryAlbumGrid');
+    const albumView = document.getElementById('personalGalleryAlbumView');
+    const photoGrid = document.getElementById('personalGalleryPhotoGrid');
+    const manager = document.getElementById('personalGalleryManager');
+    const lightbox = document.getElementById('personalGalleryLightbox');
+    const managerStatus = document.getElementById('personalGalleryManagerStatus');
+    const galleryStatus = document.getElementById('personalGalleryStatus');
+    const albumSelect = document.getElementById('personalGalleryAlbumSelect');
+    const albumNameInput = document.getElementById('personalGalleryAlbumName');
+    const albumDescriptionInput = document.getElementById('personalGalleryAlbumDescriptionInput');
+    const fileInput = document.getElementById('personalGalleryFileInput');
+    const replaceInput = document.getElementById('personalGalleryReplaceInput');
+    const pendingGrid = document.getElementById('personalGalleryPendingGrid');
+    const uploadPreview = document.getElementById('personalGalleryUploadPreview');
+    const savePhotosButton = document.getElementById('personalGallerySavePhotos');
+    const objectUrls = new Map();
+    let albums = [];
+    let selectedAlbumId = null;
+    let managerAlbumId = null;
+    let pendingPhotos = [];
+    let pendingReplacement = null;
+    let replacementTargetId = null;
+    let lightboxIndex = 0;
+    let managerPreviousFocus = null;
+    let lightboxPreviousFocus = null;
+    let bodyWasLockedForManager = false;
+    let bodyWasLockedForLightbox = false;
+
+    const initialAlbums = [
+      {
+        id: 'my-best-portraits',
+        name: 'My Best Portraits',
+        description: 'Potret pilihan dari album pribadi Wilda.',
+        coverId: 'portrait-main',
+        photos: [
+          { id: 'portrait-main', src: '3x4.png', caption: 'Potret Wilda Rahma' },
+          { id: 'portrait-about', src: 'https://i.pinimg.com/736x/5e/17/08/5e17087c3c06eeb40baa5052c11e1036.jpg', caption: 'Potret pribadi' },
+          { id: 'portrait-profile', src: 'https://i.pinimg.com/736x/f3/33/73/f33373040da49fa6ad4e15373f99f309.jpg', caption: 'Foto profil' }
+        ]
+      },
+      {
+        id: 'my-daily-moments',
+        name: 'My Daily Moments',
+        description: 'Potongan momen dari keseharian dan aktivitas belajar.',
+        coverId: 'daily-study',
+        photos: [
+          { id: 'daily-study', src: 'https://i.pinimg.com/736x/e6/c0/20/e6c020a521915501bea4c6d2389392f4.jpg', caption: 'Aktivitas belajar' },
+          { id: 'daily-personal', src: 'https://i.pinimg.com/736x/dc/8a/4b/dc8a4b14c4d043397bb3ca817e70ce50.jpg', caption: 'Momen pribadi' }
+        ]
+      },
+      {
+        id: 'my-journey',
+        name: 'My Journey',
+        description: 'Jejak perjalanan, kreativitas, dan proses bertumbuh.',
+        coverId: 'journey-workspace',
+        photos: [
+          { id: 'journey-workspace', src: 'https://i.pinimg.com/736x/c4/29/36/c429364c671817d8742518d56ad6bdc5.jpg', caption: 'Workspace dan proses desain' },
+          { id: 'journey-project', src: 'https://i.pinimg.com/736x/41/89/c0/4189c0b5044e2b38f05c1911d477d5cb.jpg', caption: 'Jejak karya digital' }
+        ]
+      },
+      {
+        id: 'nature-photography',
+        name: 'Nature & Photography',
+        description: 'Kumpulan visual dan eksplorasi fotografi.',
+        coverId: 'nature-story',
+        photos: [
+          { id: 'nature-story', src: 'https://i.pinimg.com/736x/41/89/c0/4189c0b5044e2b38f05c1911d477d5cb.jpg', caption: 'Eksplorasi visual' },
+          { id: 'nature-workspace', src: 'https://i.pinimg.com/736x/c4/29/36/c429364c671817d8742518d56ad6bdc5.jpg', caption: 'Detail dan kreativitas' }
+        ]
+      },
+      {
+        id: 'unforgettable-memories',
+        name: 'Unforgettable Memories',
+        description: 'Cerita kecil dan momen yang ingin selalu dikenang.',
+        coverId: 'memory-personal',
+        photos: [
+          { id: 'memory-personal', src: 'https://i.pinimg.com/736x/dc/8a/4b/dc8a4b14c4d043397bb3ca817e70ce50.jpg', caption: 'Momen berharga' },
+          { id: 'memory-portrait', src: '3x4.png', caption: 'Kenangan personal' }
+        ]
+      }
+    ];
+
+    function createId() {
+      return typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+
+    function setMessage(element, message, isError) {
+      element.textContent = message;
+      element.classList.toggle('text-red-600', isError);
+      element.classList.toggle('dark:text-red-300', isError);
+      element.classList.toggle('text-emerald-700', !isError);
+      element.classList.toggle('dark:text-emerald-300', !isError);
+    }
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('Browser ini tidak mendukung penyimpanan galeri lokal.'));
+          return;
+        }
+
+        const request = indexedDB.open(databaseName, databaseVersion);
+        request.onupgradeneeded = () => {
+          const database = request.result;
+          if (!database.objectStoreNames.contains('media')) database.createObjectStore('media');
+          if (!database.objectStoreNames.contains(storeName)) database.createObjectStore(storeName);
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('Penyimpanan galeri tidak dapat dibuka.'));
+      });
+    }
+
+    async function readAlbums() {
+      const database = await openDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(storeName, 'readonly');
+        const request = transaction.objectStore(storeName).get(storageKey);
+        let result;
+        request.onsuccess = () => { result = request.result; };
+        transaction.oncomplete = () => {
+          database.close();
+          resolve(result);
+        };
+        transaction.onerror = () => {
+          database.close();
+          reject(transaction.error || new Error('Data album tidak dapat dibaca.'));
+        };
+        transaction.onabort = () => {
+          database.close();
+          reject(transaction.error || new Error('Pembacaan album dibatalkan.'));
+        };
+      });
+    }
+
+    async function writeAlbums() {
+      const database = await openDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(storeName, 'readwrite');
+        transaction.objectStore(storeName).put(albums, storageKey);
+        transaction.oncomplete = () => {
+          database.close();
+          resolve();
+        };
+        transaction.onerror = () => {
+          database.close();
+          reject(transaction.error || new Error('Perubahan album tidak dapat disimpan.'));
+        };
+        transaction.onabort = () => {
+          database.close();
+          reject(transaction.error || new Error('Penyimpanan album dibatalkan.'));
+        };
+      });
+    }
+
+    function getPhotoUrl(photo) {
+      if (photo.blob instanceof Blob) {
+        if (!objectUrls.has(photo.id)) objectUrls.set(photo.id, URL.createObjectURL(photo.blob));
+        return objectUrls.get(photo.id);
+      }
+      return photo.src || '';
+    }
+
+    function releasePhotoUrl(photoId) {
+      if (!objectUrls.has(photoId)) return;
+      URL.revokeObjectURL(objectUrls.get(photoId));
+      objectUrls.delete(photoId);
+    }
+
+    function getAlbum(albumId) {
+      return albums.find(album => album.id === albumId);
+    }
+
+    function getCover(album) {
+      return album.photos.find(photo => photo.id === album.coverId) || album.photos[0];
+    }
+
+    function renderAlbums() {
+      albumsGrid.replaceChildren();
+      albums.forEach(album => {
+        const cover = getCover(album);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'personal-album-card group w-full overflow-hidden rounded-3xl bg-white dark:bg-slate-800 border border-emerald-100 dark:border-slate-700 text-left shadow-lg hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-emerald-300';
+        card.setAttribute('aria-label', `Buka album ${album.name}`);
+
+        const image = document.createElement('img');
+        image.className = 'personal-album-cover w-full';
+        image.src = cover ? getPhotoUrl(cover) : '3x4.png';
+        image.alt = cover ? cover.caption || album.name : album.name;
+        image.loading = 'lazy';
+
+        const details = document.createElement('div');
+        details.className = 'p-5';
+        const title = document.createElement('h3');
+        title.className = 'text-xl font-black text-gray-900 dark:text-white';
+        title.textContent = album.name;
+        const description = document.createElement('p');
+        description.className = 'text-sm text-gray-600 dark:text-slate-400 mt-2 min-h-10';
+        description.textContent = album.description || 'Album foto pribadi.';
+        const count = document.createElement('span');
+        count.className = 'inline-flex items-center gap-2 mt-4 text-sm font-bold text-emerald-700 dark:text-emerald-300';
+        count.innerHTML = '<i class="fas fa-camera" aria-hidden="true"></i>';
+        count.append(document.createTextNode(`${album.photos.length} foto`));
+        details.append(title, description, count);
+        card.append(image, details);
+        card.addEventListener('click', () => openAlbum(album.id));
+        albumsGrid.append(card);
+      });
+    }
+
+    function renderAlbumPhotos() {
+      const album = getAlbum(selectedAlbumId);
+      if (!album) return;
+      document.getElementById('personalGalleryAlbumTitle').textContent = album.name;
+      document.getElementById('personalGalleryAlbumDescription').textContent = album.description || '';
+      photoGrid.replaceChildren();
+      document.getElementById('personalGalleryNoPhotos').classList.toggle('hidden', album.photos.length > 0);
+
+      album.photos.forEach((photo, index) => {
+        const figure = document.createElement('figure');
+        figure.className = 'personal-photo-card overflow-hidden rounded-2xl bg-white dark:bg-slate-800 shadow-lg';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'block w-full overflow-hidden focus:outline-none focus:ring-4 focus:ring-emerald-300';
+        button.setAttribute('aria-label', `Lihat foto ${photo.caption || `nomor ${index + 1}`}`);
+        const image = document.createElement('img');
+        image.className = 'w-full object-cover transition-transform duration-500 hover:scale-[1.03]';
+        image.src = getPhotoUrl(photo);
+        image.alt = photo.caption || album.name;
+        image.loading = 'lazy';
+        button.append(image);
+        button.addEventListener('click', () => openLightbox(index, button));
+        const caption = document.createElement('figcaption');
+        caption.className = 'p-4 text-sm font-semibold text-gray-700 dark:text-slate-200';
+        caption.textContent = photo.caption || album.name;
+        figure.append(button, caption);
+        photoGrid.append(figure);
+      });
+    }
+
+    function openAlbum(albumId) {
+      selectedAlbumId = albumId;
+      albumsGrid.classList.add('hidden');
+      albumView.classList.remove('hidden');
+      renderAlbumPhotos();
+      document.getElementById('personalGalleryAlbumTitle').focus?.();
+    }
+
+    function showAlbumList() {
+      selectedAlbumId = null;
+      albumView.classList.add('hidden');
+      albumsGrid.classList.remove('hidden');
+    }
+
+    function renderAlbumSelect() {
+      albumSelect.replaceChildren();
+      albums.forEach(album => {
+        const option = document.createElement('option');
+        option.value = album.id;
+        option.textContent = album.name;
+        albumSelect.append(option);
+      });
+      if (managerAlbumId && getAlbum(managerAlbumId)) albumSelect.value = managerAlbumId;
+      albumSelect.disabled = albums.length === 0;
+    }
+
+    function renderManagePhotos() {
+      const container = document.getElementById('personalGalleryManagePhotoList');
+      container.replaceChildren();
+      const album = getAlbum(managerAlbumId);
+      if (!album || album.photos.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'rounded-xl bg-emerald-50 dark:bg-slate-700 p-4 text-sm text-gray-600 dark:text-slate-300';
+        empty.textContent = album ? 'Belum ada foto di album ini.' : 'Pilih album untuk mengelola foto.';
+        container.append(empty);
+        return;
+      }
+
+      album.photos.forEach((photo, index) => {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-[4rem_minmax(0,1fr)] sm:grid-cols-[5rem_minmax(0,1fr)_auto] gap-3 items-center rounded-2xl border border-emerald-100 dark:border-slate-600 p-3';
+        const image = document.createElement('img');
+        image.className = 'w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-xl bg-emerald-50';
+        image.src = getPhotoUrl(photo);
+        image.alt = photo.caption || album.name;
+        image.loading = 'lazy';
+
+        const detail = document.createElement('div');
+        detail.className = 'min-w-0';
+        const captionInput = document.createElement('input');
+        captionInput.maxLength = 160;
+        captionInput.value = photo.caption || '';
+        captionInput.placeholder = 'Caption foto';
+        captionInput.className = 'w-full min-w-0 rounded-lg border border-emerald-100 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-gray-800 dark:text-white';
+        captionInput.addEventListener('change', async () => {
+          const previousCaption = photo.caption;
+          photo.caption = captionInput.value.trim();
+          try {
+            await persistAndRender();
+          } catch (error) {
+            photo.caption = previousCaption;
+            setMessage(managerStatus, `Caption gagal disimpan: ${error.message || 'penyimpanan tidak tersedia.'}`, true);
+          }
+        });
+        const coverLabel = document.createElement('p');
+        coverLabel.className = 'text-xs font-bold text-emerald-700 dark:text-emerald-300 mt-2';
+        coverLabel.textContent = album.coverId === photo.id ? 'Cover album' : 'Foto album';
+        detail.append(captionInput, coverLabel);
+
+        const actions = document.createElement('div');
+        actions.className = 'col-span-2 sm:col-span-1 flex flex-wrap gap-2';
+        const makeButton = (label, action, disabled) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'px-3 py-2 rounded-lg bg-emerald-50 dark:bg-slate-700 text-emerald-800 dark:text-emerald-200 text-xs font-bold hover:bg-emerald-100 dark:hover:bg-slate-600 disabled:opacity-40';
+          button.textContent = label;
+          button.disabled = !!disabled;
+          button.addEventListener('click', action);
+          return button;
+        };
+        actions.append(
+          makeButton('↑', () => movePhoto(index, -1), index === 0),
+          makeButton('↓', () => movePhoto(index, 1), index === album.photos.length - 1),
+          makeButton(album.coverId === photo.id ? 'Cover' : 'Jadikan Cover', () => setAlbumCover(photo.id), album.coverId === photo.id),
+          makeButton('Ganti', () => {
+            replacementTargetId = photo.id;
+            replaceInput.value = '';
+            replaceInput.click();
+          }),
+          makeButton('Hapus', () => deletePhoto(photo.id), false)
+        );
+        row.append(image, detail, actions);
+        container.append(row);
+      });
+    }
+
+    function renderPendingPhotos() {
+      pendingGrid.replaceChildren();
+      const pendingCount = pendingPhotos.length + (pendingReplacement ? 1 : 0);
+      uploadPreview.classList.toggle('hidden', pendingCount === 0);
+      savePhotosButton.disabled = pendingCount === 0;
+
+      pendingPhotos.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl bg-white dark:bg-slate-800 p-2';
+        const image = document.createElement('img');
+        image.className = 'w-full h-28 object-cover rounded-lg';
+        image.src = item.previewUrl;
+        image.alt = item.caption;
+        const caption = document.createElement('input');
+        caption.value = item.caption;
+        caption.maxLength = 160;
+        caption.className = 'mt-2 w-full min-w-0 rounded-lg border border-emerald-100 dark:border-slate-600 bg-white dark:bg-slate-900 px-2 py-2 text-xs text-gray-800 dark:text-white';
+        caption.addEventListener('input', () => { item.caption = caption.value; });
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'mt-2 text-xs font-bold text-emerald-700 dark:text-emerald-300';
+        remove.textContent = 'Hapus dari pilihan';
+        remove.addEventListener('click', () => {
+          URL.revokeObjectURL(item.previewUrl);
+          pendingPhotos.splice(index, 1);
+          renderPendingPhotos();
+        });
+        card.append(image, caption, remove);
+        pendingGrid.append(card);
+      });
+
+      if (pendingReplacement) {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border-2 border-emerald-400 bg-white dark:bg-slate-800 p-2';
+        const image = document.createElement('img');
+        image.className = 'w-full h-28 object-cover rounded-lg';
+        image.src = pendingReplacement.previewUrl;
+        image.alt = `Preview pengganti ${pendingReplacement.file.name}`;
+        const label = document.createElement('p');
+        label.className = 'mt-2 text-xs font-bold text-emerald-700 dark:text-emerald-300';
+        label.textContent = `Pengganti: ${pendingReplacement.file.name}`;
+        const cancel = document.createElement('button');
+        cancel.type = 'button';
+        cancel.className = 'mt-2 text-xs font-bold text-emerald-700 dark:text-emerald-300';
+        cancel.textContent = 'Batalkan penggantian';
+        cancel.addEventListener('click', () => {
+          URL.revokeObjectURL(pendingReplacement.previewUrl);
+          pendingReplacement = null;
+          replacementTargetId = null;
+          renderPendingPhotos();
+        });
+        card.append(image, label, cancel);
+        pendingGrid.append(card);
+      }
+    }
+
+    async function persistAndRender() {
+      await writeAlbums();
+      renderAlbums();
+      if (selectedAlbumId) renderAlbumPhotos();
+      renderAlbumSelect();
+      renderManagePhotos();
+      setMessage(managerStatus, 'Perubahan berhasil disimpan di browser ini.', false);
+    }
+
+    async function saveAlbumDetails() {
+      const name = albumNameInput.value.trim();
+      if (!name) {
+        setMessage(managerStatus, 'Nama album tidak boleh kosong.', true);
+        albumNameInput.focus();
+        return;
+      }
+      if (!managerAlbumId || !getAlbum(managerAlbumId)) {
+        managerAlbumId = createId();
+        albums.push({ id: managerAlbumId, name, description: '', coverId: null, photos: [] });
+      }
+      const album = getAlbum(managerAlbumId);
+      album.name = name;
+      album.description = albumDescriptionInput.value.trim();
+      try {
+        await persistAndRender();
+      } catch (error) {
+        setMessage(managerStatus, `Album gagal disimpan: ${error.message || 'penyimpanan browser tidak tersedia.'}`, true);
+      }
+    }
+
+    async function movePhoto(index, offset) {
+      const album = getAlbum(managerAlbumId);
+      const target = index + offset;
+      if (!album || target < 0 || target >= album.photos.length) return;
+      [album.photos[index], album.photos[target]] = [album.photos[target], album.photos[index]];
+      try {
+        await persistAndRender();
+      } catch (error) {
+        setMessage(managerStatus, `Urutan foto gagal disimpan: ${error.message || 'penyimpanan tidak tersedia.'}`, true);
+      }
+    }
+
+    async function setAlbumCover(photoId) {
+      const album = getAlbum(managerAlbumId);
+      if (!album) return;
+      album.coverId = photoId;
+      try {
+        await persistAndRender();
+      } catch (error) {
+        setMessage(managerStatus, `Cover album gagal disimpan: ${error.message || 'penyimpanan tidak tersedia.'}`, true);
+      }
+    }
+
+    async function deletePhoto(photoId) {
+      const album = getAlbum(managerAlbumId);
+      if (!album) return;
+      album.photos = album.photos.filter(photo => photo.id !== photoId);
+      releasePhotoUrl(photoId);
+      if (album.coverId === photoId) album.coverId = album.photos[0] ? album.photos[0].id : null;
+      try {
+        await persistAndRender();
+      } catch (error) {
+        setMessage(managerStatus, `Foto gagal dihapus: ${error.message || 'penyimpanan tidak tersedia.'}`, true);
+      }
+    }
+
+    async function savePendingPhotos() {
+      if (!managerAlbumId || !getAlbum(managerAlbumId)) {
+        await saveAlbumDetails();
+        if (!managerAlbumId || !getAlbum(managerAlbumId)) return;
+      }
+      const album = getAlbum(managerAlbumId);
+      if (!album) return;
+
+      if (pendingReplacement) {
+        const photo = album.photos.find(item => item.id === replacementTargetId);
+        if (photo) {
+          releasePhotoUrl(photo.id);
+          photo.blob = pendingReplacement.file;
+          delete photo.src;
+        }
+        URL.revokeObjectURL(pendingReplacement.previewUrl);
+        pendingReplacement = null;
+        replacementTargetId = null;
+      }
+
+      pendingPhotos.forEach(item => {
+        album.photos.push({
+          id: createId(),
+          blob: item.file,
+          caption: item.caption.trim() || item.file.name
+        });
+        URL.revokeObjectURL(item.previewUrl);
+      });
+      pendingPhotos = [];
+      if (!album.coverId && album.photos[0]) album.coverId = album.photos[0].id;
+
+      try {
+        await persistAndRender();
+        renderPendingPhotos();
+        setMessage(managerStatus, 'Foto berhasil disimpan di browser ini.', false);
+      } catch (error) {
+        setMessage(managerStatus, `Foto gagal disimpan: ${error.message || 'ruang penyimpanan browser mungkin penuh.'}`, true);
+      }
+    }
+
+    function openManager() {
+      managerPreviousFocus = document.activeElement;
+      bodyWasLockedForManager = document.body.classList.contains('overflow-hidden');
+      manager.classList.remove('hidden');
+      manager.classList.add('flex');
+      manager.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('overflow-hidden');
+      renderAlbumSelect();
+      const album = getAlbum(managerAlbumId) || albums[0];
+      managerAlbumId = album ? album.id : null;
+      renderAlbumSelect();
+      if (album) {
+        albumNameInput.value = album.name;
+        albumDescriptionInput.value = album.description || '';
+      } else {
+        albumNameInput.value = '';
+        albumDescriptionInput.value = '';
+      }
+      renderManagePhotos();
+      setMessage(managerStatus, 'Album dan foto tersimpan hanya di browser ini; untuk dibagikan, unggah file ke hosting.', false);
+      document.getElementById('personalGalleryManagerClose').focus();
+    }
+
+    function closeManager() {
+      manager.classList.add('hidden');
+      manager.classList.remove('flex');
+      manager.setAttribute('aria-hidden', 'true');
+      if (!bodyWasLockedForManager) document.body.classList.remove('overflow-hidden');
+      if (managerPreviousFocus && typeof managerPreviousFocus.focus === 'function') managerPreviousFocus.focus();
+    }
+
+    function openLightbox(index, focusElement) {
+      const album = getAlbum(selectedAlbumId);
+      if (!album || album.photos.length === 0) return;
+      lightboxPreviousFocus = focusElement || document.activeElement;
+      bodyWasLockedForLightbox = document.body.classList.contains('overflow-hidden');
+      lightboxIndex = index;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('overflow-hidden');
+      renderLightboxPhoto();
+      document.getElementById('personalGalleryLightboxClose').focus();
+    }
+
+    function renderLightboxPhoto() {
+      const album = getAlbum(selectedAlbumId);
+      if (!album || album.photos.length === 0) return;
+      const photo = album.photos[lightboxIndex];
+      const image = document.getElementById('personalGalleryLightboxImage');
+      image.src = getPhotoUrl(photo);
+      image.alt = photo.caption || album.name;
+      document.getElementById('personalGalleryLightboxCaption').textContent = photo.caption || album.name;
+      document.getElementById('personalGalleryLightboxCounter').textContent = `${lightboxIndex + 1} / ${album.photos.length} · ${album.name}`;
+    }
+
+    function changeLightboxPhoto(direction) {
+      const album = getAlbum(selectedAlbumId);
+      if (!album || album.photos.length === 0) return;
+      lightboxIndex = (lightboxIndex + direction + album.photos.length) % album.photos.length;
+      renderLightboxPhoto();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      lightbox.setAttribute('aria-hidden', 'true');
+      if (!bodyWasLockedForLightbox) document.body.classList.remove('overflow-hidden');
+      if (lightboxPreviousFocus && typeof lightboxPreviousFocus.focus === 'function') lightboxPreviousFocus.focus();
+    }
+
+    document.getElementById('personalGalleryBack').addEventListener('click', showAlbumList);
+    document.getElementById('personalGalleryManage').addEventListener('click', openManager);
+    document.getElementById('personalGalleryManagerClose').addEventListener('click', closeManager);
+    manager.addEventListener('click', event => {
+      if (event.target === manager) closeManager();
+    });
+    albumSelect.addEventListener('change', () => {
+      managerAlbumId = albumSelect.value;
+      const album = getAlbum(managerAlbumId);
+      albumNameInput.value = album ? album.name : '';
+      albumDescriptionInput.value = album ? album.description || '' : '';
+      renderManagePhotos();
+      setMessage(managerStatus, '', false);
+    });
+    document.getElementById('personalGalleryNewAlbum').addEventListener('click', () => {
+      managerAlbumId = null;
+      albumSelect.value = '';
+      albumNameInput.value = '';
+      albumDescriptionInput.value = '';
+      renderManagePhotos();
+      setMessage(managerStatus, 'Isi nama dan deskripsi, lalu simpan album baru.', false);
+      albumNameInput.focus();
+    });
+    document.getElementById('personalGallerySaveAlbum').addEventListener('click', saveAlbumDetails);
+    fileInput.addEventListener('change', () => {
+      const files = Array.from(fileInput.files || []);
+      fileInput.value = '';
+      if (!files.length) return;
+      if (!managerAlbumId && !albumNameInput.value.trim()) {
+        setMessage(managerStatus, 'Buat atau pilih album dan isi namanya sebelum menambahkan foto.', true);
+        return;
+      }
+      files.forEach(file => {
+        if (!acceptedImageTypes.includes(file.type)) {
+          setMessage(managerStatus, `${file.name}: gunakan foto JPG, PNG, atau WebP.`, true);
+          return;
+        }
+        if (file.size > maximumImageSize) {
+          setMessage(managerStatus, `${file.name}: ukuran foto melebihi 15 MB.`, true);
+          return;
+        }
+        pendingPhotos.push({
+          file,
+          caption: file.name.replace(/\.[^.]+$/, ''),
+          previewUrl: URL.createObjectURL(file)
+        });
+      });
+      renderPendingPhotos();
+    });
+    replaceInput.addEventListener('change', () => {
+      const file = replaceInput.files && replaceInput.files[0];
+      replaceInput.value = '';
+      if (!file) return;
+      if (!acceptedImageTypes.includes(file.type) || file.size > maximumImageSize) {
+        setMessage(managerStatus, 'Pilih foto JPG, PNG, atau WebP dengan ukuran maksimal 15 MB.', true);
+        return;
+      }
+      if (pendingReplacement) URL.revokeObjectURL(pendingReplacement.previewUrl);
+      pendingReplacement = { file, previewUrl: URL.createObjectURL(file) };
+      renderPendingPhotos();
+      setMessage(managerStatus, 'Preview foto pengganti siap. Simpan untuk menerapkan perubahan.', false);
+    });
+    savePhotosButton.addEventListener('click', savePendingPhotos);
+    document.getElementById('personalGalleryLightboxClose').addEventListener('click', closeLightbox);
+    document.getElementById('personalGalleryLightboxPrevious').addEventListener('click', () => changeLightboxPhoto(-1));
+    document.getElementById('personalGalleryLightboxNext').addEventListener('click', () => changeLightboxPhoto(1));
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', event => {
+      if (!lightbox.classList.contains('hidden')) {
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowLeft') changeLightboxPhoto(-1);
+        if (event.key === 'ArrowRight') changeLightboxPhoto(1);
+      } else if (event.key === 'Escape' && !manager.classList.contains('hidden')) {
+        closeManager();
+      }
+    });
+
+    async function initializeGallery() {
+      try {
+        const storedAlbums = await readAlbums();
+        albums = Array.isArray(storedAlbums) ? storedAlbums : initialAlbums;
+        if (!Array.isArray(storedAlbums)) await writeAlbums();
+        setMessage(galleryStatus, 'Album dan unggahan lokal tersedia di browser ini.', false);
+      } catch (error) {
+        albums = initialAlbums;
+        setMessage(galleryStatus, `Penyimpanan album tidak tersedia: ${error.message || 'fitur browser dibatasi.'} Foto bawaan tetap dapat dilihat.`, true);
+      }
+      renderAlbums();
+    }
+
+    initializeGallery();
+  })();
+</script>
+<script>
+  (() => {
+    const galleryItems = Array.from(document.querySelectorAll('#home-gallery [data-home-photo]'));
+    const lightbox = document.getElementById('homeGalleryLightbox');
+    const lightboxImage = document.getElementById('homeGalleryLightboxImage');
+    const lightboxCaption = document.getElementById('homeGalleryLightboxCaption');
+    const closeButton = document.getElementById('homeGalleryLightboxClose');
+    let activeGalleryItem = null;
+    let bodyWasLocked = false;
+
+    function openGalleryLightbox(item) {
+      const image = item.querySelector('img');
+      if (!image) return;
+      activeGalleryItem = item;
+      bodyWasLocked = document.body.classList.contains('overflow-hidden');
+      lightboxImage.src = image.currentSrc || image.src;
+      lightboxImage.alt = image.alt;
+      lightboxCaption.textContent = image.alt;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('overflow-hidden');
+      closeButton.focus();
+    }
+
+    function closeGalleryLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImage.removeAttribute('src');
+      if (!bodyWasLocked) document.body.classList.remove('overflow-hidden');
+      if (activeGalleryItem) activeGalleryItem.focus();
+    }
+
+    galleryItems.forEach(item => item.addEventListener('click', () => openGalleryLightbox(item)));
+    closeButton.addEventListener('click', closeGalleryLightbox);
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) closeGalleryLightbox();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !lightbox.classList.contains('hidden')) closeGalleryLightbox();
+    });
+
+    const revealItems = Array.from(document.querySelectorAll('.home-reveal'));
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.body.classList.add('home-motion-ready');
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('is-visible'));
     }
   })();
 </script>
-
 </body>
 </html>

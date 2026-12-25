@@ -1,0 +1,3444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wilda Rahma | Keahlian</title>
+  <link rel="icon" type="image/png" href="sehat-ai-logo.png?v=2">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  
+  <!-- Font Awesome untuk ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fdf6ec 0%, #e8f5e8 100%);
+      overflow-x: hidden;
+      transition: all 0.3s ease;
+    }
+
+    /* 🌙 Dark Mode */
+    body.dark {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: white;
+    }
+
+    body.dark .bg-white { background: #334155 !important; }
+    body.dark .bg-white\/80 { background: rgba(51, 65, 85, 0.8) !important; }
+    body.dark .bg-white\/70 { background: rgba(51, 65, 85, 0.7) !important; }
+    body.dark .bg-emerald-50 { background: #1e293b !important; }
+    body.dark .text-gray-900 { color: #f1f5f9 !important; }
+    body.dark .text-gray-600 { color: #94a3b8 !important; }
+    body.dark .text-gray-700 { color: #cbd5e1 !important; }
+    body.dark input[readonly] { color: #e2e8f0 !important; }
+
+    /* Bunga di ujung form */
+    .form-flower {
+      position: absolute;
+      font-size: 20px;
+      animation: wiggle 2s ease-in-out infinite;
+    }
+
+    .form-flower.top-left { top: -10px; left: -10px; }
+    .form-flower.top-right { top: -10px; right: -10px; }
+    .form-flower.bottom-left { bottom: -10px; left: -10px; }
+    .form-flower.bottom-right { bottom: -10px; right: -10px; }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(5deg) scale(1.1); }
+      75% { transform: rotate(-5deg) scale(1.1); }
+    }
+
+    /* Logo WR Animation */
+    .logo-wr {
+      background: linear-gradient(45deg, #10b981, #059669, #047857);
+      background-size: 300% 300%;
+      animation: gradientShift 3s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Fade in animations */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    /* Portfolio tampil kembali sebagai bagian dari halaman utama. */
+    #portfolio { display: block; }
+    #portfolio, #contact { scroll-margin-top: 5rem; }
+
+    #portfolioGrid > .group {
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #portfolioGrid > .group > .relative {
+      height: 16rem;
+      flex: 0 0 16rem;
+    }
+
+    #portfolioGrid > .group > .p-8 {
+      flex: 1;
+      min-height: 14rem;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Stagger animation untuk skills */
+    .skill-item:nth-child(1) { animation-delay: 0.1s; }
+    .skill-item:nth-child(2) { animation-delay: 0.2s; }
+    .skill-item:nth-child(3) { animation-delay: 0.3s; }
+    .skill-item:nth-child(4) { animation-delay: 0.4s; }
+    .skill-item:nth-child(5) { animation-delay: 0.5s; }
+
+    /* Glow effect */
+    .glow-emerald {
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    }
+
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* Form input animasi */
+    .form-input {
+      transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .form-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .form-input:hover {
+      transform: translateY(-1px);
+    }
+
+    /* File upload styling */
+    .file-upload {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+    }
+    
+    .file-upload input[type=file] {
+      position: absolute;
+      left: -9999px;
+    }
+
+    /* Peta styling */
+    .map-container {
+      height: 350px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      border: 3px solid rgba(255,255,255,0.5);
+      position: relative;
+    }
+
+    .map-container::before {
+      content: '🌸';
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 24px;
+      z-index: 1000;
+      animation: wiggle 3s ease-in-out infinite;
+    }
+
+    /* Timeline styling */
+    .timeline-item {
+      position: relative;
+      padding-left: 40px;
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 18px;
+      top: 0;
+      bottom: -20px;
+      width: 2px;
+      background: linear-gradient(to bottom, #10b981, #059669);
+    }
+    
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 8px;
+      width: 16px;
+      height: 16px;
+      background: linear-gradient(45deg, #10b981, #059669);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px white;
+    }
+
+    /* Pulse animation */
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .pulse { animation: pulse 2s infinite; }
+
+    /* Mode toggle button */
+    .mode-toggle {
+      background: linear-gradient(45deg, #10b981, #059669);
+      transition: all 0.3s ease;
+    }
+
+    .mode-toggle:hover {
+      transform: scale(1.1) rotate(180deg);
+    }
+
+    /* Custom Leaflet marker */
+    .custom-marker {
+      background: white;
+      border: 4px solid #10b981;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+
+    /* Update Navbar Mobile */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 75%; /* Lebar menu mobile */
+  max-width: 300px;
+  background: white;
+  z-index: 60;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+}
+
+body.dark .mobile-menu {
+  background: #1e293b;
+}
+
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
+/* Overlay saat menu terbuka */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 55;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.menu-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Keep the overlay below the header so mobile menu links remain clickable. */
+.menu-overlay { z-index: 45; }
+header { z-index: 50; }
+
+/* Support for iPhone Notch */
+header.fixed {
+  padding-top: env(safe-area-inset-top);
+}
+
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+    animation: spin-slow 8s linear infinite;
+}
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+.animate-float-delayed {
+    animation: float 3s ease-in-out infinite 1.5s;
+}
+/* Perbaikan transisi form rute */
+#routeForm {
+  z-index: 40;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+/* Pastikan kontainer peta memiliki rasio yang baik di mobile */
+.map-wrapper {
+  min-height: 450px;
+}
+
+/* Mobile animation and layout safeguards */
+* { box-sizing: border-box; }
+html { overflow-x: hidden; }
+body { min-width: 0; overflow-x: hidden; }
+img, iframe, video { max-width: 100%; }
+button, input, select, textarea { font: inherit; }
+.mobile-menu { max-width: min(300px, 86vw); padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+.fade-in-up { will-change: transform, opacity; }
+.form-input:focus { transform: translateY(-1px); }
+    .personal-gallery {
+      position: relative;
+      isolation: isolate;
+    }
+    .gallery-stage {
+      position: relative;
+      max-width: 640px;
+      min-height: 280px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 1.8rem;
+      background: rgba(255, 255, 255, 0.78);
+      border: 2px solid rgba(16, 185, 129, 0.16);
+      box-shadow: 0 24px 60px rgba(16, 185, 129, 0.14);
+    }
+    body.dark .gallery-stage { background: rgba(51, 65, 85, 0.78); }
+    .gallery-slide {
+      display: none;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      min-height: 330px;
+    }
+    .gallery-slide.active { display: grid; animation: gallery-enter 0.55s ease both; }
+    .gallery-visual { position: relative; min-height: 330px; overflow: hidden; }
+    .gallery-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.04), rgba(236, 72, 153, 0.16));
+      pointer-events: none;
+    }
+    .gallery-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+    .gallery-slide.active .gallery-visual img { transform: scale(1.04); }
+    .gallery-content { display: flex; flex-direction: column; justify-content: center; padding: 34px 42px; }
+    .gallery-kicker { color: #059669; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.78rem; }
+    .gallery-content h4 { margin: 10px 0 12px; font-size: clamp(1.55rem, 2.5vw, 2.25rem); line-height: 1.12; font-weight: 900; color: #064e3b; }
+    body.dark .gallery-content h4 { color: #a7f3d0; }
+    .gallery-content p { color: #64748b; line-height: 1.65; font-size: 0.94rem; }
+    body.dark .gallery-content p { color: #cbd5e1; }
+    .gallery-note { display: flex; align-items: center; gap: 10px; margin-top: 18px; color: #059669; font-weight: 700; font-size: 0.86rem; }
+    .gallery-note i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 11px; background: #d1fae5; }
+    .gallery-controls { max-width: 640px; display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 14px auto 0; }
+    .gallery-arrow { width: 36px; height: 36px; border: 0; border-radius: 11px; background: #059669; color: white; box-shadow: 0 6px 14px rgba(5, 150, 105, 0.25); cursor: pointer; transition: transform 0.2s ease, background 0.2s ease; }
+    .gallery-arrow:hover { transform: translateY(-3px); background: #047857; }
+    .gallery-dots { display: flex; justify-content: center; gap: 9px; }
+    .gallery-dot { width: 11px; height: 11px; border: 0; border-radius: 50%; padding: 0; background: #a7f3d0; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease; }
+    .gallery-dot.active { transform: scale(1.45); background: #059669; }
+    .gallery-counter { font-size: 0.75rem; font-weight: 800; color: #64748b; }
+    body.dark .gallery-counter { color: #cbd5e1; }
+    @keyframes gallery-enter { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
+
+    /* Contact section */
+    #contact { background: linear-gradient(135deg, #fffdf8 0%, #ecfdf5 52%, #d1fae5 100%); }
+    body.dark #contact { background: linear-gradient(135deg, #12251f 0%, #0f2f26 55%, #071a15 100%); }
+    #contact .contact-orb { position: absolute; width: 20rem; height: 20rem; border-radius: 999px; background: rgba(52, 211, 153, .13); filter: blur(2px); pointer-events: none; animation: contact-drift 12s ease-in-out infinite; }
+    #contact .contact-orb:first-child { top: -8rem; right: -5rem; }
+    #contact .contact-orb:nth-child(2) { bottom: -9rem; left: -7rem; width: 17rem; height: 17rem; animation-delay: -5s; }
+    @keyframes contact-drift { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, 16px, 0); } }
+    #contact .contact-kicker { color: #059669; font-size: .75rem; font-weight: 800; letter-spacing: .28em; }
+    body.dark #contact .contact-kicker { color: #6ee7b7; }
+    #contact .contact-heading { max-width: 760px; color: #064e3b; font-size: clamp(2.35rem, 5vw, 4.75rem); line-height: 1.04; letter-spacing: -.03em; }
+    body.dark #contact .contact-heading { color: #d1fae5; }
+    #contact .contact-glass { background: rgba(255, 255, 255, .68); border: 1px solid rgba(255, 255, 255, .82); box-shadow: 0 18px 50px rgba(6, 78, 59, .11); backdrop-filter: blur(18px); }
+    body.dark #contact .contact-glass { background: rgba(20, 51, 43, .72); border-color: rgba(110, 231, 183, .14); box-shadow: 0 18px 50px rgba(0, 0, 0, .22); }
+    #contact .availability-dot { width: 10px; height: 10px; border-radius: 999px; background: #22c55e; box-shadow: 0 0 0 0 rgba(34, 197, 94, .55); animation: contact-pulse 2s infinite; }
+    @keyframes contact-pulse { 70% { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
+    #contact .contact-card, #contact .social-card { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+    #contact .contact-card:hover, #contact .social-card:hover { transform: translateY(-6px); box-shadow: 0 20px 42px rgba(6, 78, 59, .15); border-color: rgba(16, 185, 129, .45); }
+    #contact .contact-icon { transition: transform .35s ease; }
+    #contact .contact-card:hover .contact-icon, #contact .social-card:hover .contact-icon { transform: rotate(-8deg) scale(1.1); }
+    #contact .contact-input { transition: border-color .25s ease, box-shadow .25s ease, background .25s ease; }
+    #contact .contact-input:focus { outline: none; border-color: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, .14); background: rgba(255, 255, 255, .94); }
+    body.dark #contact .contact-input:focus { background: rgba(15, 23, 42, .75); }
+    #contact .contact-button { transition: transform .25s ease, box-shadow .25s ease; }
+    #contact .contact-button:hover { transform: translateY(-3px); box-shadow: 0 14px 26px rgba(5, 150, 105, .28); }
+    #contact .contact-button.is-loading { pointer-events: none; opacity: .78; }
+    #contact .contact-line { width: 72px; height: 3px; border-radius: 999px; background: linear-gradient(90deg, #34d399, #047857); animation: contact-line 2.4s ease-in-out infinite; }
+    @keyframes contact-line { 0%, 100% { transform: scaleX(.65); opacity: .55; } 50% { transform: scaleX(1.25); opacity: 1; } }
+
+@media (max-width: 768px) {
+  header .max-w-7xl { padding-left: 1rem; padding-right: 1rem; }
+  #modeToggle { top: calc(1rem + env(safe-area-inset-top)); right: 1rem; }
+  .mobile-menu { height: 100dvh; padding-top: calc(2rem + env(safe-area-inset-top)); }
+  .map-wrapper { min-height: 360px; }
+  #routeForm { left: 0.75rem; right: 0.75rem; padding: 1rem; }
+  .form-input { font-size: 16px; }
+  .modal-location { padding: 0.75rem; }
+  .modal-location > div { max-height: calc(100dvh - 1.5rem); overflow-y: auto; border-radius: 1.5rem; }
+  .modal-location form { padding: 1.25rem; }
+  .modal-location input, .modal-location select, .modal-location textarea { min-width: 0; }
+  #portfolioGrid > .group > .relative { height: 14rem; flex-basis: 14rem; }
+  .gallery-slide { grid-template-columns: 1fr; }
+  .gallery-visual { min-height: 220px; max-height: 240px; }
+  .gallery-content { padding: 24px 22px 28px; }
+  .gallery-stage, .gallery-slide { min-height: 0; }
+  #contact .contact-heading { font-size: clamp(2.2rem, 11vw, 3.4rem); }
+  #contact .contact-button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+  /* Layout refinements: retain the existing palette, content, and interactions. */
+  header.fixed {
+    top: 1rem;
+    left: 1.25rem;
+    width: calc(100% - 2.5rem);
+    border: 1px solid rgba(16, 185, 129, 0.16);
+    border-radius: 1.5rem;
+    overflow: visible;
+  }
+
+  header > .max-w-7xl {
+    position: relative;
+  }
+
+  header > .max-w-7xl > .flex {
+    min-height: 4.75rem;
+    height: auto;
+  }
+
+  #modeToggle {
+    position: fixed;
+    z-index: 51;
+    top: 1.7rem;
+    right: max(2.5rem, calc((100vw - 80rem) / 2 + 2.5rem));
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.65rem;
+    display: grid;
+    place-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    header nav.hidden.md\:flex {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      gap: clamp(0.65rem, 1.1vw, 1.15rem);
+      white-space: nowrap;
+    }
+
+    header nav.hidden.md\:flex a {
+      font-size: 0.86rem;
+    }
+  }
+
+  section:not(#home) {
+    padding-top: clamp(4rem, 7vw, 6.5rem);
+    padding-bottom: clamp(4rem, 7vw, 6.5rem);
+    scroll-margin-top: 7rem;
+  }
+
+  #home {
+    min-height: min(52rem, 100svh);
+    padding-top: 7rem;
+    padding-bottom: 4rem;
+  }
+
+  #home > .max-w-6xl {
+    max-width: 76rem;
+  }
+
+  #home .grid {
+    column-gap: clamp(2.5rem, 7vw, 7rem);
+  }
+
+  #home h1 {
+    font-size: clamp(2.7rem, 5vw, 4.4rem);
+    line-height: 1.08;
+  }
+
+  #home .grid > div:last-child > .relative > .relative.z-10 {
+    width: clamp(18rem, 34vw, 25rem);
+    height: clamp(18rem, 34vw, 25rem);
+  }
+
+  #about .max-w-6xl,
+  #story .max-w-6xl,
+  #skills .max-w-6xl,
+  #biodata .max-w-6xl,
+  #portfolio .max-w-6xl,
+  #contact .max-w-6xl {
+    width: min(100%, 76rem);
+  }
+
+  #about .max-w-6xl {
+    gap: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .gallery-stage,
+  .gallery-controls {
+    max-width: 860px;
+    width: 100%;
+  }
+
+  .gallery-stage {
+    border-radius: 2rem;
+  }
+
+  #portfolioGrid {
+    align-items: stretch;
+  }
+
+  #portfolioGrid > .group > .relative {
+    height: clamp(14rem, 23vw, 18rem);
+    flex-basis: clamp(14rem, 23vw, 18rem);
+  }
+
+  #portfolioGrid > .group > .p-8 {
+    min-height: 0;
+    padding: clamp(1.25rem, 2.2vw, 2rem);
+  }
+
+  #lokasi .max-w-7xl {
+    width: min(100%, 76rem);
+  }
+
+  #lokasi .grid > div:first-child {
+    border-radius: 2rem;
+  }
+
+  #contact .max-w-6xl > .grid {
+    align-items: start;
+  }
+
+  #contact .max-w-6xl > .grid > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  #contact .max-w-6xl > .grid > div:first-child > .mt-10 {
+    margin-top: 0;
+  }
+
+  footer .max-w-6xl {
+    width: min(100%, 76rem);
+  }
+
+  @media (max-width: 1023px) {
+    header.fixed {
+      top: 0.75rem;
+      left: 0.75rem;
+      width: calc(100% - 1.5rem);
+    }
+
+    header nav.hidden.md\:flex {
+      display: none !important;
+    }
+
+    #mobile-menu-btn {
+      display: flex !important;
+      margin-left: auto;
+      margin-right: 0 !important;
+    }
+
+    #modeToggle {
+      top: 1.45rem;
+      right: 4.5rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    header.fixed {
+      top: 0.5rem;
+      left: 0.5rem;
+      width: calc(100% - 1rem);
+      border-radius: 1.25rem;
+    }
+
+    header > .max-w-7xl {
+      padding-left: 0.75rem;
+      padding-right: 0.5rem;
+    }
+
+    header > .max-w-7xl > .flex {
+      min-height: 4.25rem;
+    }
+
+    #mobile-menu-btn {
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-right: 0 !important;
+    }
+
+    #modeToggle {
+      top: 1.25rem;
+      right: 4.15rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      padding: 0.55rem;
+    }
+
+    #home {
+      min-height: auto;
+      padding-top: 8rem;
+      padding-bottom: 4rem;
+    }
+
+    #home .grid {
+      gap: 3rem;
+    }
+
+    #home .grid > div:last-child > .relative > .relative.z-10 {
+      width: min(72vw, 21rem);
+      height: min(72vw, 21rem);
+    }
+
+    #home h1 {
+      font-size: clamp(2.35rem, 11vw, 3.5rem);
+    }
+
+    #home .grid-cols-3 {
+      gap: 0.75rem;
+    }
+
+    #home .grid-cols-3 p {
+      font-size: 0.72rem;
+    }
+
+    #about .max-w-6xl {
+      gap: 3.5rem;
+    }
+
+    #biodata .grid {
+      gap: 1.25rem;
+    }
+
+    #biodata .rounded-\[3\.5rem\] {
+      border-radius: 1.75rem;
+      padding: 1.5rem;
+    }
+
+    #portfolioGrid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #portfolioGrid > .group > .relative {
+      height: 15rem;
+      flex-basis: 15rem;
+    }
+
+    #contact .max-w-6xl > .grid {
+      gap: 2.5rem;
+    }
+
+    #contact .max-w-6xl > .grid > div:first-child {
+      position: static;
+    }
+
+    #contact .contact-glass,
+    #contact .contact-card,
+    #contact .social-card {
+      min-width: 0;
+    }
+
+    #contact form,
+    #contact form > div {
+      min-width: 0;
+    }
+  }
+
+  @media (max-width: 380px) {
+    #home .flex.flex-wrap.gap-4 > a {
+      width: 100%;
+      justify-content: center;
+    }
+
+    #home .grid-cols-3 h4 {
+      font-size: 1.25rem;
+    }
+
+    #contact .social-card {
+      padding: 0.75rem;
+    }
+  }
+
+  #home {
+    isolation: isolate;
+  }
+
+  #heroBackgroundVideo {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+    pointer-events: none;
+  }
+
+  #home.has-background-video #heroBackgroundVideo {
+    display: block;
+  }
+
+  #home .hero-photo-frame {
+    transition: opacity 0.3s ease;
+  }
+
+  .hero-video-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(135deg, rgba(253, 246, 236, 0.28), rgba(232, 245, 232, 0.24));
+    transition: opacity 0.35s ease;
+  }
+
+  body.dark .hero-video-overlay {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.42), rgba(15, 23, 42, 0.38));
+  }
+
+  #home.has-background-video .hero-video-overlay {
+    opacity: 1;
+    transition: none !important;
+  }
+
+  #home > .max-w-6xl {
+    position: relative;
+    z-index: 2;
+  }
+
+  @media (max-width: 767px) {
+    #heroBackgroundVideo {
+      object-position: center 32%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #home.has-background-video #heroBackgroundVideo {
+      opacity: 0;
+    }
+
+    #home.has-background-video .hero-video-overlay {
+      opacity: 1;
+    }
+  }
+
+  .personal-album-card,
+  .personal-photo-card {
+    min-width: 0;
+  }
+
+  .mobile-menu {
+    overflow-y: auto;
+  }
+
+  .personal-album-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .personal-album-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .personal-album-cover {
+    height: 15rem;
+    object-fit: cover;
+  }
+
+  .personal-gallery-masonry {
+    columns: 1;
+    column-gap: 1.25rem;
+  }
+
+  .personal-photo-card {
+    break-inside: avoid;
+    margin-bottom: 1.25rem;
+  }
+
+  .personal-photo-card:nth-child(4n + 1) img { height: 23rem; }
+  .personal-photo-card:nth-child(4n + 2) img { height: 17rem; }
+  .personal-photo-card:nth-child(4n + 3) img { height: 20rem; }
+  .personal-photo-card:nth-child(4n) img { height: 15rem; }
+
+  .personal-gallery-lightbox-image {
+    max-height: min(72vh, 52rem);
+    object-fit: contain;
+  }
+
+  @media (min-width: 640px) {
+    .personal-gallery-masonry { columns: 2; }
+  }
+
+  @media (min-width: 1024px) {
+    .personal-gallery-masonry { columns: 3; }
+  }
+
+  @media (max-width: 639px) {
+    .personal-album-cover { height: 13rem; }
+    .personal-photo-card:nth-child(n) img { height: 17rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .personal-album-card { transition: none; }
+    .personal-album-card:hover { transform: none; }
+  }
+  </style>
+
+  <style>
+    body[data-page] section { display: none !important; }
+    body[data-page="skills"] #skills { display: block !important; }
+    body[data-page="skills"] footer { display: block !important; }
+  </style>
+
+  <style>
+    body[data-page] { animation: multipage-enter 260ms ease-out both; }
+    @keyframes multipage-enter { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { body[data-page] { animation: none; } }
+  </style>
+</head>
+
+<body class="relative" data-page="skills">
+<script>
+(() => {
+  const ids = [
+    'personalGallery','galleryDots','galleryPrev','galleryNext','galleryCounter','contactForm',
+    'bioName','bioBirth','bioAddress','bioEducation','cvName','cvBirth','cvAddress','cvEducation',
+    'profilePhoto','photoUpload','routeForm','startLocation','userOrigin','modalFormLocation'
+  ];
+  ids.forEach(id => {
+    if (!document.getElementById(id)) {
+      const dummy = document.createElement(id === 'profilePhoto' || id === 'photoUpload' ? 'img' : 'div');
+      dummy.id = id;
+      dummy.style.display = 'none';
+      if (id.endsWith('Form') || id === 'contactForm') dummy.setAttribute('data-page-dummy', 'true');
+      document.body.insertBefore(dummy, document.body.firstChild);
+    }
+  });
+})();
+</script>
+
+<!-- 🌸 Toggle Mode Button -->
+<button id="modeToggle" class="fixed top-6 right-6 z-50 mode-toggle p-3 rounded-2xl shadow-2xl glow-emerald">
+  <i class="fas fa-sun text-white text-xl dark:hidden"></i>
+  <i class="fas fa-moon text-white text-xl hidden dark:inline"></i>
+</button>
+
+<!-- Overlay -->
+<div id="menu-overlay" class="menu-overlay"></div>
+
+<header class="bg-white/95 backdrop-blur-md shadow-lg fixed top-0 w-full z-50 border-b border-emerald-100 dark:bg-slate-800/95 dark:border-slate-700">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="flex justify-between items-center h-20">
+      
+      <!-- Logo WR -->
+      <a href="index.html" class="flex items-center space-x-3 group">
+        <div class="w-11 h-11 rounded-xl overflow-hidden border-2 border-emerald-500 glow-emerald transition-transform group-hover:scale-110">
+          <img src="3x4.png" alt="Logo" class="w-full h-full object-cover">
+        </div>
+        <div class="flex flex-col">
+          <span class="font-black text-emerald-700 dark:text-emerald-400 text-lg leading-none">WILDA</span>
+          <span class="text-[10px] font-bold text-gray-500 tracking-[0.2em] dark:text-gray-400">PORTFOLIO</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu (Hidden on Mobile) -->
+      <nav class="hidden md:flex items-center gap-5">
+        <a href="index.html" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors" aria-current="false">Beranda</a>
+        <a href="about.html" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors" aria-current="false">Tentang</a>
+        <a href="story.html" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors" aria-current="false">Cerita</a>
+        
+        <a href="skills.html" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors text-emerald-700 dark:text-emerald-300 border-b-2 border-emerald-500" aria-current="page">Keahlian</a>
+        <a href="biodata.html" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors" aria-current="false">Biodata</a>
+        <a href="lokasi.html" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors" aria-current="false">Lokasi</a>
+        <a href="portfolio.html" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors" aria-current="false">Portfolio</a>
+        <a href="contact.html" class="nav-link font-bold text-gray-600 hover:text-emerald-600 dark:text-gray-300 transition-colors" aria-current="false">Kontak</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-emerald-50 dark:bg-slate-700 text-emerald-700 dark:text-emerald-400">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar Menu -->
+  <div id="mobile-menu" class="mobile-menu flex flex-col p-8">
+    <div class="flex justify-between items-center mb-10">
+      <span class="font-black text-emerald-600">MENU</span>
+      <button id="close-menu" class="text-gray-400 hover:text-red-500">
+        <i class="fas fa-times text-2xl"></i>
+      </button>
+    </div>
+    
+    <nav class="flex flex-col space-y-6">
+      <a href="index.html" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200" aria-current="false">
+        <i class="fas fa-home w-8 text-emerald-500"></i> <span>Beranda</span>
+      </a>
+      <a href="about.html" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200" aria-current="false">
+        <i class="fas fa-user w-8 text-emerald-500"></i> <span>Tentang</span>
+      </a>
+      <a href="story.html" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200" aria-current="false">
+        <i class="fas fa-images w-8 text-emerald-500"></i> <span>Cerita Saya</span>
+      </a>
+      
+      <a href="skills.html" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200 text-emerald-700 dark:text-emerald-300" aria-current="page">
+        <i class="fas fa-code w-8 text-emerald-500"></i> <span>Keahlian</span>
+      </a>
+      <a href="biodata.html" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200" aria-current="false">
+        <i class="fas fa-id-card w-8 text-emerald-500"></i> <span>Biodata</span>
+      </a>
+      <a href="lokasi.html" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200" aria-current="false">
+        <i class="fas fa-location-dot w-8 text-emerald-500"></i> <span>Lokasi</span>
+      </a>
+      <a href="portfolio.html" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200" aria-current="false">
+        <i class="fas fa-briefcase w-8 text-emerald-500"></i> <span>Portfolio</span>
+      </a>
+      <a href="contact.html" class="mobile-nav-link flex items-center space-x-4 text-xl font-bold text-gray-700 dark:text-gray-200" aria-current="false">
+        <i class="fas fa-envelope w-8 text-emerald-500"></i> <span>Kontak</span>
+      </a>
+    </nav>
+
+    <div class="mt-auto pt-10 border-t border-gray-100 dark:border-slate-700">
+      <p class="text-sm text-gray-500">Follow Me:</p>
+      <div class="flex space-x-4 mt-4">
+        <i class="fab fa-instagram text-2xl text-pink-500"></i>
+        <i class="fab fa-github text-2xl text-gray-800 dark:text-white"></i>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 🌿 HERO / HOME SECTION -->
+<section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+  <video id="heroBackgroundVideo" src="hero-background.mp4" autoplay muted loop playsinline preload="none" poster="3x4.png" aria-hidden="true" tabindex="-1"></video>
+  <div class="hero-video-overlay" aria-hidden="true"></div>
+  <!-- Elemen Dekoratif Background -->
+  <div class="absolute top-20 left-10 w-64 h-64 bg-emerald-200/30 dark:bg-emerald-900/20 rounded-full blur-3xl animate-pulse"></div>
+  <div class="absolute bottom-10 right-10 w-80 h-80 bg-emerald-300/20 dark:bg-emerald-800/10 rounded-full blur-3xl animate-bounce" style="animation-duration: 10s;"></div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      
+      <!-- Konten Teks -->
+      <div class="order-2 lg:order-1 fade-in-up">
+        <div class="inline-flex items-center space-x-2 bg-emerald-100 dark:bg-emerald-900/50 px-4 py-2 rounded-full text-emerald-700 dark:text-emerald-300 mb-6 border border-emerald-200 dark:border-emerald-800">
+          <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+          </span>
+          <span class="text-sm font-bold tracking-wide uppercase">Open for Collaboration</span>
+        </div>
+
+        <h1 class="text-4xl lg:text-4xl font-black text-gray-900 dark:text-white leading-tight mb-6">
+          Hi, I'm <span class="text-emerald-600 dark:text-emerald-400">Wilda Rahma</span>
+          <span class="inline-block animate-bounce">🌸</span>
+        </h1>
+
+        <p class="text-xl text-gray-600 dark:text-slate-400 mb-8 leading-relaxed max-w-xl">
+          Seorang mahasiswi <span class="font-semibold text-emerald-700 dark:text-emerald-300">Teknik Informatika</span> yang berdomisili di Sigli. Berfokus pada pengembangan web yang estetik dan fungsional.
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+          <a href="contact.html" class="px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-bold transition-all shadow-lg glow-emerald hover:scale-105 flex items-center">
+            Let's Talk <i class="fas fa-paper-plane ml-2 text-sm"></i>
+          </a>
+          <a href="portfolio.html" class="px-8 py-4 bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 border-2 border-emerald-600 dark:border-emerald-500 rounded-2xl font-bold transition-all hover:bg-emerald-50 dark:hover:bg-slate-700">
+            View Work
+          </a>
+          <button type="button" id="heroVideoSettings" aria-label="Atur video background Hero" title="Atur video background Hero" class="px-5 py-4 bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 border-2 border-emerald-200 dark:border-slate-600 rounded-2xl font-bold transition-all hover:bg-emerald-50 dark:hover:bg-slate-700">
+            <i class="fas fa-video mr-2" aria-hidden="true"></i>Video Background
+          </button>
+        </div>
+
+        <!-- Statistik Singkat -->
+        <div class="grid grid-cols-3 gap-4 mt-12 pt-12 border-t border-emerald-100 dark:border-slate-700">
+          <div>
+            <h4 class="text-2xl font-bold text-gray-900 dark:text-white">2+</h4>
+            <p class="text-sm text-gray-500 dark:text-slate-400">Tahun Belajar</p>
+          </div>
+          <div>
+            <h4 class="text-2xl font-bold text-gray-900 dark:text-white">3+</h4>
+            <p class="text-sm text-gray-500 dark:text-slate-400">Projek Selesai</p>
+          </div>
+          <div>
+            <h4 class="text-2xl font-bold text-gray-900 dark:text-white">100%</h4>
+            <p class="text-sm text-gray-500 dark:text-slate-400">Dedikasi</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ilustrasi / Image Hero -->
+      <div class="order-1 lg:order-2 flex justify-center items-center fade-in-up" style="animation-delay: 0.3s;">
+        <div class="relative">
+          <!-- Frame Foto Hero -->
+          <div class="hero-photo-frame relative z-10 w-72 h-72 md:w-96 md:h-96 rounded-[3rem] overflow-hidden border-8 border-white dark:border-slate-800 shadow-2xl rotate-3 float">
+            <img src="3x4.png" alt="Wilda Rahma" class="w-full h-full object-cover">
+          </div>
+          
+          <!-- Elemen Melayang -->
+          <div class="absolute -top-6 -right-6 z-20 bg-white dark:bg-slate-700 p-4 rounded-2xl shadow-xl animate-bounce pointer-events-none">
+            <span class="text-3xl">💻</span>
+          </div>
+          <div class="absolute -bottom-10 -left-10 z-20 bg-emerald-500 p-4 rounded-2xl shadow-xl text-white font-bold flex items-center gap-2 pointer-events-none">
+            <i class="fas fa-graduation-cap"></i> Informatics Student
+          </div>
+          
+          <!-- Background Shape -->
+          <div class="absolute inset-0 bg-emerald-100 dark:bg-emerald-900/30 -rotate-6 rounded-[3rem] -z-10 translate-x-4 translate-y-4"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 🌿 ABOUT SECTION -->
+<section id="about" class="py-24 px-4 bg-white dark:bg-slate-800 relative overflow-hidden">
+  <div class="absolute top-10 left-0 opacity-10 dark:opacity-5 pointer-events-none"><i class="fas fa-leaf text-[15rem] text-emerald-600 -rotate-45"></i></div>
+  <div class="max-w-6xl mx-auto relative z-10 space-y-20">
+    <div class="max-w-4xl fade-in-up">
+      <p class="text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-[0.24em] mb-4">ABOUT ME</p>
+      <h2 class="text-4xl md:text-6xl font-black text-gray-900 dark:text-white leading-tight mb-6">Saya Membangun Ide Menjadi <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-emerald-400">Pengalaman Digital.</span></h2>
+      <p class="text-lg md:text-xl text-gray-600 dark:text-slate-400 leading-relaxed">Saya adalah mahasiswi S1 Teknik Informatika yang memiliki ketertarikan pada pengembangan website dan sistem informasi. Saya senang memadukan teknologi, desain, dan kreativitas untuk menciptakan website yang tidak hanya menarik secara visual, tetapi juga memiliki fungsi yang jelas dan memberikan pengalaman yang baik bagi pengguna.</p>
+      <div class="flex flex-wrap gap-3 mt-7">
+        <span class="px-4 py-2 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-bold">Web Development</span>
+        <span class="px-4 py-2 rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300 font-bold">Creative Technology</span>
+        <span class="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold">Digital Experience</span>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="relative fade-in-up">
+        <div class="absolute -inset-4 bg-gradient-to-tr from-emerald-400 to-pink-400 rounded-[3rem] blur-2xl opacity-25"></div>
+        <div class="relative overflow-hidden rounded-[3rem] border-4 border-white dark:border-slate-600 shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-700">
+          <img src="https://i.pinimg.com/736x/5e/17/08/5e17087c3c06eeb40baa5052c11e1036.jpg" alt="Wilda Rahma" class="w-full h-[28rem] object-cover">
+        </div>
+        <div class="absolute -bottom-7 -right-4 md:right-8 bg-white/80 dark:bg-slate-700/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white dark:border-slate-600 animate-bounce" style="animation-duration: 5s;">
+          <p class="text-xs font-black text-emerald-600">01 — Curious</p><p class="text-sm font-bold text-gray-800 dark:text-white">Always Learning</p>
+        </div>
+        <div class="absolute top-8 -left-4 md:left-8 bg-white/80 dark:bg-slate-700/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white dark:border-slate-600">
+          <p class="text-xs font-black text-pink-500">02 — Creative</p><p class="text-sm font-bold text-gray-800 dark:text-white">Building Digital Ideas</p>
+        </div>
+      </div>
+      <div class="fade-in-up" style="animation-delay:0.2s;">
+        <p class="text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-[0.2em] mb-4">PERSONAL INTRODUCTION</p>
+        <h3 class="text-3xl md:text-4xl font-black text-gray-900 dark:text-white mb-6">Lebih dari sekadar menulis kode.</h3>
+        <p class="text-lg text-gray-600 dark:text-slate-400 leading-relaxed">Bagi saya, programming bukan hanya tentang bagaimana membuat kode berjalan. Saya menikmati proses menemukan masalah, menyusun solusi, merancang tampilan, membangun sistem, menghubungkan database, hingga melihat sebuah ide berubah menjadi website yang benar-benar dapat digunakan.</p>
+        <div class="grid sm:grid-cols-3 gap-3 mt-8 text-center">
+          <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-slate-700"><i class="fas fa-lightbulb text-emerald-600 text-xl"></i><p class="font-bold text-sm mt-2 text-gray-800 dark:text-white">Problem Solving</p></div>
+          <div class="p-4 rounded-2xl bg-pink-50 dark:bg-slate-700"><i class="fas fa-pen-ruler text-pink-500 text-xl"></i><p class="font-bold text-sm mt-2 text-gray-800 dark:text-white">UI/UX</p></div>
+          <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-slate-700"><i class="fas fa-database text-emerald-600 text-xl"></i><p class="font-bold text-sm mt-2 text-gray-800 dark:text-white">Systems</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-6 md:p-8 rounded-3xl bg-emerald-50 dark:bg-slate-700 border-2 border-emerald-200 dark:border-slate-600 fade-in-up">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+        <div><p class="text-xs font-black uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-300">PROFILE SNAPSHOT</p><h3 class="text-2xl font-black text-gray-900 dark:text-white mt-1">Wilda Rahma</h3></div>
+        <span class="text-xs font-bold text-emerald-600 dark:text-emerald-300"><i class="fas fa-sync-alt mr-1"></i>Terbarui otomatis</span>
+      </div>
+      <div class="grid md:grid-cols-2 gap-3 text-sm text-gray-600 dark:text-slate-300">
+        <p><i class="fas fa-user text-emerald-600 mr-2"></i><span id="cvName">Wilda Rahma</span></p>
+        <p><i class="fas fa-calendar text-emerald-600 mr-2"></i><span id="cvBirth">Sigli, 06 Jan 2001</span></p>
+        <p><i class="fas fa-location-dot text-emerald-600 mr-2"></i><span id="cvAddress">Gampong Jeumpa, Sakti, Sigli, Pidie, Aceh</span></p>
+        <p><i class="fas fa-graduation-cap text-emerald-600 mr-2"></i><span id="cvEducation">Universitas Jabal Ghafur</span></p>
+      </div>
+    </div>
+
+    <div class="fade-in-up">
+      <p class="text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-[0.2em] mb-3">MY CODING JOURNEY</p>
+      <h3 class="text-3xl md:text-4xl font-black text-gray-900 dark:text-white mb-10">Perjalanan Saya di Dunia Coding</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="p-6 rounded-3xl bg-emerald-50 dark:bg-slate-700 border border-emerald-100 dark:border-slate-600 hover:-translate-y-1 transition-transform"><span class="text-emerald-600 font-black">01 — The Beginning</span><h4 class="font-black text-xl text-gray-900 dark:text-white mt-3">Mengenal Dunia Pemrograman</h4><p class="text-sm text-gray-600 dark:text-slate-300 mt-2">Mulai mengenal pemrograman melalui pendidikan Teknik Informatika dan memahami konsep dasar programming.</p><span class="inline-block mt-4 text-xs font-bold text-emerald-700 dark:text-emerald-300">Programming Basics</span></div>
+        <div class="p-6 rounded-3xl bg-white dark:bg-slate-700 border border-emerald-100 dark:border-slate-600 shadow-lg hover:-translate-y-1 transition-transform"><span class="text-pink-500 font-black">02 — First Website</span><h4 class="font-black text-xl text-gray-900 dark:text-white mt-3">Mulai Membangun Website</h4><p class="text-sm text-gray-600 dark:text-slate-300 mt-2">Mulai mempelajari HTML dan CSS serta memahami struktur dan tampilan website.</p><span class="inline-block mt-4 text-xs font-bold text-pink-600 dark:text-pink-300">HTML · CSS · Web Design</span></div>
+        <div class="p-6 rounded-3xl bg-emerald-50 dark:bg-slate-700 border border-emerald-100 dark:border-slate-600 hover:-translate-y-1 transition-transform"><span class="text-emerald-600 font-black">03 — Interactive Web</span><h4 class="font-black text-xl text-gray-900 dark:text-white mt-3">Website Mulai Lebih Interaktif</h4><p class="text-sm text-gray-600 dark:text-slate-300 mt-2">Mulai menggunakan JavaScript untuk membuat website lebih interaktif.</p><span class="inline-block mt-4 text-xs font-bold text-emerald-700 dark:text-emerald-300">JavaScript · UI Interaction</span></div>
+        <div class="p-6 rounded-3xl bg-white dark:bg-slate-700 border border-emerald-100 dark:border-slate-600 shadow-lg hover:-translate-y-1 transition-transform"><span class="text-pink-500 font-black">04 — Backend & Database</span><h4 class="font-black text-xl text-gray-900 dark:text-white mt-3">Belajar Membangun Sistem</h4><p class="text-sm text-gray-600 dark:text-slate-300 mt-2">Mulai menggunakan PHP dan MySQL serta memahami CRUD, database, login, dan dashboard.</p><span class="inline-block mt-4 text-xs font-bold text-pink-600 dark:text-pink-300">PHP · MySQL · CRUD</span></div>
+        <div class="p-6 rounded-3xl bg-emerald-50 dark:bg-slate-700 border border-emerald-100 dark:border-slate-600 hover:-translate-y-1 transition-transform"><span class="text-emerald-600 font-black">05 — Building Projects</span><h4 class="font-black text-xl text-gray-900 dark:text-white mt-3">Mulai Membuat Berbagai Project</h4><p class="text-sm text-gray-600 dark:text-slate-300 mt-2">Mengembangkan portfolio, sistem presensi, dashboard, sistem organisasi, dan website UMKM.</p><span class="inline-block mt-4 text-xs font-bold text-emerald-700 dark:text-emerald-300">Web Development · Information System</span></div>
+        <div class="p-6 rounded-3xl bg-white dark:bg-slate-700 border border-emerald-100 dark:border-slate-600 shadow-lg hover:-translate-y-1 transition-transform"><span class="text-pink-500 font-black">06 — Today</span><h4 class="font-black text-xl text-gray-900 dark:text-white mt-3">Terus Belajar, Terus Membangun</h4><p class="text-sm text-gray-600 dark:text-slate-300 mt-2">Terus mengembangkan kemampuan dalam web development, UI/UX, database, dan teknologi modern.</p><span class="inline-block mt-4 text-xs font-bold text-pink-600 dark:text-pink-300">Learning · Building · Growing</span></div>
+      </div>
+    </div>
+
+    <div class="fade-in-up">
+      <p class="text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-[0.2em] mb-3">MY APPROACH</p>
+      <h3 class="text-3xl md:text-4xl font-black text-gray-900 dark:text-white mb-8">Build. Learn. Improve.</h3>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="p-7 rounded-3xl bg-emerald-800 text-white shadow-xl"><span class="text-emerald-300 font-black">01 — Build</span><p class="mt-4 leading-relaxed">Tidak hanya belajar teori, tetapi mencoba menerapkannya melalui project.</p></div>
+        <div class="p-7 rounded-3xl bg-white dark:bg-slate-700 text-gray-800 dark:text-white border border-emerald-100 dark:border-slate-600 shadow-xl"><span class="text-pink-500 font-black">02 — Learn</span><p class="mt-4 leading-relaxed">Setiap error dan tantangan menjadi bagian dari proses belajar.</p></div>
+        <div class="p-7 rounded-3xl bg-emerald-50 dark:bg-slate-700 text-gray-800 dark:text-white border border-emerald-100 dark:border-slate-600 shadow-xl"><span class="text-emerald-600 font-black">03 — Improve</span><p class="mt-4 leading-relaxed">Terus memperbaiki tampilan, fungsi, struktur kode, dan pengalaman pengguna.</p></div>
+      </div>
+    </div>
+
+    <div class="text-center p-10 md:p-14 rounded-[3rem] bg-gradient-to-br from-emerald-700 to-emerald-900 text-white shadow-2xl fade-in-up">
+      <p class="text-xl md:text-3xl font-bold italic leading-relaxed">“Saya mungkin masih dalam perjalanan belajar, tetapi setiap project yang saya bangun membawa saya satu langkah lebih dekat untuk menjadi Web Developer yang lebih baik.”</p>
+      <p class="mt-5 font-black text-emerald-200">— Wilda Rahma</p>
+    </div>
+
+    <div class="text-center fade-in-up">
+      <h3 class="text-3xl md:text-4xl font-black text-gray-900 dark:text-white mb-6">Mari lihat apa yang telah saya bangun.</h3>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="portfolio.html" class="inline-flex items-center gap-3 px-7 py-4 bg-emerald-600 text-white rounded-2xl font-bold shadow-lg hover:bg-emerald-700 hover:-translate-y-1 transition-all">Explore My Projects <i class="fas fa-arrow-right"></i></a>
+        <a href="CV_Wilda_Rahma.pdf" download="CV_Wilda_Rahma.pdf" class="inline-flex items-center gap-3 px-7 py-4 bg-emerald-50 dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 rounded-2xl font-bold border-2 border-emerald-600 hover:bg-emerald-600 hover:text-white transition-all"><i class="fas fa-download"></i>Download CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🌿 PERSONAL STORY GALLERY -->
+<section id="story" class="personal-gallery py-24 px-4 bg-gradient-to-br from-pink-50 via-white to-emerald-50 dark:from-slate-900 dark:via-slate-800 dark:to-emerald-950 overflow-hidden">
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="text-center mb-12 fade-in-up">
+      <p class="text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-[0.2em] mb-3">Mini Album Pribadi</p>
+      <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white mb-4">Cerita di Balik Layar</h2>
+      <p class="max-w-2xl mx-auto text-gray-600 dark:text-slate-400 text-lg">Beberapa potongan kecil tentang siapa saya, apa yang saya pelajari, dan aktivitas yang membuat saya terus bertumbuh.</p>
+    </div>
+    <div class="gallery-stage fade-in-up" id="personalGallery" tabindex="0" aria-label="Galeri cerita pribadi">
+      <article class="gallery-slide active" data-slide="0">
+        <div class="gallery-visual"><img src="https://i.pinimg.com/736x/dc/8a/4b/dc8a4b14c4d043397bb3ca817e70ce50.jpg" alt="Wilda Rahma dalam aktivitas pribadi"></div>
+        <div class="gallery-content"><span class="gallery-kicker">01 · Tentang Saya</span><h4>Pribadi yang selalu ingin berkembang</h4><p>Saya Wilda Rahma, mahasiswi Teknik Informatika yang menikmati proses belajar, mencoba hal baru, dan mencari cara sederhana untuk membuat teknologi terasa lebih dekat.</p><span class="gallery-note"><i class="fas fa-heart"></i> Membawa rasa ingin tahu ke setiap langkah</span></div>
+      </article>
+      <article class="gallery-slide" data-slide="1">
+        <div class="gallery-visual"><img src="https://i.pinimg.com/736x/e6/c0/20/e6c020a521915501bea4c6d2389392f4.jpg" alt="Aktivitas belajar coding"></div>
+        <div class="gallery-content"><span class="gallery-kicker">02 · Aktivitas Belajar</span><h4>Menikmati proses dari baris kode</h4><p>Di balik sebuah website ada banyak percobaan, perbaikan, dan rasa penasaran. Saya senang mempelajari front-end, logika program, dan cara membuat pengalaman yang nyaman.</p><span class="gallery-note"><i class="fas fa-code"></i> Belajar sedikit demi sedikit, setiap hari</span></div>
+      </article>
+      <article class="gallery-slide" data-slide="2">
+        <div class="gallery-visual"><img src="https://i.pinimg.com/736x/c4/29/36/c429364c671817d8742518d56ad6bdc5.jpg" alt="Workspace dan proses desain"></div>
+        <div class="gallery-content"><span class="gallery-kicker">03 · Kreativitas</span><h4>Mencari keseimbangan antara fungsi dan rasa</h4><p>Saya percaya desain yang baik bukan hanya terlihat cantik. Ia juga harus membantu orang memahami informasi, menemukan arah, dan merasa nyaman saat berinteraksi.</p><span class="gallery-note"><i class="fas fa-pen-ruler"></i> Merancang dengan perhatian pada detail</span></div>
+      </article>
+      <article class="gallery-slide" data-slide="3">
+        <div class="gallery-visual"><img src="https://i.pinimg.com/736x/41/89/c0/4189c0b5044e2b38f05c1911d477d5cb.jpg" alt="Karya digital dan eksplorasi visual"></div>
+        <div class="gallery-content"><span class="gallery-kicker">04 · Jejak Karya</span><h4>Setiap project menyimpan cerita</h4><p>Project yang saya kerjakan menjadi ruang untuk menguji ide, memahami kebutuhan pengguna, dan mengubah tantangan menjadi pengalaman yang bisa dibagikan.</p><span class="gallery-note"><i class="fas fa-rocket"></i> Siap melangkah ke tantangan berikutnya</span></div>
+      </article>
+    </div>
+
+    <div class="gallery-controls" aria-label="Kontrol mini album">
+      <button type="button" class="gallery-arrow" id="galleryPrev" aria-label="Slide sebelumnya"><i class="fas fa-arrow-left"></i></button>
+      <div class="flex flex-col items-center gap-3">
+        <div class="gallery-dots" id="galleryDots" aria-label="Pilih slide"></div>
+        <span class="gallery-counter" id="galleryCounter">01 / 04</span>
+      </div>
+      <button type="button" class="gallery-arrow" id="galleryNext" aria-label="Slide berikutnya"><i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- 🌿 MY PERSONAL GALLERY -->
+<section id="personal-gallery" class="py-24 px-4 bg-emerald-50/50 dark:bg-slate-900/50 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+      <div class="fade-in-up">
+        <p class="text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-[0.2em] mb-3">My Personal Gallery</p>
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white mb-4">Every Picture Tells a Story</h2>
+        <p class="max-w-2xl text-gray-600 dark:text-slate-400 text-lg">Kumpulan foto terbaik, momen berharga, perjalanan, dan cerita kecil yang menjadi bagian dari perjalanan hidup saya.</p>
+      </div>
+      <button type="button" id="personalGalleryManage" class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg transition-all">
+        <i class="fas fa-images" aria-hidden="true"></i>Kelola Album
+      </button>
+    </div>
+
+    <div id="personalGalleryAlbumGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite"></div>
+
+    <div id="personalGalleryAlbumView" class="hidden mt-12">
+      <div class="flex flex-wrap items-start justify-between gap-5 mb-7">
+        <div>
+          <p class="text-xs font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-[0.2em]">Album</p>
+          <h3 id="personalGalleryAlbumTitle" class="text-3xl font-black text-gray-900 dark:text-white mt-2"></h3>
+          <p id="personalGalleryAlbumDescription" class="text-gray-600 dark:text-slate-400 mt-2 max-w-3xl"></p>
+        </div>
+        <button type="button" id="personalGalleryBack" class="px-5 py-3 rounded-xl border border-emerald-200 dark:border-slate-600 text-emerald-700 dark:text-emerald-300 font-bold hover:bg-emerald-50 dark:hover:bg-slate-700 transition-colors">
+          <i class="fas fa-arrow-left mr-2" aria-hidden="true"></i>Semua Album
+        </button>
+      </div>
+      <div id="personalGalleryPhotoGrid" class="personal-gallery-masonry"></div>
+      <p id="personalGalleryNoPhotos" class="hidden rounded-2xl bg-white/80 dark:bg-slate-800 p-8 text-center text-gray-600 dark:text-slate-300">Album ini belum memiliki foto. Tambahkan foto melalui Kelola Album.</p>
+    </div>
+    <p id="personalGalleryStatus" class="mt-6 min-h-6 text-sm font-bold text-emerald-700 dark:text-emerald-300" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<div id="personalGalleryManager" class="fixed inset-0 z-[170] hidden items-center justify-center bg-black/60 backdrop-blur-md p-3 sm:p-5" aria-hidden="true">
+  <div class="w-full max-w-4xl max-h-[94vh] overflow-y-auto rounded-[2rem] bg-white dark:bg-slate-800 border border-emerald-100 dark:border-slate-600 p-5 sm:p-8 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="personalGalleryManagerTitle">
+    <div class="flex items-start justify-between gap-4 mb-6">
+      <div>
+        <h2 id="personalGalleryManagerTitle" class="text-2xl font-black text-emerald-900 dark:text-emerald-200">Kelola Personal Gallery</h2>
+        <p class="text-sm text-gray-600 dark:text-slate-300 mt-2">Album dan foto unggahan disimpan di browser ini. Agar pengunjung lain dapat melihatnya, unggah file foto ke hosting website.</p>
+      </div>
+      <button type="button" id="personalGalleryManagerClose" aria-label="Tutup pengelola album" class="shrink-0 w-10 h-10 rounded-xl bg-emerald-50 dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-slate-600">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-4 items-end">
+      <label class="block text-sm font-bold text-emerald-900 dark:text-emerald-200">Pilih album
+        <select id="personalGalleryAlbumSelect" class="mt-2 w-full rounded-xl border border-emerald-200 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-3 text-gray-800 dark:text-white"></select>
+      </label>
+      <button type="button" id="personalGalleryNewAlbum" class="px-5 py-3 rounded-xl bg-emerald-50 dark:bg-slate-700 text-emerald-800 dark:text-emerald-200 font-bold hover:bg-emerald-100 dark:hover:bg-slate-600 transition-colors">
+        <i class="fas fa-plus mr-2" aria-hidden="true"></i>Buat Album Baru
+      </button>
+      <label class="block text-sm font-bold text-emerald-900 dark:text-emerald-200">Nama album
+        <input id="personalGalleryAlbumName" maxlength="80" class="mt-2 w-full rounded-xl border border-emerald-200 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-3 text-gray-800 dark:text-white">
+      </label>
+      <label class="block text-sm font-bold text-emerald-900 dark:text-emerald-200">Deskripsi album
+        <textarea id="personalGalleryAlbumDescriptionInput" maxlength="300" rows="2" class="mt-2 w-full resize-y rounded-xl border border-emerald-200 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-3 text-gray-800 dark:text-white"></textarea>
+      </label>
+    </div>
+    <div class="flex flex-wrap gap-3 mt-4">
+      <button type="button" id="personalGallerySaveAlbum" class="px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition-colors">Simpan Nama & Deskripsi</button>
+      <label class="inline-flex cursor-pointer items-center justify-center gap-2 px-5 py-3 rounded-xl border-2 border-emerald-200 dark:border-slate-600 text-emerald-800 dark:text-emerald-200 font-bold hover:bg-emerald-50 dark:hover:bg-slate-700 transition-colors">
+        <i class="fas fa-upload" aria-hidden="true"></i>Pilih Banyak Foto
+        <input id="personalGalleryFileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple class="sr-only">
+      </label>
+    </div>
+
+    <div id="personalGalleryUploadPreview" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 dark:bg-slate-700">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h3 class="font-black text-emerald-900 dark:text-emerald-200">Preview foto sebelum disimpan</h3>
+        <button type="button" id="personalGallerySavePhotos" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition-colors">Simpan Foto</button>
+      </div>
+      <div id="personalGalleryPendingGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+    </div>
+
+    <div class="mt-7">
+      <h3 class="font-black text-emerald-900 dark:text-emerald-200 mb-3">Foto dalam album</h3>
+      <div id="personalGalleryManagePhotoList" class="space-y-3"></div>
+    </div>
+    <p id="personalGalleryManagerStatus" class="mt-5 min-h-6 text-sm font-bold text-emerald-700 dark:text-emerald-300" role="status" aria-live="polite"></p>
+    <input id="personalGalleryReplaceInput" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+  </div>
+</div>
+
+<div id="personalGalleryLightbox" class="fixed inset-0 z-[180] hidden items-center justify-center bg-black/90 p-3 sm:p-8" aria-hidden="true">
+  <div class="relative flex w-full max-w-6xl flex-col items-center" role="dialog" aria-modal="true" aria-label="Foto galeri">
+    <button type="button" id="personalGalleryLightboxClose" aria-label="Tutup foto" class="absolute -top-11 right-0 sm:top-0 sm:-right-12 w-10 h-10 rounded-full bg-white/15 text-white text-xl hover:bg-white/25 transition-colors">
+      <i class="fas fa-times" aria-hidden="true"></i>
+    </button>
+    <button type="button" id="personalGalleryLightboxPrevious" aria-label="Foto sebelumnya" class="absolute left-0 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors">
+      <i class="fas fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <img id="personalGalleryLightboxImage" class="personal-gallery-lightbox-image max-w-[88vw] sm:max-w-[80vw] rounded-xl" alt="">
+    <button type="button" id="personalGalleryLightboxNext" aria-label="Foto berikutnya" class="absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors">
+      <i class="fas fa-chevron-right" aria-hidden="true"></i>
+    </button>
+    <p id="personalGalleryLightboxCaption" class="mt-4 text-center text-white font-semibold"></p>
+    <p id="personalGalleryLightboxCounter" class="mt-1 text-sm text-white/70"></p>
+  </div>
+</div>
+
+<!-- 🌿 SKILLS SECTION -->
+<section id="skills" class="py-24 px-4 bg-gradient-to-b from-emerald-50 to-white dark:from-slate-900 dark:to-slate-800 relative overflow-hidden">
+  <!-- Dekorasi Bunga Berputar di Latar Belakang -->
+  <div class="absolute top-1/4 -left-20 text-[12rem] opacity-10 dark:opacity-5 animate-[spin_20s_linear_infinite] pointer-events-none">
+    🌸
+  </div>
+  <div class="absolute bottom-0 -right-20 text-[10rem] opacity-10 dark:opacity-5 animate-[spin_15s_linear_infinite_reverse] pointer-events-none">
+    🌺
+  </div>
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="text-center mb-16 fade-in-up">
+      <h2 class="text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-widest mb-2">Expertise</h2>
+      <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-4">Kemampuan <span class="text-emerald-600 italic">&</span> Keahlian</h3>
+      <div class="w-24 h-1.5 bg-emerald-500 mx-auto rounded-full"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Sisi Kiri: Deskripsi & Ikon Bunga -->
+      <div class="fade-in-up">
+        <div class="bg-white/80 dark:bg-slate-700/80 backdrop-blur-md p-10 rounded-[3rem] shadow-2xl border border-emerald-100 dark:border-slate-600 relative">
+          <div class="form-flower top-right">🌻</div>
+          <h4 class="text-2xl font-bold text-emerald-800 dark:text-emerald-300 mb-6">Terus Berkembang & Belajar</h4>
+          <p class="text-gray-600 dark:text-slate-400 leading-relaxed mb-8">
+            Dunia teknologi bergerak sangat cepat, seperti bunga yang mekar di musim semi. Saya berkomitmen untuk terus mengasah kemampuan teknis saya guna memberikan solusi digital yang tidak hanya berfungsi baik, tapi juga estetik.
+          </p>
+          
+          <div class="grid grid-cols-2 gap-6">
+            <div class="p-4 bg-emerald-50 dark:bg-slate-800 rounded-2xl flex items-center gap-3 group hover:bg-emerald-600 transition-all duration-300">
+              <i class="fas fa-code text-emerald-600 group-hover:text-white text-xl"></i>
+              <span class="font-bold text-gray-700 dark:text-slate-200 group-hover:text-white text-sm">Clean Code</span>
+            </div>
+            <div class="p-4 bg-emerald-50 dark:bg-slate-800 rounded-2xl flex items-center gap-3 group hover:bg-emerald-600 transition-all duration-300">
+              <i class="fas fa-paint-brush text-emerald-600 group-hover:text-white text-xl"></i>
+              <span class="font-bold text-gray-700 dark:text-slate-200 group-hover:text-white text-sm">UI Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sisi Kanan: Progress Bars -->
+      <div class="space-y-8">
+        <!-- Skill Item 1 -->
+        <div class="skill-item fade-in-up">
+          <div class="flex justify-between mb-2">
+            <span class="font-bold text-gray-800 dark:text-slate-200 flex items-center gap-2">
+              <span class="animate-bounce">🌸</span> HTML & Tailwind CSS
+            </span>
+            <span class="font-bold text-emerald-600">95%</span>
+          </div>
+          <div class="h-4 bg-emerald-100 dark:bg-slate-700 rounded-full overflow-hidden p-1 border border-emerald-200 dark:border-slate-600">
+            <div class="h-full bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full glow-emerald transition-all duration-1000" style="width: 95%"></div>
+          </div>
+        </div>
+
+        <!-- Skill Item 2 -->
+        <div class="skill-item fade-in-up">
+          <div class="flex justify-between mb-2">
+            <span class="font-bold text-gray-800 dark:text-slate-200 flex items-center gap-2">
+              <span class="animate-bounce" style="animation-delay: 0.2s">🌺</span> JavaScript
+            </span>
+            <span class="font-bold text-emerald-600">80%</span>
+          </div>
+          <div class="h-4 bg-emerald-100 dark:bg-slate-700 rounded-full overflow-hidden p-1 border border-emerald-200 dark:border-slate-600">
+            <div class="h-full bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full glow-emerald transition-all duration-1000" style="width: 80%"></div>
+          </div>
+        </div>
+
+        <!-- Skill Item 3 -->
+        <div class="skill-item fade-in-up">
+          <div class="flex justify-between mb-2">
+            <span class="font-bold text-gray-800 dark:text-slate-200 flex items-center gap-2">
+              <span class="animate-bounce" style="animation-delay: 0.4s">🌼</span> UI/UX Design (Figma)
+            </span>
+            <span class="font-bold text-emerald-600">85%</span>
+          </div>
+          <div class="h-4 bg-emerald-100 dark:bg-slate-700 rounded-full overflow-hidden p-1 border border-emerald-200 dark:border-slate-600">
+            <div class="h-full bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full glow-emerald transition-all duration-1000" style="width: 85%"></div>
+          </div>
+        </div>
+
+        <!-- Skill Item 4 -->
+        <div class="skill-item fade-in-up">
+          <div class="flex justify-between mb-2">
+            <span class="font-bold text-gray-800 dark:text-slate-200 flex items-center gap-2">
+              <span class="animate-bounce" style="animation-delay: 0.6s">🌷</span> PHP & Laravel
+            </span>
+            <span class="font-bold text-emerald-600">75%</span>
+          </div>
+          <div class="h-4 bg-emerald-100 dark:bg-slate-700 rounded-full overflow-hidden p-1 border border-emerald-200 dark:border-slate-600">
+            <div class="h-full bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full glow-emerald transition-all duration-1000" style="width: 75%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🌿 PROFIL LENGKAP (TROPICAL GARDEN EDITION) -->
+<section id="biodata" class="py-24 px-4 bg-gradient-to-br from-emerald-50 via-white to-pink-50 dark:from-slate-900 dark:via-slate-800 dark:to-emerald-950 relative overflow-hidden">
+  
+  <!-- 🌸 Bunga Raksasa Dekoratif -->
+  <div class="absolute -top-24 -right-24 text-[25rem] opacity-10 dark:opacity-5 animate-[spin_40s_linear_infinite] pointer-events-none">🌸</div>
+  <div class="absolute top-1/2 -left-32 text-[20rem] opacity-10 dark:opacity-5 animate-[spin_30s_linear_infinite_reverse] pointer-events-none">🌺</div>
+  <div class="absolute -bottom-24 right-1/4 text-[15rem] opacity-10 dark:opacity-5 animate-pulse pointer-events-none">🌻</div>
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <!-- Header Section -->
+    <div class="text-center mb-20 fade-in-up">
+      <div class="inline-block p-4 bg-white dark:bg-slate-700 rounded-full shadow-lg mb-6 animate-bounce">
+        <span class="text-4xl">🌷</span>
+      </div>
+      <h2 class="text-5xl md:text-6xl font-black text-emerald-900 dark:text-emerald-300 mb-4">Profil <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-pink-500">Lengkap</span></h2>
+      <p class="text-emerald-600 dark:text-emerald-400 font-bold tracking-widest uppercase text-sm">Mengenal Lebih Dekat Identitas Saya</p>
+      <div class="w-24 h-2 bg-gradient-to-r from-emerald-400 to-pink-400 mx-auto rounded-full mt-6"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-12 items-stretch">
+      
+      <!-- KARTU FOTO UTAMA (Kiri) -->
+      <div class="lg:col-span-1 fade-in-up">
+        <div class="group relative h-full bg-white/70 dark:bg-slate-700/70 backdrop-blur-2xl rounded-[3.5rem] p-8 shadow-2xl border border-white dark:border-slate-600 overflow-hidden flex flex-col items-center justify-center">
+          
+          <!-- Ornamen Bunga Kecil Melayang -->
+          <div class="absolute top-10 right-10 text-3xl animate-bounce">🌸</div>
+          <div class="absolute bottom-10 left-10 text-3xl animate-bounce" style="animation-delay: 0.5s">🌺</div>
+
+          <!-- Bingkai Foto dengan Efek Glow -->
+          <div class="relative">
+            <div class="absolute -inset-4 bg-gradient-to-tr from-emerald-400 to-pink-400 rounded-[3rem] blur-xl opacity-30 group-hover:opacity-60 transition duration-1000"></div>
+            <div class="relative w-64 h-80 rounded-[2.5rem] overflow-hidden border-4 border-white dark:border-slate-500 shadow-2xl rotate-2 group-hover:rotate-0 transition-transform duration-700">
+              <img id="profilePhoto" src="https://i.pinimg.com/736x/f3/33/73/f33373040da49fa6ad4e15373f99f309.jpg" alt="Wilda Rahma" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            </div>
+          </div>
+          
+          <h3 class="mt-10 text-3xl font-black text-emerald-900 dark:text-emerald-200 uppercase tracking-tighter">Wilda Rahma</h3>
+          <div class="mt-2 px-4 py-1 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 rounded-full text-xs font-black uppercase tracking-widest">Informatics Student</div>
+
+        </div>
+      </div>
+
+      <!-- DETAIL BIODATA (Kanan) -->
+      <div class="lg:col-span-2 space-y-8 fade-in-up" style="animation-delay: 0.2s">
+        <div class="bg-white/80 dark:bg-slate-700/80 backdrop-blur-2xl rounded-[3.5rem] p-10 shadow-2xl border border-white dark:border-slate-600 relative overflow-hidden">
+          
+          <div class="flex items-center gap-4 mb-10">
+            <div class="w-14 h-14 bg-pink-100 dark:bg-pink-900/30 rounded-2xl flex items-center justify-center text-2xl text-pink-500 animate-pulse">
+              <i class="fas fa-address-card"></i>
+            </div>
+            <h3 class="text-3xl font-black text-gray-900 dark:text-white uppercase tracking-tight">Informasi Pribadi</h3>
+          </div>
+          
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- Item Biodata 1 -->
+            <div class="group space-y-3 p-6 bg-emerald-50/50 dark:bg-slate-800/50 rounded-3xl border border-emerald-100 dark:border-slate-600 hover:border-emerald-400 transition-all">
+              <label class="text-xs font-black text-emerald-700 dark:text-emerald-400 uppercase tracking-widest ml-1">Nama Lengkap</label>
+              <div class="flex items-center gap-4">
+                <span class="text-2xl group-hover:scale-125 transition-transform">🌸</span>
+                <p id="bioName" contenteditable="true" spellcheck="false" class="cv-field text-lg font-bold text-gray-800 dark:text-slate-100">Wilda Rahma</p>
+              </div>
+            </div>
+
+            <!-- Item Biodata 2 -->
+            <div class="group space-y-3 p-6 bg-emerald-50/50 dark:bg-slate-800/50 rounded-3xl border border-emerald-100 dark:border-slate-600 hover:border-emerald-400 transition-all">
+              <label class="text-xs font-black text-emerald-700 dark:text-emerald-400 uppercase tracking-widest ml-1">Kelahiran</label>
+              <div class="flex items-center gap-4">
+                <span class="text-2xl group-hover:scale-125 transition-transform">🌺</span>
+                <p id="bioBirth" contenteditable="true" spellcheck="false" class="cv-field text-lg font-bold text-gray-800 dark:text-slate-100">Sigli, 06 Jan 2001</p>
+              </div>
+            </div>
+
+            <!-- Item Biodata 3 (Full Width) -->
+            <div class="md:col-span-2 group space-y-3 p-6 bg-emerald-50/50 dark:bg-slate-800/50 rounded-3xl border border-emerald-100 dark:border-slate-600 hover:border-emerald-400 transition-all">
+              <label class="text-xs font-black text-emerald-700 dark:text-emerald-400 uppercase tracking-widest ml-1">Alamat Domisili</label>
+              <div class="flex items-center gap-4">
+                <span class="text-2xl group-hover:scale-125 transition-transform">🌻</span>
+                <p id="bioAddress" contenteditable="true" spellcheck="false" class="cv-field text-lg font-bold text-gray-800 dark:text-slate-100 leading-relaxed">Gampong Jeumpa, Sakti, Sigli, Pidie, Aceh</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bagian Pendidikan & Motto -->
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="p-8 bg-emerald-800 text-white rounded-[3rem] shadow-2xl relative overflow-hidden group">
+            <div class="absolute -right-6 -bottom-6 text-8xl opacity-20 group-hover:rotate-45 transition-transform">🎓</div>
+            <h4 class="text-xl font-black mb-6 flex items-center gap-3 italic">
+              <i class="fas fa-graduation-cap"></i> Pendidikan 
+            </h4>
+            <div class="space-y-4">
+              <div class="border-l-4 border-emerald-400 pl-4">
+                <p id="bioEducation" contenteditable="true" spellcheck="false" class="cv-field font-black text-lg">Universitas Jabal Ghafur</p>
+                 <p class="font-black text-lg">SMAN 1 SAKTI</p>
+                  <p class="font-black text-lg">SMPN 4 TAKENGON</p>
+                   <p class="font-black text-lg">SDN 8 BEBESEN</p>
+                
+              </div>
+            </div>
+          </div>
+
+          <div class="p-8 bg-white dark:bg-slate-700 rounded-[3rem] shadow-2xl border border-emerald-100 dark:border-slate-600 relative overflow-hidden flex flex-col justify-center">
+            <div class="text-emerald-600 text-4xl mb-4">“</div>
+            <p class="text-xl font-bold italic text-gray-800 dark:text-slate-200">
+              Menyukai tantangan baru di dunia digital dan seni tradisional.
+            </p>
+            <div class="text-emerald-600 text-4xl mt-2 text-right">”</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: BIODATA & LOKASI -->
+<section id="lokasi" class="py-20 px-4">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+            
+            <!-- Kiri: Profil Digital -->
+            <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md p-8 rounded-[40px] border-2 border-emerald-100 shadow-xl flex flex-col justify-center">
+                <h3 class="text-2xl font-black text-emerald-800 mb-8 flex items-center gap-3">
+                    <span class="animate-bounce">🌸</span> Profil Digital
+                </h3>
+                <div class="space-y-4">
+                    <!-- GitHub Card -->
+                    <div class="p-4 bg-emerald-50/50 rounded-3xl border border-emerald-100 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <img src="https://i1-c.pinimg.com/736x/0f/3c/ab/0f3cab1707fab2d11e7ce7842d48ad79.jpg" class="w-12 h-12 rounded-full border-2 border-white shadow-sm">
+                            <div>
+                                <p class="text-[10px] font-bold text-emerald-600 uppercase">Developer Profile</p>
+                                <p class="font-bold text-gray-700">github.com/wildarahma</p>
+                            </div>
+                        </div>
+                        <a href="https://github.com/wildarahma52-maker" class="w-10 h-10 bg-slate-800 text-white rounded-xl flex items-center justify-center hover:bg-emerald-500 transition-all">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                    <!-- Instagram Card -->
+                    <div class="p-4 bg-emerald-50/50 rounded-3xl border border-emerald-100 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <img src="https://i1-c.pinimg.com/736x/8f/94/c6/8f94c616ec0a60bafb4de4e0260719da.jpg" class="w-12 h-12 rounded-full border-2 border-white shadow-sm">
+                            <div>
+                                <p class="text-[10px] font-bold text-emerald-600 uppercase">Social Lifestyle</p>
+                                <p class="font-bold text-gray-700">@wildarahma</p>
+                            </div>
+                        </div>
+                        <a href="https://www.instagram.com/wilda_rahma_wilda/" class="w-10 h-10 bg-gradient-to-tr from-purple-500 to-pink-500 text-white rounded-xl flex items-center justify-center hover:scale-110 transition-all">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kanan: Peta Satelit Gampong Jeumpa -->
+            <div class="relative rounded-[40px] overflow-hidden shadow-2xl border-4 border-white h-[450px]">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15888.411124653664!2d95.91845184999999!3d5.39414275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3040ec0732df37b7%3A0xb35150e7a17730e7!2sJeumpa%2C%20Kec.%20Sakti%2C%20Kabupaten%20Pidie%2C%20Aceh!5e1!3m2!1sid!2sid!4v1714650000000&maptype=satellite" 
+                    class="absolute inset-0 w-full h-full border-0" 
+                    allowfullscreen="" loading="lazy">
+                </iframe>
+                
+                <!-- Tombol Navigasi -->
+                <button onclick="toggleRouteForm()" class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg hover:scale-105 transition-all text-emerald-600 font-bold flex items-center gap-2">
+                    <i class="fas fa-directions text-xl"></i>
+                    <span>Cari Rute</span>
+                </button>
+
+                <!-- Form Rute Tersembunyi -->
+                <div id="routeForm" class="absolute inset-x-4 bottom-4 translate-y-[120%] opacity-0 bg-white/95 p-6 rounded-3xl shadow-2xl transition-all duration-500 z-50">
+                    <input type="text" id="userOrigin" placeholder="Masukkan lokasi awal..." class="w-full p-3 bg-emerald-50 border border-emerald-100 rounded-xl mb-3 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button onclick="openGoogleMaps()" class="w-full py-3 bg-emerald-600 text-white rounded-xl font-bold">Mulai Navigasi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 🌿 PORTFOLIO SECTION -->
+<section id="portfolio" class="py-24 px-4 bg-emerald-50/50 dark:bg-slate-900/50 relative overflow-hidden">
+  
+  <!-- Dekorasi Bunga Melayang khusus Section Portfolio -->
+  <div class="absolute top-0 left-10 animate-bounce opacity-20 dark:opacity-10 pointer-events-none" style="animation-duration: 7s;">
+    <span class="text-[10rem]">🌸</span>
+  </div>
+  <div class="absolute bottom-0 right-10 animate-pulse opacity-20 dark:opacity-10 pointer-events-none" style="animation-duration: 5s;">
+    <span class="text-[8rem]">🌺</span>
+  </div>
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <!-- Header Section -->
+    <div class="text-center mb-16 fade-in-up">
+      <h2 class="text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-widest mb-2">Showcase</h2>
+      <h3 class="text-4xl sm:text-5xl font-black text-gray-900 dark:text-white mb-4">Karya Kreatif <span class="text-emerald-600">Terbaru</span></h3>
+      <div class="w-24 h-1.5 bg-emerald-500 mx-auto rounded-full"></div>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <div id="portfolioGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Project 1 -->
+      <div class="group relative bg-white dark:bg-slate-800 rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 fade-in-up">
+        <div class="relative h-64 overflow-hidden">
+          <!-- Bunga kecil di pojok gambar -->
+          <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
+            🌸
+          </div>
+          <img src="https://i1-c.pinimg.com/1200x/af/d8/54/afd854b830730184efc2511ba46ac8d5.jpg" alt="Project 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
+            <a href="https://daskiagotik2-ux.github.io/trevel/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
+          </div>
+        </div>
+        <div class="p-8">
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-tighter">Web Application</span>
+          <h4 class="text-xl font-bold text-gray-900 dark:text-white mt-2 mb-3">Travel Korea</h4>
+          <p class="text-sm text-gray-500 dark:text-slate-400">Eksplorasi Korea, tanpa batas. Website travel yang memukau dengan desain modern dan fitur interaktif.</p>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="group relative bg-white dark:bg-slate-800 rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 fade-in-up" style="animation-delay: 0.2s;">
+        <div class="relative h-64 overflow-hidden">
+          <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
+            🌷
+          </div>
+          <img src="https://i1-c.pinimg.com/1200x/93/0b/ef/930befe4b46589caa831e809d6d9bb8c.jpg" alt="Project 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
+            <a href="https://wildarahma52-maker.github.io/_proyekMegaAceh/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
+          </div>
+        </div>
+        <div class="p-8">
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-tighter">UI/UX Design</span>
+          <h4 class="text-xl font-bold text-gray-900 dark:text-white mt-2 mb-3">Perbaikan Jalan Jabal Ghafur ACEH </h4>
+          <p class="text-sm text-gray-500 dark:text-slate-400">Bangun Jalan, Lancarkan Mobilitas. Platform pelaporan dan monitoring infrastruktur jalan yang responsif.</p>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="group relative bg-white dark:bg-slate-800 rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 fade-in-up" style="animation-delay: 0.4s;">
+        <div class="relative h-64 overflow-hidden">
+          <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
+            🌼
+          </div>
+          <img src="https://i.pinimg.com/736x/a0/bd/07/a0bd079166e18140b785b97dbf43a04d.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
+            <a href="https://daskiagotik2-ux.github.io/trevel/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
+          </div>
+        </div>
+        <div class="p-8">
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-tighter">Portfolio Site</span>
+          <h4 class="text-xl font-bold text-gray-900 dark:text-white mt-2 mb-3">Protopolio Pribadi</h4>
+          <p class="text-sm text-gray-500 dark:text-slate-400">Website portfolio pribadi dengan desain modern, animasi halus, dan tema garden yang elegan.</p>
+        </div>
+      </div>
+
+       <!-- Project 4 -->
+      <div class="group relative bg-white dark:bg-slate-800 rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 fade-in-up" style="animation-delay: 0.4s;">
+        <div class="relative h-64 overflow-hidden">
+          <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
+            🦢
+          </div>
+          <img src="https://i.pinimg.com/736x/a1/3c/44/a13c44e347c97f412009238aa65ed98f.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
+            <a href="https://presensi.42web.io/index.php" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
+          </div>
+        </div>
+        <div class="p-8">
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-tighter">Persensi Dosen</span>
+          <h4 class="text-xl font-bold text-gray-900 dark:text-white mt-2 mb-3">Absen Dosen</h4>
+          <p class="text-sm text-gray-500 dark:text-slate-400">website cerdas untuk kemajuan dalam manajemen absensi dosen .</p>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="group relative bg-white dark:bg-slate-800 rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 fade-in-up" style="animation-delay: 0.4s;">
+        <div class="relative h-64 overflow-hidden">
+          <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
+            <img src="sehat-ai-logo.png" alt="Logo SehatAi" class="w-10 h-10 object-contain">
+          </div>
+          <img src="sehat-ai-logo.png" alt="Logo SehatAi" class="w-full h-full object-contain bg-white p-10 transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
+            <a href="https://youwaras.rf.gd/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
+          </div>
+        </div>
+        <div class="p-8">
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-tighter">Dokter Ai</span>
+          <h4 class="text-xl font-bold text-gray-900 dark:text-white mt-2 mb-3">SehatAi</h4>
+          <p class="text-sm text-gray-500 dark:text-slate-400">website cerdas untuk kesehatan dan memudahkan dalam diagnosis penyakit .</p>
+        </div>
+      </div>
+
+
+      <!-- Project 6-->
+      <div class="group relative bg-white dark:bg-slate-800 rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 fade-in-up" style="animation-delay: 0.4s;">
+        <div class="relative h-64 overflow-hidden">
+          <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
+            🏵️
+          </div>
+          <img src="https://i.pinimg.com/736x/5e/23/6b/5e236b19cc9313aa4a44c291aaf347ec.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
+            <a href="https://wilda.free.nf/?i=1" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
+          </div>
+        </div>
+        <div class="p-8">
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-tighter">Bansos Sakti</span>
+          <h4 class="text-xl font-bold text-gray-900 dark:text-white mt-2 mb-3">Bansos</h4>
+          <p class="text-sm text-gray-500 dark:text-slate-400">website untuk distribusi bantuan sosial.</p>
+        </div>
+      </div>
+
+      <!-- Project 7-->
+      <div class="group relative bg-white dark:bg-slate-800 rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 fade-in-up" style="animation-delay: 0.4s;">
+        <div class="relative h-64 overflow-hidden">
+          <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
+            💻
+          </div>
+          <img src="https://i.pinimg.com/736x/68/fe/74/68fe7436c8ace58369f6c13fbd9d0d4d.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
+            <a href="https://wokwi.com/projects/461886487004599297" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
+          </div>
+        </div>
+        <div class="p-8">
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-tighter">Internet Of Things (IoT)</span>
+          <h4 class="text-xl font-bold text-gray-900 dark:text-white mt-2 mb-3">Simulasi Pintu Air / Katup Otomatis Terkontrol Suhu Menggunakan ESP32</h4>
+          <p class="text-sm text-gray-500 dark:text-slate-400">Simulasi sistem kontrol otomatis untuk pintu air dan katup berbasis ESP32.</p>
+        </div>
+      </div>
+      <!-- Project 8-->
+      <div class="group relative bg-white dark:bg-slate-800 rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 fade-in-up" style="animation-delay: 0.4s;">
+        <div class="relative h-64 overflow-hidden">
+          <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
+            🦀
+          </div>
+          <img src="https://i.pinimg.com/736x/1a/d7/3b/1ad73b4da422b21548866d5943624513.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
+            <a href="https://wokwi.com/projects/461560521385657345" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
+          </div>
+        </div>
+        <div class="p-8">
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-tighter">Internet Of Things (IoT)</span>
+          <h4 class="text-xl font-bold text-gray-900 dark:text-white mt-2 mb-3">Simulasi Rancang Bangun Simulasi Lampu Lalu Lintas Interaktif Menggunakan Tombol Mode Darurat</h4>
+          <p class="text-sm text-gray-500 dark:text-slate-400">Simulasi sistem kontrol interaktif untuk lampu lalu lintas berbasis tombol mode darurat.</p>
+        </div>
+      </div>
+
+
+    <!-- Project 9-->
+      <div class="group relative h-full bg-white dark:bg-slate-800 rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 fade-in-up flex flex-col" style="animation-delay: 0.6s;">
+        <div class="relative h-64 overflow-hidden">
+          <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
+            ♣️
+          </div>
+          <img src="https://i.pinimg.com/736x/be/9e/9a/be9e9ac7ad4948f12d5461b4c9f9ed16.jpg" alt="Project 9" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
+            <a href="https://wokwi.com/projects/474412924999493633" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
+          </div>
+        </div>
+        <div class="p-8 flex-1">
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-tighter">Internet Of Things (IoT)</span>
+          <h4 class="text-xl font-bold text-gray-900 dark:text-white mt-2 mb-3">Simulasi sistem kontrol otomatis menggunakan sensor PIR dan motor servo dengan indikator LED berbasis ESP32</h4>
+          <p class="text-sm text-gray-500 dark:text-slate-400">Simulasi sistem kontrol otomatis menggunakan sensor PIR dan motor servo dengan indikator LED berbasis ESP32.</p>
+        </div>
+      </div>
+     <!-- Project 10-->
+      <div class="group relative h-full bg-white dark:bg-slate-800 rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 fade-in-up flex flex-col" style="animation-delay: 0.6s;">
+        <div class="relative h-64 overflow-hidden">
+          <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
+            🎉
+          </div>
+          <img src="https://i.pinimg.com/736x/58/f9/5c/58f95cc61701722e0d78f3229a504797.jpg" alt="Project 10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
+            <a href="https://wildarahmaarahmaa-web.github.io/ijah/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
+          </div>
+        </div>
+        <div class="p-8 flex-1">
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-tighter">Kartu ucapan sederhana</span>
+          <h4 class="text-xl font-bold text-gray-900 dark:text-white mt-2 mb-3">Kartu Ucapan Sederhana untuk sahabatku, dalam bentuk digital yang sederhana</h4>
+          <p class="text-sm text-gray-500 dark:text-slate-400">Doa sederhana untuk sahabatku.</p>
+        </div>
+      </div>
+       <!-- Project 11-->
+      <div class="group relative h-full bg-white dark:bg-slate-800 rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 fade-in-up flex flex-col" style="animation-delay: 0.6s;">
+        <div class="relative h-64 overflow-hidden">
+          <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
+            🎉
+          </div>
+          <img src="https://i.pinimg.com/736x/b7/f5/06/b7f506ea24d816ecefadb5c0173470f1.jpg" alt="Project 10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
+            <a href="https://laravel-512ad.wasmer.app/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
+          </div>
+        </div>
+        <div class="p-8 flex-1">
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-tighter">MoMa.id</span>
+          <h4 class="text-xl font-bold text-gray-900 dark:text-white mt-2 mb-3">Belanja dengan mudah dan menyenangkan di umkm aceh</h4>
+          <p class="text-sm text-gray-500 dark:text-slate-400">belanja pintar.</p>
+        </div>
+      </div>
+       <!-- Project 12-->
+      <div class="group relative h-full bg-white dark:bg-slate-800 rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 fade-in-up flex flex-col" style="animation-delay: 0.6s;">
+        <div class="relative h-64 overflow-hidden">
+          <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
+            🎉
+          </div>
+          <img src="https://i.pinimg.com/736x/7c/ca/c7/7ccac73f963a02a31d32e7a075c0ed4d.jpg" alt="Project 10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
+            <a href="https://warungaceh.free.je/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
+          </div>
+        </div>
+        <div class="p-8 flex-1">
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-tighter">Warung_Digital_Aceh </span>
+          <h4 class="text-xl font-bold text-gray-900 dark:text-white mt-2 mb-3">Warung yang menjualkan semua produk aceh </h4>
+          <p class="text-sm text-gray-500 dark:text-slate-400">Mejelajahi produk Aceh .</p>
+        </div>
+      </div>
+       <!-- Project 13-->
+      <div class="group relative h-full bg-white dark:bg-slate-800 rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 fade-in-up flex flex-col" style="animation-delay: 0.6s;">
+        <div class="relative h-64 overflow-hidden">
+          <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
+            🎉
+          </div>
+          <img src="https://i.pinimg.com/736x/58/f9/5c/58f95cc61701722e0d78f3229a504797.jpg" alt="Project 10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
+            <a href="https://wildarahmaarahmaa-web.github.io/ijah/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
+          </div>
+        </div>
+        <div class="p-8 flex-1">
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-tighter">Kartu ucapan sederhana</span>
+          <h4 class="text-xl font-bold text-gray-900 dark:text-white mt-2 mb-3">Kartu Ucapan Sederhana untuk sahabatku, dalam bentuk digital yang sederhana</h4>
+          <p class="text-sm text-gray-500 dark:text-slate-400">Doa sederhana untuk sahabatku.</p>
+        </div>
+      </div>
+       <!-- Project 14-->
+      <div class="group relative h-full bg-white dark:bg-slate-800 rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 fade-in-up flex flex-col" style="animation-delay: 0.6s;">
+        <div class="relative h-64 overflow-hidden">
+          <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
+            🎉
+          </div>
+          <img src="https://i.pinimg.com/736x/fc/1a/a9/fc1aa9007ae74a1d2d7a160e4ede5863.jpg" alt="Project 10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
+            <a href="https://kriyaaceh.free.je/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
+          </div>
+        </div>
+        <div class="p-8 flex-1">
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-tighter">Kriya Aceh </span>
+          <h4 class="text-xl font-bold text-gray-900 dark:text-white mt-2 mb-3">Kerajinan Tangan Aceh </h4>
+          <p class="text-sm text-gray-500 dark:text-slate-400">Tangan Cantik Aceh .</p>
+        </div>
+      </div>
+    </div>
+    <!-- CTA Portfolio -->
+    <div class="mt-20 p-12 bg-emerald-800 rounded-[3rem] text-center text-white shadow-2xl relative overflow-hidden">
+      <div class="form-flower top-right text-4xl" style="filter: brightness(0) invert(1);">🌸</div>
+      <div class="form-flower bottom-left text-4xl" style="filter: brightness(0) invert(1);">🌺</div>
+      
+      <h4 class="text-3xl font-bold mb-4">Punya Ide Projek Menarik?</h4>
+      <p class="text-emerald-100 mb-8 max-w-xl mx-auto">Mari kita diskusikan bagaimana saya bisa membantu mewujudkan ide digital Anda menjadi kenyataan.</p>
+      <a href="contact.html" class="inline-block px-10 py-4 bg-white text-emerald-800 font-black rounded-2xl hover:scale-110 transition-transform shadow-lg">
+        Mulai Konsultasi <i class="fas fa-arrow-right ml-2"></i>
+      </a>
+    </div>
+
+  </div>
+</section>
+<!-- 🌿 CONTACT SECTION (FLOWER GARDEN EDITION) -->
+<section id="contact" class="relative overflow-hidden py-24 px-4">
+  
+  <!-- 🌸 Bunga Raksasa Dekoratif (Latar Belakang) -->
+  <div class="contact-orb"></div><div class="contact-orb"></div>
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <!-- Header dengan Animasi Bunga Memantul -->
+    <div class="grid lg:grid-cols-[.9fr_1.1fr] gap-12 lg:gap-20 items-start">
+      
+      <!-- Sisi Kiri: Info Kontak (2 Kolom) -->
+      <div class="fade-in-up lg:sticky lg:top-28">
+        <p class="contact-kicker mb-5">LET'S CONNECT</p>
+        <h2 class="contact-heading font-black mb-7">Mari Terhubung dan Bangun Sesuatu Bersama.</h2>
+        <p class="text-lg md:text-xl leading-relaxed text-gray-600 dark:text-slate-300 max-w-xl">Punya ide project, ingin berdiskusi tentang website, atau sekadar ingin menyapa? Saya terbuka untuk terhubung dan berdiskusi mengenai berbagai hal seputar teknologi, web development, dan project digital.</p>
+        <div class="contact-glass rounded-3xl p-5 mt-8 flex items-start gap-4"><span class="availability-dot mt-1.5 shrink-0"></span><div><p class="font-black tracking-wide text-emerald-800 dark:text-emerald-300">AVAILABLE FOR PROJECTS</p><p class="text-sm text-gray-600 dark:text-slate-300 mt-1 leading-relaxed">Terbuka untuk berdiskusi mengenai project website, sistem informasi, dan kolaborasi digital.</p></div></div>
+        <div class="mt-10"><h3 class="text-2xl font-black text-emerald-900 dark:text-emerald-200 mb-5">Temukan Saya di Internet</h3><div class="grid sm:grid-cols-3 gap-3">
+          <a href="https://github.com/wildarahma52-maker" target="_blank" rel="noopener" class="social-card contact-glass rounded-2xl p-4 group"><i class="fab fa-github contact-icon text-2xl text-slate-800 dark:text-white"></i><span class="block text-sm font-bold text-gray-800 dark:text-slate-100 mt-3">GitHub</span><small class="block text-xs text-gray-500 dark:text-slate-400 mt-1">Explore my projects →</small></a>
+          <a href="https://www.instagram.com/wilda_rahma_wilda/" target="_blank" rel="noopener" class="social-card contact-glass rounded-2xl p-4 group"><i class="fab fa-instagram contact-icon text-2xl text-pink-500"></i><span class="block text-sm font-bold text-gray-800 dark:text-slate-100 mt-3">Instagram</span><small class="block text-xs text-gray-500 dark:text-slate-400 mt-1">Follow my journey →</small></a>
+          <a href="contact.html" class="social-card contact-glass rounded-2xl p-4 group" title="LinkedIn belum ditambahkan"><i class="fab fa-linkedin-in contact-icon text-2xl text-blue-600"></i><span class="block text-sm font-bold text-gray-800 dark:text-slate-100 mt-3">LinkedIn</span><small class="block text-xs text-gray-500 dark:text-slate-400 mt-1">Connect with me →</small></a>
+        </div></div>
+        <!-- Kartu WhatsApp -->
+        <a href="https://wa.me/6285358655291" target="_blank" class="block group p-8 bg-white/70 dark:bg-slate-700/50 backdrop-blur-xl rounded-[2.5rem] border border-white dark:border-slate-600 shadow-xl hover:shadow-emerald-200 dark:hover:shadow-emerald-900/20 transition-all duration-500 hover:-translate-y-2">
+          <div class="flex items-center gap-6">
+            <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/50 rounded-2xl flex items-center justify-center text-3xl text-emerald-600 group-hover:rotate-12 transition-transform">
+              <i class="fab fa-whatsapp"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-emerald-800 dark:text-emerald-400 uppercase tracking-widest">WhatsApp</h4>
+              <p class="text-lg font-bold text-gray-900 dark:text-white">+62 853-5865-5291</p>
+            </div>
+            <div class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity text-emerald-500">🌸</div>
+          </div>
+        </a>
+
+
+        <!-- Kartu Lokasi dengan Animasi -->
+        <div onclick="openLocationForm()" class="cursor-pointer group p-8 bg-emerald-800 text-white rounded-[2.5rem] shadow-2xl transition-all duration-500 hover:scale-[1.02] relative overflow-hidden">
+          <div class="absolute -right-4 -bottom-4 text-7xl opacity-20 group-hover:rotate-45 transition-transform">🌺</div>
+          <div class="relative z-10 flex items-center gap-6">
+            <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center text-3xl">
+              <i class="fas fa-map-marker-alt animate-bounce"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-emerald-200 uppercase tracking-widest">Alamat</h4>
+              <p class="text-lg font-bold">Sigli, Pidie, Aceh</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sisi Kanan: Form (3 Kolom) -->
+      <div class="fade-in-up" style="animation-delay: 0.2s">
+        <div class="grid sm:grid-cols-2 gap-4 mb-6">
+          <a href="mailto:email-anda@example.com" class="contact-card contact-glass rounded-3xl p-6 group"><div class="flex items-start justify-between"><span class="contact-icon grid place-items-center w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 text-xl"><i class="fas fa-envelope"></i></span><i class="fas fa-arrow-up-right-from-square text-emerald-500"></i></div><h3 class="font-black text-xl text-emerald-900 dark:text-emerald-200 mt-5">Email</h3><p class="text-sm text-gray-600 dark:text-slate-300 mt-2 leading-relaxed">Email saya untuk pertanyaan atau diskusi project.</p><span class="inline-block mt-5 text-sm font-black text-emerald-600">Send Email →</span></a>
+          <a href="https://wa.me/6285358655291" target="_blank" rel="noopener" class="contact-card contact-glass rounded-3xl p-6 group"><div class="flex items-start justify-between"><span class="contact-icon grid place-items-center w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 text-xl"><i class="fab fa-whatsapp"></i></span><i class="fas fa-arrow-up-right-from-square text-emerald-500"></i></div><h3 class="font-black text-xl text-emerald-900 dark:text-emerald-200 mt-5">WhatsApp</h3><p class="text-sm text-gray-600 dark:text-slate-300 mt-2 leading-relaxed">Hubungi saya secara langsung melalui WhatsApp.</p><span class="inline-block mt-5 text-sm font-black text-emerald-600">Chat on WhatsApp →</span></a>
+          <div class="contact-card contact-glass rounded-3xl p-6 group sm:col-span-2"><div class="flex items-start justify-between"><span class="contact-icon grid place-items-center w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 text-xl"><i class="fas fa-location-dot"></i></span><i class="fas fa-compass text-emerald-500"></i></div><h3 class="font-black text-xl text-emerald-900 dark:text-emerald-200 mt-5">Based in</h3><p class="text-sm text-gray-600 dark:text-slate-300 mt-2">Sigli, Aceh, Indonesia</p></div>
+        </div>
+        <div class="bg-white/80 dark:bg-slate-700/80 backdrop-blur-2xl p-10 md:p-12 rounded-[3.5rem] shadow-2xl border border-white dark:border-slate-600 relative overflow-hidden">
+          
+          <!-- Ornamen Bunga di Sudut Form -->
+          <div class="form-flower top-right text-3xl">🌻</div>
+          <div class="form-flower bottom-left text-3xl">🌷</div>
+          
+          <form id="contactForm" class="space-y-5 relative z-10">
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label class="text-sm font-bold text-emerald-900 dark:text-emerald-200">Nama</label>
+                <input name="name" type="text" required class="contact-input w-full rounded-xl border border-emerald-100 dark:border-slate-600 bg-white/70 dark:bg-slate-900/40 px-4 py-3 dark:text-white" placeholder="Masukkan nama Anda">
+              </div>
+
+              <div class="space-y-2">
+              <label class="text-sm font-bold text-emerald-900 dark:text-emerald-200">Email</label>
+              <input name="email" type="email" required class="contact-input w-full rounded-xl border border-emerald-100 dark:border-slate-600 bg-white/70 dark:bg-slate-900/40 px-4 py-3 dark:text-white" placeholder="Masukkan email Anda">
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-sm font-bold text-emerald-900 dark:text-emerald-200">Subject</label>
+              <input name="subject" type="text" required class="contact-input w-full rounded-xl border border-emerald-100 dark:border-slate-600 bg-white/70 dark:bg-slate-900/40 px-4 py-3 dark:text-white" placeholder="Apa yang ingin dibicarakan?">
+            </div>
+            <div class="space-y-2"><label class="text-sm font-bold text-emerald-900 dark:text-emerald-200">Message</label><textarea name="message" rows="5" required class="contact-input w-full rounded-xl border border-emerald-100 dark:border-slate-600 bg-white/70 dark:bg-slate-900/40 px-4 py-3 dark:text-white resize-y" placeholder="Ceritakan project atau pesan Anda..."></textarea></div>
+            <button type="submit" class="contact-button w-full rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black py-4"><span class="contact-button-label">Send Message →</span><i class="fas fa-spinner fa-spin hidden ml-2 contact-spinner"></i></button>
+            <p id="contactStatus" class="hidden text-center text-sm font-bold text-emerald-700 dark:text-emerald-300" role="status">Pesan berhasil dikirim. Terima kasih sudah menghubungi saya!</p>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="contact-glass rounded-[2rem] p-8 md:p-12 mt-16 text-center fade-in-up"><p class="contact-kicker mb-4">ONE IDEA CAN START IT ALL</p><h3 class="text-3xl md:text-4xl font-black text-emerald-900 dark:text-emerald-200">Punya sebuah ide?</h3><p class="max-w-2xl mx-auto mt-4 text-gray-600 dark:text-slate-300 leading-relaxed">Tidak harus langsung menjadi project besar. Ceritakan saja idenya, lalu mari kita lihat bagaimana teknologi dapat membantu mewujudkannya.</p><a href="https://wa.me/6285358655291" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 mt-7 px-7 py-4 rounded-xl bg-emerald-700 text-white font-black hover:bg-emerald-800 transition-all">Start a Conversation →</a></div>
+    <div class="text-center mt-20"><p class="text-lg font-bold text-emerald-900 dark:text-emerald-200">Terima kasih sudah berkunjung ke portfolio saya.</p><p class="mt-3 font-black text-emerald-700 dark:text-emerald-300">Wilda Rahma</p><p class="text-sm text-gray-500 dark:text-slate-400">Informatics Student • Web Developer • Always Learning</p><div class="contact-line mx-auto mt-6"></div></div>
+  </div>
+</section>
+
+<!-- 🌿 MODAL FORM LOKASI (VERSI BERSIH) -->
+<div id="modalFormLocation" class="modal-location fixed inset-0 z-[150] hidden items-center justify-center bg-black/60 backdrop-blur-md p-4 transition-all duration-300">
+  <div class="relative bg-white dark:bg-slate-800 w-full max-w-md rounded-[2.5rem] shadow-2xl border-4 border-emerald-100 dark:border-emerald-900/30 overflow-hidden transform transition-all">
+    
+    <!-- Tombol Tutup -->
+    <button onclick="closeLocationForm()" class="absolute top-5 right-5 w-10 h-10 flex items-center justify-center rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white transition-all duration-300 z-50">
+        <i class="fas fa-times text-xl"></i>
+    </button>
+
+    <!-- Header Modal -->
+    <div class="bg-emerald-500 dark:bg-emerald-600 p-8 text-center relative">
+        <div class="text-4xl mb-2">🌸</div>
+        <h3 class="text-2xl font-bold text-white uppercase tracking-tight">Kirim Pesan</h3>
+        <p class="text-emerald-100 text-sm italic">Gampong Jeumpa, Sakti</p>
+    </div>
+
+    <!-- Isi Form -->
+    <form class="p-8 space-y-4">
+        <div class="space-y-1">
+            <label class="text-xs font-bold text-emerald-600 ml-4 uppercase">Nama Anda</label>
+            <input type="text" id="wa_name" placeholder="Siapa nama kamu?" 
+                class="w-full px-6 py-3 rounded-full border-2 border-emerald-100 dark:border-slate-700 focus:border-emerald-400 outline-none bg-emerald-50/30 dark:bg-slate-900 dark:text-white transition-all">
+        </div>
+        
+        <div class="space-y-1">
+            <label class="text-xs font-bold text-emerald-600 ml-4 uppercase">Tujuan</label>
+            <select id="wa_subject" class="w-full px-6 py-3 rounded-full border-2 border-emerald-100 dark:border-slate-700 outline-none bg-emerald-50/30 dark:bg-slate-900 dark:text-white transition-all appearance-none">
+                <option value="Silaturahmi">Silaturahmi</option>
+                <option value="Proyek">Diskusi Proyek</option>
+            </select>
+        </div>
+
+        <div class="space-y-1">
+            <label class="text-xs font-bold text-emerald-600 ml-4 uppercase">Pesan</label>
+            <textarea id="wa_message" placeholder="Tulis pesanmu..." rows="3"
+                class="w-full px-6 py-4 rounded-3xl border-2 border-emerald-100 dark:border-slate-700 focus:border-emerald-400 outline-none bg-emerald-50/30 dark:bg-slate-900 dark:text-white transition-all"></textarea>
+        </div>
+
+        <button type="button" onclick="kirimKeWA()" 
+            class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 rounded-full shadow-lg transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2 mt-4">
+            <span>Kirim WhatsApp</span>
+            <i class="fab fa-whatsapp text-xl"></i>
+        </button>
+    </form>
+  </div>
+</div>
+      
+<!-- 🌿 FOOTER (GARDEN OF GRATITUDE EDITION) -->
+<footer class="relative bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white py-20 px-4 overflow-hidden">
+  
+  <!-- Dekorasi Bunga Melayang di Footer -->
+  <div class="absolute top-10 left-10 text-4xl opacity-20 animate-bounce" style="animation-duration: 6s;">🌸</div>
+  <div class="absolute bottom-10 right-10 text-4xl opacity-20 animate-bounce" style="animation-duration: 4s;">🌺</div>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[20rem] opacity-[0.03] pointer-events-none">🌸</div>
+
+  <div class="max-w-6xl mx-auto relative z-10 text-center">
+    
+    <!-- 🌸 LOGO WR DENGAN ANIMASI GLOW -->
+    <div class="group relative inline-block mb-10">
+      <!-- Efek Cahaya di Belakang Logo -->
+      <div class="absolute -inset-4 bg-emerald-400 rounded-full blur-xl opacity-30 group-hover:opacity-60 transition duration-500 animate-pulse"></div>
+      
+      <!-- Box Logo -->
+      <div class="relative logo-wr w-20 h-20 mx-auto rounded-2xl flex items-center justify-center text-3xl font-black text-white shadow-2xl transform group-hover:rotate-12 transition-transform duration-500">
+        WR
+      </div>
+    </div>
+
+    <!-- Pesan Utama (Quote) -->
+    <div class="mb-12 space-y-4 fade-in-up">
+      <h3 class="text-2xl md:text-3xl font-bold italic text-emerald-100">
+        "Hidup itu kayak coding. Banyak error-nya, jarang running-nya, tapi harus tetep dicoba sampai success."
+      </h3>
+      <p class="text-xl md:text-2xl font-medium text-emerald-300">
+       "Masa depan saya lebih cerah dari layar monitor pas lagi Dark Mode di jam 2 pagi." <span class="inline-block animate-pulse">✨</span>
+      </p>
+    </div>
+
+    <!-- Garis Pembatas Estetik -->
+    <div class="flex items-center justify-center gap-4 mb-10">
+      <div class="h-px w-12 bg-gradient-to-r from-transparent to-emerald-400"></div>
+      <div class="text-emerald-400">🌸</div>
+      <div class="h-px w-12 bg-gradient-to-l from-transparent to-emerald-400"></div>
+    </div>
+
+    <!-- Informasi Copyright & Lokasi -->
+    <div class="space-y-4">
+      <p class="text-lg font-bold tracking-widest uppercase opacity-80">
+        &copy; 2026 <span class="text-emerald-400">Wilda Rahma</span>. All rights reserved.
+      </p>
+      <div class="flex flex-col md:flex-row items-center justify-center gap-2 text-emerald-200/60 text-sm">
+        <span class="flex items-center gap-2">
+          Made with <i class="fas fa-heart text-pink-500 animate-pulse"></i> and lots of coffee ☕
+        </span>
+        <span class="hidden md:block">•</span>
+        <span class="flex items-center gap-2">
+          <i class="fas fa-map-marker-alt"></i> Dari Gampong Jeumpa, Sigli, Aceh
+        </span>
+      </div>
+    </div>
+
+    <!-- Social Media Links -->
+   <!-- Social Media Links -->
+<div class="flex justify-center gap-6 mt-10">
+  <!-- Link Instagram -->
+  <a href="https://www.instagram.com/wilda_rahma_wilda/" target="_blank" class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center hover:bg-emerald-500 hover:-translate-y-2 transition-all duration-300 border border-white/10 shadow-lg">
+    <i class="fab fa-instagram text-xl"></i>
+  </a>
+  
+  <!-- Link GitHub -->
+  <a href="https://github.com/wildarahma52-maker" target="_blank" class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center hover:bg-emerald-500 hover:-translate-y-2 transition-all duration-300 border border-white/10 shadow-lg">
+    <i class="fab fa-github text-xl"></i>
+  </a>
+</div>
+</footer>
+
+<div id="heroVideoModal" class="fixed inset-0 z-[160] hidden items-center justify-center bg-black/60 backdrop-blur-md p-4" aria-hidden="true">
+  <div class="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-[2rem] bg-white dark:bg-slate-800 border border-emerald-100 dark:border-slate-600 p-6 sm:p-8 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="heroVideoTitle">
+    <div class="flex items-start justify-between gap-4 mb-5">
+      <div>
+        <h2 id="heroVideoTitle" class="text-2xl font-black text-emerald-900 dark:text-emerald-200">Video Background Hero</h2>
+        <p class="text-sm text-gray-600 dark:text-slate-300 mt-2">Video publik untuk semua pengunjung menggunakan file hero-background.mp4 di repo GitHub Pages. Panel ini hanya menyimpan preview lokal; ganti file bernama sama di repo untuk memperbarui video publik.</p>
+      </div>
+      <button type="button" id="heroVideoClose" aria-label="Tutup pengaturan video" class="shrink-0 w-10 h-10 rounded-xl bg-emerald-50 dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-slate-600">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <video id="heroVideoPreview" class="hidden w-full max-h-[52vh] rounded-2xl bg-slate-900 object-contain" controls muted playsinline preload="metadata"></video>
+    <div id="heroVideoEmpty" class="min-h-48 rounded-2xl bg-emerald-50 dark:bg-slate-700 flex flex-col items-center justify-center gap-3 p-6 text-center text-emerald-700 dark:text-emerald-300">
+      <i class="fas fa-film text-4xl" aria-hidden="true"></i>
+      <p class="font-bold">Preview video akan muncul di sini</p>
+    </div>
+    <input id="heroVideoFileInput" type="file" accept="video/mp4,video/webm,.mp4,.webm" aria-label="Pilih video MP4 atau WebM" class="sr-only">
+    <p id="heroVideoStatus" class="min-h-6 mt-4 text-sm font-bold text-emerald-700 dark:text-emerald-300" role="status" aria-live="polite"></p>
+    <div class="flex flex-wrap gap-3 mt-4">
+      <button type="button" id="heroVideoChoose" class="flex-1 min-w-[9rem] px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-colors">
+        <i class="fas fa-upload mr-2" aria-hidden="true"></i>Pilih / Ganti Video
+      </button>
+      <button type="button" id="heroVideoApply" disabled class="flex-1 min-w-[9rem] px-5 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+        Gunakan Video
+      </button>
+      <button type="button" id="heroVideoRemove" disabled class="flex-1 min-w-[9rem] px-5 py-3 rounded-xl border-2 border-emerald-200 dark:border-slate-600 text-emerald-800 dark:text-emerald-200 font-bold hover:bg-emerald-50 dark:hover:bg-slate-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+        Reset ke Video Publik
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 🌸 SCRIPT -->
+<script>
+  // Mode Toggle
+  const modeToggle = document.getElementById('modeToggle');
+  modeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+  });
+
+  // Load saved theme
+  if (localStorage.getItem('darkMode') === 'true') {
+    document.body.classList.add('dark');
+  }
+
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const closeMenuBtn = document.getElementById('close-menu');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuOverlay = document.getElementById('menu-overlay');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+  function toggleMenu() {
+    mobileMenu.classList.toggle('open');
+    menuOverlay.classList.toggle('show');
+    document.body.classList.toggle('overflow-hidden'); // Mencegah scrolling saat menu buka
+  }
+
+  mobileMenuBtn.addEventListener('click', toggleMenu);
+  closeMenuBtn.addEventListener('click', toggleMenu);
+  menuOverlay.addEventListener('click', toggleMenu);
+
+  // Buka showcase hanya saat pengguna memilih menu Portfolio.
+  const portfolioSection = document.getElementById('portfolio');
+
+  function openPortfolio(event) {
+    event.preventDefault();
+    portfolioSection.classList.add('portfolio-open');
+    portfolioSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.querySelectorAll('a[href="portfolio.html"]').forEach(link => {
+    link.addEventListener('click', openPortfolio);
+  });
+  if (window.location.hash === '#portfolio') {
+    portfolioSection.classList.add('portfolio-open');
+  }
+
+  // Tutup menu otomatis saat klik link di mobile
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', toggleMenu);
+  });
+
+  // Mini album cerita pribadi
+  const personalGallery = document.getElementById('personalGallery');
+  const gallerySlides = Array.from(document.querySelectorAll('.gallery-slide'));
+  const galleryDots = document.getElementById('galleryDots');
+  const galleryCounter = document.getElementById('galleryCounter');
+  const galleryPrev = document.getElementById('galleryPrev');
+  const galleryNext = document.getElementById('galleryNext');
+  let currentGallerySlide = 0;
+  let galleryTimer;
+
+  function renderGallerySlide(index) {
+    currentGallerySlide = (index + gallerySlides.length) % gallerySlides.length;
+    gallerySlides.forEach((slide, slideIndex) => {
+      slide.classList.toggle('active', slideIndex === currentGallerySlide);
+      slide.setAttribute('aria-hidden', slideIndex !== currentGallerySlide);
+    });
+    Array.from(galleryDots.children).forEach((dot, dotIndex) => {
+      dot.classList.toggle('active', dotIndex === currentGallerySlide);
+      dot.setAttribute('aria-current', dotIndex === currentGallerySlide ? 'true' : 'false');
+    });
+    galleryCounter.textContent = `${String(currentGallerySlide + 1).padStart(2, '0')} / ${String(gallerySlides.length).padStart(2, '0')}`;
+  }
+
+  gallerySlides.forEach((_, slideIndex) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'gallery-dot';
+    dot.setAttribute('aria-label', `Buka cerita ${slideIndex + 1}`);
+    dot.addEventListener('click', () => {
+      renderGallerySlide(slideIndex);
+      restartGalleryTimer();
+    });
+    galleryDots.appendChild(dot);
+  });
+
+  function restartGalleryTimer() {
+    clearInterval(galleryTimer);
+    galleryTimer = setInterval(() => renderGallerySlide(currentGallerySlide + 1), 6500);
+  }
+
+  galleryPrev.addEventListener('click', () => {
+    renderGallerySlide(currentGallerySlide - 1);
+    restartGalleryTimer();
+  });
+  galleryNext.addEventListener('click', () => {
+    renderGallerySlide(currentGallerySlide + 1);
+    restartGalleryTimer();
+  });
+  personalGallery.addEventListener('mouseenter', () => clearInterval(galleryTimer));
+  personalGallery.addEventListener('mouseleave', restartGalleryTimer);
+  personalGallery.addEventListener('focusin', () => clearInterval(galleryTimer));
+  personalGallery.addEventListener('focusout', restartGalleryTimer);
+  personalGallery.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') galleryPrev.click();
+    if (event.key === 'ArrowRight') galleryNext.click();
+  });
+  renderGallerySlide(0);
+  restartGalleryTimer();
+
+  // Intersection Observer untuk animasi
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationPlayState = 'running';
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.fade-in-up').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Foto upload
+  const photoUpload = document.getElementById('photoUpload');
+  const profilePhoto = document.getElementById('profilePhoto');
+
+  // Sinkronkan biodata yang diedit dengan CV ringkas secara langsung.
+  const cvFields = {
+    bioName: ['cvName', 'cv-name'],
+    bioBirth: ['cvBirth', 'cv-birth'],
+    bioAddress: ['cvAddress', 'cv-address'],
+    bioEducation: ['cvEducation', 'cv-education']
+  };
+
+  Object.entries(cvFields).forEach(([sourceId, [previewId, storageKey]]) => {
+    const source = document.getElementById(sourceId);
+    const preview = document.getElementById(previewId);
+
+    const updateCv = () => {
+      const value = source.textContent.trim();
+      preview.textContent = value;
+      localStorage.setItem(storageKey, value);
+    };
+
+    updateCv();
+    source.addEventListener('input', updateCv);
+    source.addEventListener('blur', updateCv);
+  });
+
+  if (photoUpload) {
+    photoUpload.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          profilePhoto.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+
+// Fungsi kirim ke WhatsApp
+function kirimKeWA() {
+    const nama = document.getElementById('wa_name').value;
+    const subjek = document.getElementById('wa_subject').value;
+    const pesan = document.getElementById('wa_message').value;
+
+    if (!nama || !pesan) {
+        alert("Jangan lupa isi nama dan pesannya ya! 🌸");
+        return;
+    }
+
+    // Nomor WhatsApp Wilda (Ganti angka ini sesuai nomor kamu)
+    const noHP = "6285358655291"; 
+    
+    const teksPesan = `Halo Wilda!%0A%0A` +
+                      `*Nama:* ${nama}%0A` +
+                      `*Subjek:* ${subjek}%0A` +
+                      `*Pesan:* ${pesan}`;
+
+    window.open(`https://wa.me/${noHP}?text=${teksPesan}`, '_blank');
+    
+    // Tutup form setelah klik kirim
+    closeLocationForm();
+}
+  
+
+  // 🗺️ PETA DIPERBAIKI - SATU FUNGSI SAJA
+  // Modal functions
+  // Ganti fungsi lama dengan yang ini
+function openLocationForm() {
+    const modal = document.getElementById('modalFormLocation');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLocationForm() {
+    const modal = document.getElementById('modalFormLocation');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = 'auto';
+}
+  // Contact form uses the existing WhatsApp flow without a backend.
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = this;
+    const button = form.querySelector('button[type="submit"]');
+    const label = form.querySelector('.contact-button-label');
+    const spinner = form.querySelector('.contact-spinner');
+    const status = document.getElementById('contactStatus');
+    const data = new FormData(form);
+    const message = `Halo Wilda!\n\nNama: ${data.get('name')}\nEmail: ${data.get('email')}\nSubject: ${data.get('subject')}\nPesan: ${data.get('message')}`;
+    button.classList.add('is-loading');
+    label.textContent = 'Preparing Message...';
+    spinner.classList.remove('hidden');
+    window.open(`https://wa.me/6285358655291?text=${encodeURIComponent(message)}`, '_blank');
+    window.setTimeout(() => {
+      button.classList.remove('is-loading');
+      label.textContent = 'Send Message →';
+      spinner.classList.add('hidden');
+      status.classList.remove('hidden');
+      form.reset();
+    }, 700);
+  });
+
+
+  // Tutup mobile menu saat klik link
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+// Fungsi untuk memunculkan/menyembunyikan form
+function toggleRouteForm() {
+    const form = document.getElementById('routeForm');
+    if (form.classList.contains('translate-y-[120%]')) {
+        form.classList.remove('translate-y-[120%]', 'opacity-0');
+        form.classList.add('translate-y-0', 'opacity-100');
+    } else {
+        form.classList.add('translate-y-[120%]', 'opacity-0');
+        form.classList.remove('translate-y-0', 'opacity-100');
+    }
+}
+
+// Fungsi inti untuk membuat rute
+function generateRoute() {
+    const start = document.getElementById('startLocation').value;
+    // Koordinat Unigha Gle Ghapui sebagai tujuan
+    const destination = "Universitas+Jabal+Ghafur+Gle+Ghapui";
+    
+    if (start.trim() === "") {
+        alert("Silakan masukkan lokasi asal Anda dulu ya!");
+        return;
+    }
+
+    // Membuka Google Maps dengan parameter rute (Origin & Destination)
+    const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(start)}&destination=${destination}&travelmode=driving`;
+    
+    window.open(googleMapsUrl, '_blank');
+}
+
+// Fungsi membuka rute ke Gampong Jeumpa
+function openGoogleMaps() {
+    const origin = document.getElementById('userOrigin').value;
+    const destination = "Gampong+Jeumpa,+Sakti,+Pidie,+Aceh";
+    
+    if (!origin) {
+        alert("Mohon masukkan lokasi awal Anda.");
+        return;
+    }
+
+    // Membuka tab baru langsung ke Google Maps rute
+    const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${destination}&travelmode=driving`;
+    window.open(url, '_blank');
+}
+</script>
+
+<!-- Efek tambahan -->
+<style>
+  #bar{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:left;transform:scaleX(0);z-index:100;background:linear-gradient(90deg,#34d399,#ec4899,#34d399)}
+  #home h1 > span:first-child{background:linear-gradient(90deg,#059669,#ec4899,#059669);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+  #portfolioGrid > .group{border:2px solid transparent}
+  #portfolioGrid > .group:hover{border-color:#34d399;box-shadow:0 25px 50px rgba(16,185,129,.35)}
+  a[class*="rounded"],button[class*="rounded"]{position:relative}
+  #home a:hover{filter:brightness(1.08);box-shadow:0 0 30px rgba(16,185,129,.55)}
+  .reveal{opacity:0;translate:0 40px;transition:opacity .8s,translate .8s}
+  .reveal.show{opacity:1;translate:0 0}
+</style>
+<div id="bar"></div>
+<script>
+  addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    document.getElementById('bar').style.transform = `scaleX(${scrollY / max})`;
+  }, { passive: true });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(list => list.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+    }));
+    document.querySelectorAll('#about .grid > div, #skills .skill-item, #biodata .grid > div').forEach(el => {
+      if (!el.classList.contains('fade-in-up')) { el.classList.add('reveal'); io.observe(el); }
+    });
+  }
+</script>
+<script>
+  (() => {
+    const hero = document.getElementById('home');
+    const backgroundVideo = document.getElementById('heroBackgroundVideo');
+    const modal = document.getElementById('heroVideoModal');
+    const preview = document.getElementById('heroVideoPreview');
+    const emptyPreview = document.getElementById('heroVideoEmpty');
+    const fileInput = document.getElementById('heroVideoFileInput');
+    const status = document.getElementById('heroVideoStatus');
+    const applyButton = document.getElementById('heroVideoApply');
+    const removeButton = document.getElementById('heroVideoRemove');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const databaseName = 'wilda-portfolio-media';
+    const objectStoreName = 'media';
+    const videoKey = 'hero-background-video';
+    const publicVideoUrl = 'hero-background.mp4';
+    const allowedMimeTypes = ['video/mp4', 'video/webm'];
+    const maxVideoSize = 50 * 1024 * 1024;
+    let savedVideoRecord = null;
+    let selectedVideoFile = null;
+    let previewUrl = null;
+    let backgroundUrl = null;
+    let storageError = null;
+    let savedVideoTooLarge = false;
+    let publicVideoLoadError = false;
+    let previousFocus = null;
+    let bodyWasLocked = false;
+
+    function errorMessage(error) {
+      return error && error.message ? error.message : 'Terjadi kesalahan yang tidak diketahui.';
+    }
+
+    function setStatus(message, isError) {
+      status.textContent = message;
+      status.classList.toggle('text-red-600', isError);
+      status.classList.toggle('dark:text-red-300', isError);
+      status.classList.toggle('text-emerald-700', !isError);
+      status.classList.toggle('dark:text-emerald-300', !isError);
+    }
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('Browser ini tidak mendukung penyimpanan video lokal.'));
+          return;
+        }
+
+        const request = indexedDB.open(databaseName, 2);
+        request.onupgradeneeded = () => {
+          if (!request.result.objectStoreNames.contains(objectStoreName)) {
+            request.result.createObjectStore(objectStoreName);
+          }
+          if (!request.result.objectStoreNames.contains('gallery')) {
+            request.result.createObjectStore('gallery');
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('Database video tidak dapat dibuka.'));
+      });
+    }
+
+    async function readSavedVideo() {
+      const database = await openDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(objectStoreName, 'readonly');
+        const request = transaction.objectStore(objectStoreName).get(videoKey);
+        let record = null;
+        request.onsuccess = () => { record = request.result || null; };
+        transaction.oncomplete = () => {
+          database.close();
+          resolve(record);
+        };
+        transaction.onerror = () => {
+          database.close();
+          reject(transaction.error || new Error('Video tersimpan tidak dapat dibaca.'));
+        };
+        transaction.onabort = () => {
+          database.close();
+          reject(transaction.error || new Error('Pembacaan video tersimpan dibatalkan.'));
+        };
+      });
+    }
+
+    async function writeSavedVideo(file) {
+      const database = await openDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(objectStoreName, 'readwrite');
+        transaction.objectStore(objectStoreName).put({
+          blob: file,
+          name: file.name,
+          type: file.type
+        }, videoKey);
+        transaction.oncomplete = () => {
+          database.close();
+          resolve();
+        };
+        transaction.onerror = () => {
+          database.close();
+          reject(transaction.error || new Error('Video tidak dapat disimpan di browser ini.'));
+        };
+        transaction.onabort = () => {
+          database.close();
+          reject(transaction.error || new Error('Penyimpanan video dibatalkan.'));
+        };
+      });
+    }
+
+    async function deleteSavedVideo() {
+      const database = await openDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(objectStoreName, 'readwrite');
+        transaction.objectStore(objectStoreName).delete(videoKey);
+        transaction.oncomplete = () => {
+          database.close();
+          resolve();
+        };
+        transaction.onerror = () => {
+          database.close();
+          reject(transaction.error || new Error('Video tersimpan tidak dapat dihapus.'));
+        };
+        transaction.onabort = () => {
+          database.close();
+          reject(transaction.error || new Error('Penghapusan video dibatalkan.'));
+        };
+      });
+    }
+
+    function showPreview(blob) {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(blob);
+      if (selectedVideoFile) applyButton.disabled = true;
+      preview.src = previewUrl;
+      preview.classList.remove('hidden');
+      emptyPreview.classList.add('hidden');
+      preview.load();
+    }
+
+    function setBackgroundVideo(blob) {
+      backgroundVideo.pause();
+      backgroundVideo.removeAttribute('src');
+      backgroundVideo.load();
+      if (backgroundUrl) URL.revokeObjectURL(backgroundUrl);
+      backgroundUrl = URL.createObjectURL(blob);
+      backgroundVideo.autoplay = !reducedMotion.matches;
+      backgroundVideo.muted = true;
+      backgroundVideo.loop = true;
+      backgroundVideo.playsInline = true;
+      backgroundVideo.src = backgroundUrl;
+      backgroundVideo.load();
+      playBackgroundVideo();
+    }
+
+    function playBackgroundVideo() {
+      backgroundVideo.autoplay = !reducedMotion.matches;
+      if (reducedMotion.matches) {
+        backgroundVideo.pause();
+        hero.classList.remove('has-background-video', 'hero-video-active');
+        return;
+      }
+
+      if (backgroundVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+        hero.classList.add('has-background-video', 'hero-video-active');
+      }
+
+      const playRequest = backgroundVideo.play();
+      if (playRequest && typeof playRequest.catch === 'function') {
+        playRequest.catch(() => {
+          setStatus('Browser tidak mengizinkan autoplay. Video tetap tersimpan; coba putar dari pengaturan video.', true);
+        });
+      }
+    }
+
+    function clearBackgroundVideo() {
+      backgroundVideo.pause();
+      backgroundVideo.removeAttribute('src');
+      backgroundVideo.src = publicVideoUrl;
+      backgroundVideo.load();
+      hero.classList.remove('has-background-video', 'hero-video-active');
+      if (backgroundUrl) {
+        URL.revokeObjectURL(backgroundUrl);
+        backgroundUrl = null;
+      }
+    }
+
+    backgroundVideo.addEventListener('loadeddata', () => {
+      publicVideoLoadError = false;
+      if (!reducedMotion.matches) {
+        hero.classList.add('has-background-video', 'hero-video-active');
+      }
+    });
+
+    backgroundVideo.addEventListener('error', () => {
+      if (backgroundVideo.getAttribute('src') !== publicVideoUrl) return;
+      publicVideoLoadError = true;
+      hero.classList.remove('has-background-video', 'hero-video-active');
+      if (!modal.classList.contains('hidden') && !savedVideoRecord) {
+        setStatus(`Video publik "${publicVideoUrl}" belum ditemukan. Unggah file ini bersama HTML ke GitHub Pages. Foto tetap digunakan sebagai fallback.`, true);
+      }
+    });
+
+    async function restoreSavedVideo() {
+      try {
+        savedVideoRecord = await readSavedVideo();
+        if (savedVideoRecord && savedVideoRecord.blob instanceof Blob) {
+          removeButton.disabled = false;
+          if (savedVideoRecord.blob.size > maxVideoSize) {
+            savedVideoTooLarge = true;
+            return;
+          }
+          setBackgroundVideo(savedVideoRecord.blob);
+        } else {
+          savedVideoRecord = null;
+        }
+      } catch (error) {
+        storageError = error;
+      }
+    }
+
+    const videoReady = restoreSavedVideo();
+
+    function openModal() {
+      previousFocus = document.activeElement;
+      bodyWasLocked = document.body.classList.contains('overflow-hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('overflow-hidden');
+      document.getElementById('heroVideoClose').focus();
+
+      videoReady.then(() => {
+        if (storageError) {
+          setStatus(`Penyimpanan lokal tidak tersedia: ${errorMessage(storageError)}`, true);
+          return;
+        }
+        if (savedVideoTooLarge) {
+          setStatus('Video tersimpan melebihi batas 50 MB. Ganti dengan video yang sudah dikompres atau hapus video tersebut.', true);
+          return;
+        }
+        if (selectedVideoFile) {
+          showPreview(selectedVideoFile);
+        } else if (savedVideoTooLarge) {
+          setStatus('Video tersimpan melebihi batas 50 MB. Ganti dengan video yang sudah dikompres atau hapus video tersebut.', true);
+          return;
+        } else if (savedVideoRecord && savedVideoRecord.blob instanceof Blob) {
+          showPreview(savedVideoRecord.blob);
+          setStatus('Video background yang tersimpan saat ini.', false);
+          return;
+        }
+        if (publicVideoLoadError) {
+          setStatus(`Video publik "${publicVideoUrl}" belum ditemukan. Unggah file ini bersama HTML ke GitHub Pages. Foto tetap digunakan sebagai fallback.`, true);
+          return;
+        }
+        if (!selectedVideoFile) setStatus('Video publik ditampilkan untuk semua pengunjung. Unggahan di panel ini hanya preview lokal.', false);
+      });
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modal.setAttribute('aria-hidden', 'true');
+      if (!bodyWasLocked) document.body.classList.remove('overflow-hidden');
+      if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+    }
+
+    const handleMotionPreferenceChange = event => {
+      if (!hero.classList.contains('has-background-video')) return;
+      if (event.matches) {
+        backgroundVideo.autoplay = false;
+        backgroundVideo.pause();
+        hero.classList.remove('has-background-video', 'hero-video-active');
+      } else {
+        if (backgroundVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+          hero.classList.add('has-background-video', 'hero-video-active');
+        }
+        playBackgroundVideo();
+      }
+    };
+
+    if (typeof reducedMotion.addEventListener === 'function') {
+      reducedMotion.addEventListener('change', handleMotionPreferenceChange);
+    } else if (typeof reducedMotion.addListener === 'function') {
+      reducedMotion.addListener(handleMotionPreferenceChange);
+    }
+
+    document.getElementById('heroVideoSettings').addEventListener('click', openModal);
+    document.getElementById('heroVideoClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', event => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    document.getElementById('heroVideoChoose').addEventListener('click', () => {
+      fileInput.value = '';
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+
+      const extension = file.name.toLowerCase().split('.').pop();
+      const hasSupportedExtension = extension === 'mp4' || extension === 'webm';
+      const hasSupportedMimeType = !file.type || allowedMimeTypes.includes(file.type);
+      if (!hasSupportedExtension || !hasSupportedMimeType || file.size === 0) {
+        setStatus('Pilih file MP4 atau WebM yang valid.', true);
+        return;
+      }
+      if (file.size > maxVideoSize) {
+        setStatus('Ukuran video melebihi 50 MB. Kompres video lalu pilih kembali.', true);
+        return;
+      }
+
+      selectedVideoFile = file;
+      applyButton.disabled = true;
+      showPreview(file);
+      setStatus(`Memuat preview video: ${file.name}...`, false);
+    });
+
+    preview.addEventListener('loadedmetadata', () => {
+      if (!selectedVideoFile) return;
+      applyButton.disabled = false;
+      setStatus(`Preview siap: ${selectedVideoFile.name}. Tekan “Gunakan Video” untuk menerapkan.`, false);
+    });
+
+    preview.addEventListener('error', () => {
+      if (selectedVideoFile) applyButton.disabled = true;
+      setStatus('Preview gagal dibuka. Pastikan video memakai codec yang didukung browser.', true);
+    });
+
+    applyButton.addEventListener('click', async () => {
+      if (!selectedVideoFile) return;
+      applyButton.disabled = true;
+      setStatus('Menyimpan video secara lokal...', false);
+
+      try {
+        await writeSavedVideo(selectedVideoFile);
+        savedVideoRecord = { blob: selectedVideoFile, name: selectedVideoFile.name, type: selectedVideoFile.type };
+        savedVideoTooLarge = false;
+        storageError = null;
+        setBackgroundVideo(selectedVideoFile);
+        removeButton.disabled = false;
+        setStatus(reducedMotion.matches
+          ? 'Video tersimpan dan diterapkan. Pemutaran dinonaktifkan sesuai preferensi gerakan perangkat.'
+          : 'Video tersimpan dan diterapkan sebagai background Hero.', false);
+        selectedVideoFile = null;
+      } catch (error) {
+        applyButton.disabled = false;
+        setStatus(`Video gagal disimpan: ${errorMessage(error)}`, true);
+      }
+    });
+
+    removeButton.addEventListener('click', async () => {
+      removeButton.disabled = true;
+      setStatus('Menghapus video tersimpan...', false);
+
+      try {
+        await deleteSavedVideo();
+        savedVideoRecord = null;
+        savedVideoTooLarge = false;
+        selectedVideoFile = null;
+        applyButton.disabled = true;
+        clearBackgroundVideo();
+        if (previewUrl) {
+          URL.revokeObjectURL(previewUrl);
+          previewUrl = null;
+        }
+        preview.removeAttribute('src');
+        preview.load();
+        preview.classList.add('hidden');
+        emptyPreview.classList.remove('hidden');
+        setStatus('Preview lokal dihapus. Video publik tetap digunakan untuk semua pengunjung.', false);
+      } catch (error) {
+        removeButton.disabled = false;
+        setStatus(`Video gagal dihapus: ${errorMessage(error)}`, true);
+      }
+    });
+  })();
+</script>
+<script>
+  (() => {
+    const databaseName = 'wilda-portfolio-media';
+    const databaseVersion = 2;
+    const storeName = 'gallery';
+    const storageKey = 'personal-gallery-albums';
+    const acceptedImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    const maximumImageSize = 15 * 1024 * 1024;
+    const albumsGrid = document.getElementById('personalGalleryAlbumGrid');
+    const albumView = document.getElementById('personalGalleryAlbumView');
+    const photoGrid = document.getElementById('personalGalleryPhotoGrid');
+    const manager = document.getElementById('personalGalleryManager');
+    const lightbox = document.getElementById('personalGalleryLightbox');
+    const managerStatus = document.getElementById('personalGalleryManagerStatus');
+    const galleryStatus = document.getElementById('personalGalleryStatus');
+    const albumSelect = document.getElementById('personalGalleryAlbumSelect');
+    const albumNameInput = document.getElementById('personalGalleryAlbumName');
+    const albumDescriptionInput = document.getElementById('personalGalleryAlbumDescriptionInput');
+    const fileInput = document.getElementById('personalGalleryFileInput');
+    const replaceInput = document.getElementById('personalGalleryReplaceInput');
+    const pendingGrid = document.getElementById('personalGalleryPendingGrid');
+    const uploadPreview = document.getElementById('personalGalleryUploadPreview');
+    const savePhotosButton = document.getElementById('personalGallerySavePhotos');
+    const objectUrls = new Map();
+    let albums = [];
+    let selectedAlbumId = null;
+    let managerAlbumId = null;
+    let pendingPhotos = [];
+    let pendingReplacement = null;
+    let replacementTargetId = null;
+    let lightboxIndex = 0;
+    let managerPreviousFocus = null;
+    let lightboxPreviousFocus = null;
+    let bodyWasLockedForManager = false;
+    let bodyWasLockedForLightbox = false;
+
+    const initialAlbums = [
+      {
+        id: 'my-best-portraits',
+        name: 'My Best Portraits',
+        description: 'Potret pilihan dari album pribadi Wilda.',
+        coverId: 'portrait-main',
+        photos: [
+          { id: 'portrait-main', src: '3x4.png', caption: 'Potret Wilda Rahma' },
+          { id: 'portrait-about', src: 'https://i.pinimg.com/736x/5e/17/08/5e17087c3c06eeb40baa5052c11e1036.jpg', caption: 'Potret pribadi' },
+          { id: 'portrait-profile', src: 'https://i.pinimg.com/736x/f3/33/73/f33373040da49fa6ad4e15373f99f309.jpg', caption: 'Foto profil' }
+        ]
+      },
+      {
+        id: 'my-daily-moments',
+        name: 'My Daily Moments',
+        description: 'Potongan momen dari keseharian dan aktivitas belajar.',
+        coverId: 'daily-study',
+        photos: [
+          { id: 'daily-study', src: 'https://i.pinimg.com/736x/e6/c0/20/e6c020a521915501bea4c6d2389392f4.jpg', caption: 'Aktivitas belajar' },
+          { id: 'daily-personal', src: 'https://i.pinimg.com/736x/dc/8a/4b/dc8a4b14c4d043397bb3ca817e70ce50.jpg', caption: 'Momen pribadi' }
+        ]
+      },
+      {
+        id: 'my-journey',
+        name: 'My Journey',
+        description: 'Jejak perjalanan, kreativitas, dan proses bertumbuh.',
+        coverId: 'journey-workspace',
+        photos: [
+          { id: 'journey-workspace', src: 'https://i.pinimg.com/736x/c4/29/36/c429364c671817d8742518d56ad6bdc5.jpg', caption: 'Workspace dan proses desain' },
+          { id: 'journey-project', src: 'https://i.pinimg.com/736x/41/89/c0/4189c0b5044e2b38f05c1911d477d5cb.jpg', caption: 'Jejak karya digital' }
+        ]
+      },
+      {
+        id: 'nature-photography',
+        name: 'Nature & Photography',
+        description: 'Kumpulan visual dan eksplorasi fotografi.',
+        coverId: 'nature-story',
+        photos: [
+          { id: 'nature-story', src: 'https://i.pinimg.com/736x/41/89/c0/4189c0b5044e2b38f05c1911d477d5cb.jpg', caption: 'Eksplorasi visual' },
+          { id: 'nature-workspace', src: 'https://i.pinimg.com/736x/c4/29/36/c429364c671817d8742518d56ad6bdc5.jpg', caption: 'Detail dan kreativitas' }
+        ]
+      },
+      {
+        id: 'unforgettable-memories',
+        name: 'Unforgettable Memories',
+        description: 'Cerita kecil dan momen yang ingin selalu dikenang.',
+        coverId: 'memory-personal',
+        photos: [
+          { id: 'memory-personal', src: 'https://i.pinimg.com/736x/dc/8a/4b/dc8a4b14c4d043397bb3ca817e70ce50.jpg', caption: 'Momen berharga' },
+          { id: 'memory-portrait', src: '3x4.png', caption: 'Kenangan personal' }
+        ]
+      }
+    ];
+
+    function createId() {
+      return typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+
+    function setMessage(element, message, isError) {
+      element.textContent = message;
+      element.classList.toggle('text-red-600', isError);
+      element.classList.toggle('dark:text-red-300', isError);
+      element.classList.toggle('text-emerald-700', !isError);
+      element.classList.toggle('dark:text-emerald-300', !isError);
+    }
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('Browser ini tidak mendukung penyimpanan galeri lokal.'));
+          return;
+        }
+
+        const request = indexedDB.open(databaseName, databaseVersion);
+        request.onupgradeneeded = () => {
+          const database = request.result;
+          if (!database.objectStoreNames.contains('media')) database.createObjectStore('media');
+          if (!database.objectStoreNames.contains(storeName)) database.createObjectStore(storeName);
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('Penyimpanan galeri tidak dapat dibuka.'));
+      });
+    }
+
+    async function readAlbums() {
+      const database = await openDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(storeName, 'readonly');
+        const request = transaction.objectStore(storeName).get(storageKey);
+        let result;
+        request.onsuccess = () => { result = request.result; };
+        transaction.oncomplete = () => {
+          database.close();
+          resolve(result);
+        };
+        transaction.onerror = () => {
+          database.close();
+          reject(transaction.error || new Error('Data album tidak dapat dibaca.'));
+        };
+        transaction.onabort = () => {
+          database.close();
+          reject(transaction.error || new Error('Pembacaan album dibatalkan.'));
+        };
+      });
+    }
+
+    async function writeAlbums() {
+      const database = await openDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(storeName, 'readwrite');
+        transaction.objectStore(storeName).put(albums, storageKey);
+        transaction.oncomplete = () => {
+          database.close();
+          resolve();
+        };
+        transaction.onerror = () => {
+          database.close();
+          reject(transaction.error || new Error('Perubahan album tidak dapat disimpan.'));
+        };
+        transaction.onabort = () => {
+          database.close();
+          reject(transaction.error || new Error('Penyimpanan album dibatalkan.'));
+        };
+      });
+    }
+
+    function getPhotoUrl(photo) {
+      if (photo.blob instanceof Blob) {
+        if (!objectUrls.has(photo.id)) objectUrls.set(photo.id, URL.createObjectURL(photo.blob));
+        return objectUrls.get(photo.id);
+      }
+      return photo.src || '';
+    }
+
+    function releasePhotoUrl(photoId) {
+      if (!objectUrls.has(photoId)) return;
+      URL.revokeObjectURL(objectUrls.get(photoId));
+      objectUrls.delete(photoId);
+    }
+
+    function getAlbum(albumId) {
+      return albums.find(album => album.id === albumId);
+    }
+
+    function getCover(album) {
+      return album.photos.find(photo => photo.id === album.coverId) || album.photos[0];
+    }
+
+    function renderAlbums() {
+      albumsGrid.replaceChildren();
+      albums.forEach(album => {
+        const cover = getCover(album);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'personal-album-card group w-full overflow-hidden rounded-3xl bg-white dark:bg-slate-800 border border-emerald-100 dark:border-slate-700 text-left shadow-lg hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-emerald-300';
+        card.setAttribute('aria-label', `Buka album ${album.name}`);
+
+        const image = document.createElement('img');
+        image.className = 'personal-album-cover w-full';
+        image.src = cover ? getPhotoUrl(cover) : '3x4.png';
+        image.alt = cover ? cover.caption || album.name : album.name;
+        image.loading = 'lazy';
+
+        const details = document.createElement('div');
+        details.className = 'p-5';
+        const title = document.createElement('h3');
+        title.className = 'text-xl font-black text-gray-900 dark:text-white';
+        title.textContent = album.name;
+        const description = document.createElement('p');
+        description.className = 'text-sm text-gray-600 dark:text-slate-400 mt-2 min-h-10';
+        description.textContent = album.description || 'Album foto pribadi.';
+        const count = document.createElement('span');
+        count.className = 'inline-flex items-center gap-2 mt-4 text-sm font-bold text-emerald-700 dark:text-emerald-300';
+        count.innerHTML = '<i class="fas fa-camera" aria-hidden="true"></i>';
+        count.append(document.createTextNode(`${album.photos.length} foto`));
+        details.append(title, description, count);
+        card.append(image, details);
+        card.addEventListener('click', () => openAlbum(album.id));
+        albumsGrid.append(card);
+      });
+    }
+
+    function renderAlbumPhotos() {
+      const album = getAlbum(selectedAlbumId);
+      if (!album) return;
+      document.getElementById('personalGalleryAlbumTitle').textContent = album.name;
+      document.getElementById('personalGalleryAlbumDescription').textContent = album.description || '';
+      photoGrid.replaceChildren();
+      document.getElementById('personalGalleryNoPhotos').classList.toggle('hidden', album.photos.length > 0);
+
+      album.photos.forEach((photo, index) => {
+        const figure = document.createElement('figure');
+        figure.className = 'personal-photo-card overflow-hidden rounded-2xl bg-white dark:bg-slate-800 shadow-lg';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'block w-full overflow-hidden focus:outline-none focus:ring-4 focus:ring-emerald-300';
+        button.setAttribute('aria-label', `Lihat foto ${photo.caption || `nomor ${index + 1}`}`);
+        const image = document.createElement('img');
+        image.className = 'w-full object-cover transition-transform duration-500 hover:scale-[1.03]';
+        image.src = getPhotoUrl(photo);
+        image.alt = photo.caption || album.name;
+        image.loading = 'lazy';
+        button.append(image);
+        button.addEventListener('click', () => openLightbox(index, button));
+        const caption = document.createElement('figcaption');
+        caption.className = 'p-4 text-sm font-semibold text-gray-700 dark:text-slate-200';
+        caption.textContent = photo.caption || album.name;
+        figure.append(button, caption);
+        photoGrid.append(figure);
+      });
+    }
+
+    function openAlbum(albumId) {
+      selectedAlbumId = albumId;
+      albumsGrid.classList.add('hidden');
+      albumView.classList.remove('hidden');
+      renderAlbumPhotos();
+      document.getElementById('personalGalleryAlbumTitle').focus?.();
+    }
+
+    function showAlbumList() {
+      selectedAlbumId = null;
+      albumView.classList.add('hidden');
+      albumsGrid.classList.remove('hidden');
+    }
+
+    function renderAlbumSelect() {
+      albumSelect.replaceChildren();
+      albums.forEach(album => {
+        const option = document.createElement('option');
+        option.value = album.id;
+        option.textContent = album.name;
+        albumSelect.append(option);
+      });
+      if (managerAlbumId && getAlbum(managerAlbumId)) albumSelect.value = managerAlbumId;
+      albumSelect.disabled = albums.length === 0;
+    }
+
+    function renderManagePhotos() {
+      const container = document.getElementById('personalGalleryManagePhotoList');
+      container.replaceChildren();
+      const album = getAlbum(managerAlbumId);
+      if (!album || album.photos.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'rounded-xl bg-emerald-50 dark:bg-slate-700 p-4 text-sm text-gray-600 dark:text-slate-300';
+        empty.textContent = album ? 'Belum ada foto di album ini.' : 'Pilih album untuk mengelola foto.';
+        container.append(empty);
+        return;
+      }
+
+      album.photos.forEach((photo, index) => {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-[4rem_minmax(0,1fr)] sm:grid-cols-[5rem_minmax(0,1fr)_auto] gap-3 items-center rounded-2xl border border-emerald-100 dark:border-slate-600 p-3';
+        const image = document.createElement('img');
+        image.className = 'w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-xl bg-emerald-50';
+        image.src = getPhotoUrl(photo);
+        image.alt = photo.caption || album.name;
+        image.loading = 'lazy';
+
+        const detail = document.createElement('div');
+        detail.className = 'min-w-0';
+        const captionInput = document.createElement('input');
+        captionInput.maxLength = 160;
+        captionInput.value = photo.caption || '';
+        captionInput.placeholder = 'Caption foto';
+        captionInput.className = 'w-full min-w-0 rounded-lg border border-emerald-100 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-gray-800 dark:text-white';
+        captionInput.addEventListener('change', async () => {
+          const previousCaption = photo.caption;
+          photo.caption = captionInput.value.trim();
+          try {
+            await persistAndRender();
+          } catch (error) {
+            photo.caption = previousCaption;
+            setMessage(managerStatus, `Caption gagal disimpan: ${error.message || 'penyimpanan tidak tersedia.'}`, true);
+          }
+        });
+        const coverLabel = document.createElement('p');
+        coverLabel.className = 'text-xs font-bold text-emerald-700 dark:text-emerald-300 mt-2';
+        coverLabel.textContent = album.coverId === photo.id ? 'Cover album' : 'Foto album';
+        detail.append(captionInput, coverLabel);
+
+        const actions = document.createElement('div');
+        actions.className = 'col-span-2 sm:col-span-1 flex flex-wrap gap-2';
+        const makeButton = (label, action, disabled) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'px-3 py-2 rounded-lg bg-emerald-50 dark:bg-slate-700 text-emerald-800 dark:text-emerald-200 text-xs font-bold hover:bg-emerald-100 dark:hover:bg-slate-600 disabled:opacity-40';
+          button.textContent = label;
+          button.disabled = !!disabled;
+          button.addEventListener('click', action);
+          return button;
+        };
+        actions.append(
+          makeButton('↑', () => movePhoto(index, -1), index === 0),
+          makeButton('↓', () => movePhoto(index, 1), index === album.photos.length - 1),
+          makeButton(album.coverId === photo.id ? 'Cover' : 'Jadikan Cover', () => setAlbumCover(photo.id), album.coverId === photo.id),
+          makeButton('Ganti', () => {
+            replacementTargetId = photo.id;
+            replaceInput.value = '';
+            replaceInput.click();
+          }),
+          makeButton('Hapus', () => deletePhoto(photo.id), false)
+        );
+        row.append(image, detail, actions);
+        container.append(row);
+      });
+    }
+
+    function renderPendingPhotos() {
+      pendingGrid.replaceChildren();
+      const pendingCount = pendingPhotos.length + (pendingReplacement ? 1 : 0);
+      uploadPreview.classList.toggle('hidden', pendingCount === 0);
+      savePhotosButton.disabled = pendingCount === 0;
+
+      pendingPhotos.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl bg-white dark:bg-slate-800 p-2';
+        const image = document.createElement('img');
+        image.className = 'w-full h-28 object-cover rounded-lg';
+        image.src = item.previewUrl;
+        image.alt = item.caption;
+        const caption = document.createElement('input');
+        caption.value = item.caption;
+        caption.maxLength = 160;
+        caption.className = 'mt-2 w-full min-w-0 rounded-lg border border-emerald-100 dark:border-slate-600 bg-white dark:bg-slate-900 px-2 py-2 text-xs text-gray-800 dark:text-white';
+        caption.addEventListener('input', () => { item.caption = caption.value; });
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'mt-2 text-xs font-bold text-emerald-700 dark:text-emerald-300';
+        remove.textContent = 'Hapus dari pilihan';
+        remove.addEventListener('click', () => {
+          URL.revokeObjectURL(item.previewUrl);
+          pendingPhotos.splice(index, 1);
+          renderPendingPhotos();
+        });
+        card.append(image, caption, remove);
+        pendingGrid.append(card);
+      });
+
+      if (pendingReplacement) {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border-2 border-emerald-400 bg-white dark:bg-slate-800 p-2';
+        const image = document.createElement('img');
+        image.className = 'w-full h-28 object-cover rounded-lg';
+        image.src = pendingReplacement.previewUrl;
+        image.alt = `Preview pengganti ${pendingReplacement.file.name}`;
+        const label = document.createElement('p');
+        label.className = 'mt-2 text-xs font-bold text-emerald-700 dark:text-emerald-300';
+        label.textContent = `Pengganti: ${pendingReplacement.file.name}`;
+        const cancel = document.createElement('button');
+        cancel.type = 'button';
+        cancel.className = 'mt-2 text-xs font-bold text-emerald-700 dark:text-emerald-300';
+        cancel.textContent = 'Batalkan penggantian';
+        cancel.addEventListener('click', () => {
+          URL.revokeObjectURL(pendingReplacement.previewUrl);
+          pendingReplacement = null;
+          replacementTargetId = null;
+          renderPendingPhotos();
+        });
+        card.append(image, label, cancel);
+        pendingGrid.append(card);
+      }
+    }
+
+    async function persistAndRender() {
+      await writeAlbums();
+      renderAlbums();
+      if (selectedAlbumId) renderAlbumPhotos();
+      renderAlbumSelect();
+      renderManagePhotos();
+      setMessage(managerStatus, 'Perubahan berhasil disimpan di browser ini.', false);
+    }
+
+    async function saveAlbumDetails() {
+      const name = albumNameInput.value.trim();
+      if (!name) {
+        setMessage(managerStatus, 'Nama album tidak boleh kosong.', true);
+        albumNameInput.focus();
+        return;
+      }
+      if (!managerAlbumId || !getAlbum(managerAlbumId)) {
+        managerAlbumId = createId();
+        albums.push({ id: managerAlbumId, name, description: '', coverId: null, photos: [] });
+      }
+      const album = getAlbum(managerAlbumId);
+      album.name = name;
+      album.description = albumDescriptionInput.value.trim();
+      try {
+        await persistAndRender();
+      } catch (error) {
+        setMessage(managerStatus, `Album gagal disimpan: ${error.message || 'penyimpanan browser tidak tersedia.'}`, true);
+      }
+    }
+
+    async function movePhoto(index, offset) {
+      const album = getAlbum(managerAlbumId);
+      const target = index + offset;
+      if (!album || target < 0 || target >= album.photos.length) return;
+      [album.photos[index], album.photos[target]] = [album.photos[target], album.photos[index]];
+      try {
+        await persistAndRender();
+      } catch (error) {
+        setMessage(managerStatus, `Urutan foto gagal disimpan: ${error.message || 'penyimpanan tidak tersedia.'}`, true);
+      }
+    }
+
+    async function setAlbumCover(photoId) {
+      const album = getAlbum(managerAlbumId);
+      if (!album) return;
+      album.coverId = photoId;
+      try {
+        await persistAndRender();
+      } catch (error) {
+        setMessage(managerStatus, `Cover album gagal disimpan: ${error.message || 'penyimpanan tidak tersedia.'}`, true);
+      }
+    }
+
+    async function deletePhoto(photoId) {
+      const album = getAlbum(managerAlbumId);
+      if (!album) return;
+      album.photos = album.photos.filter(photo => photo.id !== photoId);
+      releasePhotoUrl(photoId);
+      if (album.coverId === photoId) album.coverId = album.photos[0] ? album.photos[0].id : null;
+      try {
+        await persistAndRender();
+      } catch (error) {
+        setMessage(managerStatus, `Foto gagal dihapus: ${error.message || 'penyimpanan tidak tersedia.'}`, true);
+      }
+    }
+
+    async function savePendingPhotos() {
+      if (!managerAlbumId || !getAlbum(managerAlbumId)) {
+        await saveAlbumDetails();
+        if (!managerAlbumId || !getAlbum(managerAlbumId)) return;
+      }
+      const album = getAlbum(managerAlbumId);
+      if (!album) return;
+
+      if (pendingReplacement) {
+        const photo = album.photos.find(item => item.id === replacementTargetId);
+        if (photo) {
+          releasePhotoUrl(photo.id);
+          photo.blob = pendingReplacement.file;
+          delete photo.src;
+        }
+        URL.revokeObjectURL(pendingReplacement.previewUrl);
+        pendingReplacement = null;
+        replacementTargetId = null;
+      }
+
+      pendingPhotos.forEach(item => {
+        album.photos.push({
+          id: createId(),
+          blob: item.file,
+          caption: item.caption.trim() || item.file.name
+        });
+        URL.revokeObjectURL(item.previewUrl);
+      });
+      pendingPhotos = [];
+      if (!album.coverId && album.photos[0]) album.coverId = album.photos[0].id;
+
+      try {
+        await persistAndRender();
+        renderPendingPhotos();
+        setMessage(managerStatus, 'Foto berhasil disimpan di browser ini.', false);
+      } catch (error) {
+        setMessage(managerStatus, `Foto gagal disimpan: ${error.message || 'ruang penyimpanan browser mungkin penuh.'}`, true);
+      }
+    }
+
+    function openManager() {
+      managerPreviousFocus = document.activeElement;
+      bodyWasLockedForManager = document.body.classList.contains('overflow-hidden');
+      manager.classList.remove('hidden');
+      manager.classList.add('flex');
+      manager.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('overflow-hidden');
+      renderAlbumSelect();
+      const album = getAlbum(managerAlbumId) || albums[0];
+      managerAlbumId = album ? album.id : null;
+      renderAlbumSelect();
+      if (album) {
+        albumNameInput.value = album.name;
+        albumDescriptionInput.value = album.description || '';
+      } else {
+        albumNameInput.value = '';
+        albumDescriptionInput.value = '';
+      }
+      renderManagePhotos();
+      setMessage(managerStatus, 'Album dan foto tersimpan hanya di browser ini; untuk dibagikan, unggah file ke hosting.', false);
+      document.getElementById('personalGalleryManagerClose').focus();
+    }
+
+    function closeManager() {
+      manager.classList.add('hidden');
+      manager.classList.remove('flex');
+      manager.setAttribute('aria-hidden', 'true');
+      if (!bodyWasLockedForManager) document.body.classList.remove('overflow-hidden');
+      if (managerPreviousFocus && typeof managerPreviousFocus.focus === 'function') managerPreviousFocus.focus();
+    }
+
+    function openLightbox(index, focusElement) {
+      const album = getAlbum(selectedAlbumId);
+      if (!album || album.photos.length === 0) return;
+      lightboxPreviousFocus = focusElement || document.activeElement;
+      bodyWasLockedForLightbox = document.body.classList.contains('overflow-hidden');
+      lightboxIndex = index;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('overflow-hidden');
+      renderLightboxPhoto();
+      document.getElementById('personalGalleryLightboxClose').focus();
+    }
+
+    function renderLightboxPhoto() {
+      const album = getAlbum(selectedAlbumId);
+      if (!album || album.photos.length === 0) return;
+      const photo = album.photos[lightboxIndex];
+      const image = document.getElementById('personalGalleryLightboxImage');
+      image.src = getPhotoUrl(photo);
+      image.alt = photo.caption || album.name;
+      document.getElementById('personalGalleryLightboxCaption').textContent = photo.caption || album.name;
+      document.getElementById('personalGalleryLightboxCounter').textContent = `${lightboxIndex + 1} / ${album.photos.length} · ${album.name}`;
+    }
+
+    function changeLightboxPhoto(direction) {
+      const album = getAlbum(selectedAlbumId);
+      if (!album || album.photos.length === 0) return;
+      lightboxIndex = (lightboxIndex + direction + album.photos.length) % album.photos.length;
+      renderLightboxPhoto();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      lightbox.setAttribute('aria-hidden', 'true');
+      if (!bodyWasLockedForLightbox) document.body.classList.remove('overflow-hidden');
+      if (lightboxPreviousFocus && typeof lightboxPreviousFocus.focus === 'function') lightboxPreviousFocus.focus();
+    }
+
+    document.getElementById('personalGalleryBack').addEventListener('click', showAlbumList);
+    document.getElementById('personalGalleryManage').addEventListener('click', openManager);
+    document.getElementById('personalGalleryManagerClose').addEventListener('click', closeManager);
+    manager.addEventListener('click', event => {
+      if (event.target === manager) closeManager();
+    });
+    albumSelect.addEventListener('change', () => {
+      managerAlbumId = albumSelect.value;
+      const album = getAlbum(managerAlbumId);
+      albumNameInput.value = album ? album.name : '';
+      albumDescriptionInput.value = album ? album.description || '' : '';
+      renderManagePhotos();
+      setMessage(managerStatus, '', false);
+    });
+    document.getElementById('personalGalleryNewAlbum').addEventListener('click', () => {
+      managerAlbumId = null;
+      albumSelect.value = '';
+      albumNameInput.value = '';
+      albumDescriptionInput.value = '';
+      renderManagePhotos();
+      setMessage(managerStatus, 'Isi nama dan deskripsi, lalu simpan album baru.', false);
+      albumNameInput.focus();
+    });
+    document.getElementById('personalGallerySaveAlbum').addEventListener('click', saveAlbumDetails);
+    fileInput.addEventListener('change', () => {
+      const files = Array.from(fileInput.files || []);
+      fileInput.value = '';
+      if (!files.length) return;
+      if (!managerAlbumId && !albumNameInput.value.trim()) {
+        setMessage(managerStatus, 'Buat atau pilih album dan isi namanya sebelum menambahkan foto.', true);
+        return;
+      }
+      files.forEach(file => {
+        if (!acceptedImageTypes.includes(file.type)) {
+          setMessage(managerStatus, `${file.name}: gunakan foto JPG, PNG, atau WebP.`, true);
+          return;
+        }
+        if (file.size > maximumImageSize) {
+          setMessage(managerStatus, `${file.name}: ukuran foto melebihi 15 MB.`, true);
+          return;
+        }
+        pendingPhotos.push({
+          file,
+          caption: file.name.replace(/\.[^.]+$/, ''),
+          previewUrl: URL.createObjectURL(file)
+        });
+      });
+      renderPendingPhotos();
+    });
+    replaceInput.addEventListener('change', () => {
+      const file = replaceInput.files && replaceInput.files[0];
+      replaceInput.value = '';
+      if (!file) return;
+      if (!acceptedImageTypes.includes(file.type) || file.size > maximumImageSize) {
+        setMessage(managerStatus, 'Pilih foto JPG, PNG, atau WebP dengan ukuran maksimal 15 MB.', true);
+        return;
+      }
+      if (pendingReplacement) URL.revokeObjectURL(pendingReplacement.previewUrl);
+      pendingReplacement = { file, previewUrl: URL.createObjectURL(file) };
+      renderPendingPhotos();
+      setMessage(managerStatus, 'Preview foto pengganti siap. Simpan untuk menerapkan perubahan.', false);
+    });
+    savePhotosButton.addEventListener('click', savePendingPhotos);
+    document.getElementById('personalGalleryLightboxClose').addEventListener('click', closeLightbox);
+    document.getElementById('personalGalleryLightboxPrevious').addEventListener('click', () => changeLightboxPhoto(-1));
+    document.getElementById('personalGalleryLightboxNext').addEventListener('click', () => changeLightboxPhoto(1));
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', event => {
+      if (!lightbox.classList.contains('hidden')) {
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowLeft') changeLightboxPhoto(-1);
+        if (event.key === 'ArrowRight') changeLightboxPhoto(1);
+      } else if (event.key === 'Escape' && !manager.classList.contains('hidden')) {
+        closeManager();
+      }
+    });
+
+    async function initializeGallery() {
+      try {
+        const storedAlbums = await readAlbums();
+        albums = Array.isArray(storedAlbums) ? storedAlbums : initialAlbums;
+        if (!Array.isArray(storedAlbums)) await writeAlbums();
+        setMessage(galleryStatus, 'Album dan unggahan lokal tersedia di browser ini.', false);
+      } catch (error) {
+        albums = initialAlbums;
+        setMessage(galleryStatus, `Penyimpanan album tidak tersedia: ${error.message || 'fitur browser dibatasi.'} Foto bawaan tetap dapat dilihat.`, true);
+      }
+      renderAlbums();
+    }
+
+    initializeGallery();
+  })();
+</script>
+</body>
+</html>
