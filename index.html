@@ -501,7 +501,7 @@ button, input, select, textarea { font: inherit; }
 
   #home .grid > div:last-child > .relative > .relative.z-10 {
     width: clamp(18rem, 34vw, 25rem);
-    height: clamp(18rem, 34vw, 25rem);
+    height: auto;
   }
 
   #about .max-w-6xl,
@@ -632,8 +632,8 @@ button, input, select, textarea { font: inherit; }
     }
 
     #home .grid > div:last-child > .relative > .relative.z-10 {
-      width: min(72vw, 21rem);
-      height: min(72vw, 21rem);
+      width: min(52vw, 14rem);
+      height: auto;
     }
 
     #home h1 {
@@ -710,7 +710,7 @@ button, input, select, textarea { font: inherit; }
   }
 
   #heroBackgroundVideo {
-    display: none;
+    display: block;
     position: absolute;
     inset: 0;
     z-index: 0;
@@ -719,10 +719,6 @@ button, input, select, textarea { font: inherit; }
     object-fit: cover;
     object-position: center 38%;
     pointer-events: none;
-  }
-
-  #home.has-background-video #heroBackgroundVideo {
-    display: block;
   }
 
   #home .hero-photo-frame {
@@ -760,11 +756,11 @@ button, input, select, textarea { font: inherit; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    #home.has-background-video #heroBackgroundVideo {
+    #heroBackgroundVideo {
       opacity: 0;
     }
 
-    #home.has-background-video .hero-video-overlay {
+    #home .hero-video-overlay {
       opacity: 1;
     }
   }
@@ -1098,17 +1094,17 @@ button, input, select, textarea { font: inherit; }
 
 <!-- 🌿 HERO / HOME SECTION -->
 <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
-  <video id="heroBackgroundVideo" src="hero-background.mp4" autoplay muted loop playsinline preload="none" poster="hero-background-poster.jpg" aria-hidden="true" tabindex="-1"></video>
+  <video id="heroBackgroundVideo" src="hero-background.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="hero-background-poster.jpg" aria-hidden="true" tabindex="-1"></video>
   <div class="hero-video-overlay" aria-hidden="true"></div>
   <!-- Elemen Dekoratif Background -->
   <div class="absolute top-20 left-10 w-64 h-64 bg-emerald-200/30 dark:bg-emerald-900/20 rounded-full blur-3xl animate-pulse"></div>
   <div class="absolute bottom-10 right-10 w-80 h-80 bg-emerald-300/20 dark:bg-emerald-800/10 rounded-full blur-3xl animate-bounce" style="animation-duration: 10s;"></div>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-    <div class="grid lg:grid-cols-2 gap-12 items-center">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
       
       <!-- Konten Teks -->
-      <div class="order-2 lg:order-1 fade-in-up">
+      <div class="order-1 lg:order-1 fade-in-up">
         <div class="inline-flex items-center space-x-2 bg-emerald-100 dark:bg-emerald-900/50 px-4 py-2 rounded-full text-emerald-700 dark:text-emerald-300 mb-6 border border-emerald-200 dark:border-emerald-800">
           <span class="relative flex h-3 w-3">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -1156,14 +1152,14 @@ button, input, select, textarea { font: inherit; }
       </div>
 
       <!-- Ilustrasi / Image Hero -->
-      <div class="order-1 lg:order-2 flex justify-center items-center fade-in-up" style="animation-delay: 0.3s;">
+      <div class="order-2 lg:order-2 flex justify-center items-center fade-in-up" style="animation-delay: 0.3s;">
         <div class="relative">
-          <div class="hero-photo-frame relative z-10 w-72 md:w-96 float">
+          <div class="hero-photo-frame relative z-10 w-48 sm:w-56 md:w-72 lg:w-96 float">
             <img src="3x4-transparent.png" alt="Wilda Rahma" class="block w-full h-auto object-contain">
           </div>
           
           <!-- Elemen Melayang -->
-          <div class="absolute -bottom-10 -left-10 z-20 bg-emerald-500 p-4 rounded-2xl shadow-xl text-white font-bold flex items-center gap-2 pointer-events-none">
+          <div class="relative z-20 w-fit mx-auto mt-4 bg-emerald-500 px-4 py-3 rounded-2xl shadow-xl text-white font-bold flex items-center gap-2 pointer-events-none md:absolute md:mx-0 md:mt-0 md:-bottom-10 md:-left-10 md:p-4">
             <i class="fas fa-graduation-cap"></i> Informatics Student
           </div>
           
@@ -2722,6 +2718,9 @@ function openGoogleMaps() {
   (() => {
     const hero = document.getElementById('home');
     const backgroundVideo = document.getElementById('heroBackgroundVideo');
+    backgroundVideo.muted = true;
+    backgroundVideo.defaultMuted = true;
+    backgroundVideo.playsInline = true;
     const modal = document.getElementById('heroVideoModal');
     const preview = document.getElementById('heroVideoPreview');
     const emptyPreview = document.getElementById('heroVideoEmpty');
@@ -2730,6 +2729,10 @@ function openGoogleMaps() {
     const applyButton = document.getElementById('heroVideoApply');
     const removeButton = document.getElementById('heroVideoRemove');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches) {
+      backgroundVideo.autoplay = false;
+      backgroundVideo.pause();
+    }
     const databaseName = 'wilda-portfolio-media';
     const objectStoreName = 'media';
     const videoKey = 'hero-background-video';
@@ -2906,6 +2909,13 @@ function openGoogleMaps() {
       publicVideoLoadError = false;
       if (!reducedMotion.matches) {
         hero.classList.add('has-background-video', 'hero-video-active');
+        playBackgroundVideo();
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !reducedMotion.matches && backgroundVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && backgroundVideo.paused) {
+        playBackgroundVideo();
       }
     });
 
