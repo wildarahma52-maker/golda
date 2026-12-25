@@ -844,25 +844,6 @@ button, input, select, textarea { font: inherit; }
 </head>
 
 <body class="relative" data-page="story">
-<script>
-(() => {
-  const ids = [
-    'personalGallery','galleryDots','galleryPrev','galleryNext','galleryCounter','contactForm',
-    'bioName','bioBirth','bioAddress','bioEducation','cvName','cvBirth','cvAddress','cvEducation',
-    'profilePhoto','photoUpload','routeForm','startLocation','userOrigin','modalFormLocation'
-  ];
-  ids.forEach(id => {
-    if (!document.getElementById(id)) {
-      const dummy = document.createElement(id === 'profilePhoto' || id === 'photoUpload' ? 'img' : 'div');
-      dummy.id = id;
-      dummy.style.display = 'none';
-      if (id.endsWith('Form') || id === 'contactForm') dummy.setAttribute('data-page-dummy', 'true');
-      document.body.insertBefore(dummy, document.body.firstChild);
-    }
-  });
-})();
-</script>
-
 <!-- 🌸 Toggle Mode Button -->
 <button id="modeToggle" class="fixed top-6 right-6 z-50 mode-toggle p-3 rounded-2xl shadow-2xl glow-emerald">
   <i class="fas fa-sun text-white text-xl dark:hidden"></i>
@@ -2070,6 +2051,24 @@ button, input, select, textarea { font: inherit; }
 </div>
 
 <!-- 🌸 SCRIPT -->
+<script>
+(() => {
+  const ids = [
+    'personalGallery','galleryDots','galleryPrev','galleryNext','galleryCounter','contactForm',
+    'bioName','bioBirth','bioAddress','bioEducation','cvName','cvBirth','cvAddress','cvEducation',
+    'profilePhoto','photoUpload','routeForm','startLocation','userOrigin','modalFormLocation'
+  ];
+  ids.forEach(id => {
+    if (!document.getElementById(id)) {
+      const dummy = document.createElement(id === 'profilePhoto' || id === 'photoUpload' ? 'img' : 'div');
+      dummy.id = id;
+      dummy.style.display = 'none';
+      if (id.endsWith('Form') || id === 'contactForm') dummy.setAttribute('data-page-dummy', 'true');
+      document.body.insertBefore(dummy, document.body.firstChild);
+    }
+  });
+})();
+</script>
 <script>
   // Mode Toggle
   const modeToggle = document.getElementById('modeToggle');
