@@ -1093,7 +1093,7 @@ button, input, select, textarea { font: inherit; }
 
 <!-- 🌿 HERO / HOME SECTION -->
 <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
-  <video id="heroBackgroundVideo" src="hero-background.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="hero-background-poster.jpg" aria-hidden="true" tabindex="-1"></video>
+  <video id="heroBackgroundVideo" data-src="hero-background.mp4" muted loop playsinline webkit-playsinline preload="none" poster="hero-background-poster.jpg" aria-hidden="true" tabindex="-1"></video>
   <div class="hero-video-overlay" aria-hidden="true"></div>
   <!-- Elemen Dekoratif Background -->
   <div class="absolute top-20 left-10 w-64 h-64 bg-emerald-200/30 dark:bg-emerald-900/20 rounded-full blur-3xl animate-pulse"></div>
@@ -1154,7 +1154,7 @@ button, input, select, textarea { font: inherit; }
       <div class="order-2 lg:order-2 flex justify-center items-center fade-in-up" style="animation-delay: 0.3s;">
         <div class="relative">
           <div class="hero-photo-frame relative z-10 w-48 sm:w-56 md:w-72 lg:w-96 float">
-            <img src="3x4-transparent.png" alt="Wilda Rahma" class="block w-full h-auto object-contain">
+            <img src="3x4-transparent.png" alt="Wilda Rahma" class="block w-full h-auto object-contain" decoding="async" fetchpriority="high">
           </div>
           
           <!-- Elemen Melayang -->
@@ -1174,7 +1174,7 @@ button, input, select, textarea { font: inherit; }
     <div class="col-span-12 lg:col-span-5 home-reveal">
       <div class="relative max-w-md mx-auto lg:mx-0">
         <div class="absolute -inset-4 rounded-[3rem] bg-gradient-to-br from-emerald-300/40 to-pink-300/35 blur-2xl"></div>
-        <img src="https://i.pinimg.com/736x/5e/17/08/5e17087c3c06eeb40baa5052c11e1036.jpg" alt="Wilda Rahma" loading="lazy" class="relative w-full h-[25rem] md:h-[32rem] object-cover rounded-[2.5rem] border-8 border-white dark:border-slate-700 shadow-2xl">
+        <img src="https://i.pinimg.com/736x/5e/17/08/5e17087c3c06eeb40baa5052c11e1036.jpg" alt="Wilda Rahma" loading="lazy" class="relative w-full h-[25rem] md:h-[32rem] object-cover rounded-[2.5rem] border-8 border-white dark:border-slate-700 shadow-2xl" decoding="async">
         <div class="absolute -bottom-5 right-4 md:-right-5 rounded-2xl bg-white/90 dark:bg-slate-700/95 px-5 py-4 shadow-xl border border-emerald-100 dark:border-slate-600">
           <p class="text-xs font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-300">Based in</p>
           <p class="font-bold text-gray-900 dark:text-white mt-1">Sigli, Aceh</p>
@@ -1267,7 +1267,7 @@ button, input, select, textarea { font: inherit; }
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
       <article class="home-project-card home-reveal overflow-hidden rounded-3xl bg-white dark:bg-slate-800 border border-emerald-100 dark:border-slate-700 shadow-md">
         <a href="https://daskiagotik2-ux.github.io/trevel/" target="_blank" rel="noopener noreferrer" class="block overflow-hidden">
-          <img src="https://i1-c.pinimg.com/1200x/af/d8/54/afd854b830730184efc2511ba46ac8d5.jpg" alt="Preview project Travel Korea" loading="lazy" class="home-project-image w-full object-cover transition-transform duration-500 hover:scale-105">
+          <img src="https://i1-c.pinimg.com/1200x/af/d8/54/afd854b830730184efc2511ba46ac8d5.jpg" alt="Preview project Travel Korea" loading="lazy" class="home-project-image w-full object-cover transition-transform duration-500 hover:scale-105" decoding="async">
         </a>
         <div class="p-6">
           <p class="text-xs font-bold uppercase tracking-widest text-emerald-600">Web Application</p>
@@ -1277,7 +1277,7 @@ button, input, select, textarea { font: inherit; }
       </article>
       <article class="home-project-card home-reveal overflow-hidden rounded-3xl bg-white dark:bg-slate-800 border border-emerald-100 dark:border-slate-700 shadow-md" style="transition-delay: 80ms">
         <a href="https://wildarahma52-maker.github.io/_proyekMegaAceh/" target="_blank" rel="noopener noreferrer" class="block overflow-hidden">
-          <img src="https://i1-c.pinimg.com/1200x/93/0b/ef/930befe4b46589caa831e809d6d9bb8c.jpg" alt="Preview project Perbaikan Jalan Jabal Ghafur ACEH" loading="lazy" class="home-project-image w-full object-cover transition-transform duration-500 hover:scale-105">
+          <img src="https://i1-c.pinimg.com/1200x/93/0b/ef/930befe4b46589caa831e809d6d9bb8c.jpg" alt="Preview project Perbaikan Jalan Jabal Ghafur ACEH" loading="lazy" class="home-project-image w-full object-cover transition-transform duration-500 hover:scale-105" decoding="async">
         </a>
         <div class="p-6">
           <p class="text-xs font-bold uppercase tracking-widest text-emerald-600">UI/UX Design</p>
@@ -1287,7 +1287,7 @@ button, input, select, textarea { font: inherit; }
       </article>
       <article class="home-project-card home-reveal overflow-hidden rounded-3xl bg-white dark:bg-slate-800 border border-emerald-100 dark:border-slate-700 shadow-md md:col-span-2 lg:col-span-1" style="transition-delay: 160ms">
         <a href="https://daskiagotik2-ux.github.io/trevel/" target="_blank" rel="noopener noreferrer" class="block overflow-hidden">
-          <img src="https://i.pinimg.com/736x/a0/bd/07/a0bd079166e18140b785b97dbf43a04d.jpg" alt="Preview project Protopolio Pribadi" loading="lazy" class="home-project-image w-full object-cover transition-transform duration-500 hover:scale-105">
+          <img src="https://i.pinimg.com/736x/a0/bd/07/a0bd079166e18140b785b97dbf43a04d.jpg" alt="Preview project Protopolio Pribadi" loading="lazy" class="home-project-image w-full object-cover transition-transform duration-500 hover:scale-105" decoding="async">
         </a>
         <div class="p-6">
           <p class="text-xs font-bold uppercase tracking-widest text-emerald-600">Portfolio Site</p>
@@ -1312,16 +1312,16 @@ button, input, select, textarea { font: inherit; }
       </div>
       <div class="home-gallery-grid home-reveal" aria-label="Preview foto personal">
         <button type="button" class="home-gallery-item" data-home-photo="0" aria-label="Lihat potret Wilda Rahma">
-          <img src="3x4.png" alt="Potret Wilda Rahma" loading="lazy">
+          <img src="3x4.png" alt="Potret Wilda Rahma" loading="lazy" decoding="async">
         </button>
         <button type="button" class="home-gallery-item" data-home-photo="1" aria-label="Lihat momen aktivitas belajar">
-          <img src="https://i.pinimg.com/736x/e6/c0/20/e6c020a521915501bea4c6d2389392f4.jpg" alt="Aktivitas belajar" loading="lazy">
+          <img src="https://i.pinimg.com/736x/e6/c0/20/e6c020a521915501bea4c6d2389392f4.jpg" alt="Aktivitas belajar" loading="lazy" decoding="async">
         </button>
         <button type="button" class="home-gallery-item" data-home-photo="2" aria-label="Lihat momen pribadi">
-          <img src="https://i.pinimg.com/736x/dc/8a/4b/dc8a4b14c4d043397bb3ca817e70ce50.jpg" alt="Momen pribadi" loading="lazy">
+          <img src="https://i.pinimg.com/736x/dc/8a/4b/dc8a4b14c4d043397bb3ca817e70ce50.jpg" alt="Momen pribadi" loading="lazy" decoding="async">
         </button>
         <button type="button" class="home-gallery-item" data-home-photo="3" aria-label="Lihat workspace dan proses desain">
-          <img src="https://i.pinimg.com/736x/c4/29/36/c429364c671817d8742518d56ad6bdc5.jpg" alt="Workspace dan proses desain" loading="lazy">
+          <img src="https://i.pinimg.com/736x/c4/29/36/c429364c671817d8742518d56ad6bdc5.jpg" alt="Workspace dan proses desain" loading="lazy" decoding="async">
         </button>
       </div>
     </div>
@@ -1376,7 +1376,7 @@ button, input, select, textarea { font: inherit; }
 <div id="homeGalleryLightbox" class="fixed inset-0 z-[190] hidden items-center justify-center bg-black/90 p-4" aria-hidden="true">
   <div class="relative flex w-full max-w-5xl flex-col items-center" role="dialog" aria-modal="true" aria-label="Foto personal">
     <button type="button" id="homeGalleryLightboxClose" aria-label="Tutup foto" class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/15 text-white text-xl hover:bg-white/25"><i class="fas fa-times" aria-hidden="true"></i></button>
-    <img id="homeGalleryLightboxImage" src="" alt="" class="max-w-[88vw] max-h-[78vh] object-contain rounded-xl">
+    <img id="homeGalleryLightboxImage" src="" alt="" class="max-w-[88vw] max-h-[78vh] object-contain rounded-xl" loading="lazy" decoding="async">
     <p id="homeGalleryLightboxCaption" class="mt-4 text-center text-white font-semibold"></p>
   </div>
 </div>
@@ -1400,7 +1400,7 @@ button, input, select, textarea { font: inherit; }
       <div class="relative fade-in-up">
         <div class="absolute -inset-4 bg-gradient-to-tr from-emerald-400 to-pink-400 rounded-[3rem] blur-2xl opacity-25"></div>
         <div class="relative overflow-hidden rounded-[3rem] border-4 border-white dark:border-slate-600 shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-700">
-          <img src="https://i.pinimg.com/736x/5e/17/08/5e17087c3c06eeb40baa5052c11e1036.jpg" alt="Wilda Rahma" class="w-full h-[28rem] object-cover">
+          <img src="https://i.pinimg.com/736x/5e/17/08/5e17087c3c06eeb40baa5052c11e1036.jpg" alt="Wilda Rahma" class="w-full h-[28rem] object-cover" loading="lazy" decoding="async">
         </div>
         <div class="absolute -bottom-7 -right-4 md:right-8 bg-white/80 dark:bg-slate-700/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white dark:border-slate-600 animate-bounce" style="animation-duration: 5s;">
           <p class="text-xs font-black text-emerald-600">01 — Curious</p><p class="text-sm font-bold text-gray-800 dark:text-white">Always Learning</p>
@@ -1482,19 +1482,19 @@ button, input, select, textarea { font: inherit; }
     </div>
     <div class="gallery-stage fade-in-up" id="personalGallery" tabindex="0" aria-label="Galeri cerita pribadi">
       <article class="gallery-slide active" data-slide="0">
-        <div class="gallery-visual"><img src="https://i.pinimg.com/736x/dc/8a/4b/dc8a4b14c4d043397bb3ca817e70ce50.jpg" alt="Wilda Rahma dalam aktivitas pribadi"></div>
+        <div class="gallery-visual"><img src="https://i.pinimg.com/736x/dc/8a/4b/dc8a4b14c4d043397bb3ca817e70ce50.jpg" alt="Wilda Rahma dalam aktivitas pribadi" loading="lazy" decoding="async"></div>
         <div class="gallery-content"><span class="gallery-kicker">01 · Tentang Saya</span><h4>Pribadi yang selalu ingin berkembang</h4><p>Saya Wilda Rahma, mahasiswi Teknik Informatika yang menikmati proses belajar, mencoba hal baru, dan mencari cara sederhana untuk membuat teknologi terasa lebih dekat.</p><span class="gallery-note"><i class="fas fa-heart"></i> Membawa rasa ingin tahu ke setiap langkah</span></div>
       </article>
       <article class="gallery-slide" data-slide="1">
-        <div class="gallery-visual"><img src="https://i.pinimg.com/736x/e6/c0/20/e6c020a521915501bea4c6d2389392f4.jpg" alt="Aktivitas belajar coding"></div>
+        <div class="gallery-visual"><img src="https://i.pinimg.com/736x/e6/c0/20/e6c020a521915501bea4c6d2389392f4.jpg" alt="Aktivitas belajar coding" loading="lazy" decoding="async"></div>
         <div class="gallery-content"><span class="gallery-kicker">02 · Aktivitas Belajar</span><h4>Menikmati proses dari baris kode</h4><p>Di balik sebuah website ada banyak percobaan, perbaikan, dan rasa penasaran. Saya senang mempelajari front-end, logika program, dan cara membuat pengalaman yang nyaman.</p><span class="gallery-note"><i class="fas fa-code"></i> Belajar sedikit demi sedikit, setiap hari</span></div>
       </article>
       <article class="gallery-slide" data-slide="2">
-        <div class="gallery-visual"><img src="https://i.pinimg.com/736x/c4/29/36/c429364c671817d8742518d56ad6bdc5.jpg" alt="Workspace dan proses desain"></div>
+        <div class="gallery-visual"><img src="https://i.pinimg.com/736x/c4/29/36/c429364c671817d8742518d56ad6bdc5.jpg" alt="Workspace dan proses desain" loading="lazy" decoding="async"></div>
         <div class="gallery-content"><span class="gallery-kicker">03 · Kreativitas</span><h4>Mencari keseimbangan antara fungsi dan rasa</h4><p>Saya percaya desain yang baik bukan hanya terlihat cantik. Ia juga harus membantu orang memahami informasi, menemukan arah, dan merasa nyaman saat berinteraksi.</p><span class="gallery-note"><i class="fas fa-pen-ruler"></i> Merancang dengan perhatian pada detail</span></div>
       </article>
       <article class="gallery-slide" data-slide="3">
-        <div class="gallery-visual"><img src="https://i.pinimg.com/736x/41/89/c0/4189c0b5044e2b38f05c1911d477d5cb.jpg" alt="Karya digital dan eksplorasi visual"></div>
+        <div class="gallery-visual"><img src="https://i.pinimg.com/736x/41/89/c0/4189c0b5044e2b38f05c1911d477d5cb.jpg" alt="Karya digital dan eksplorasi visual" loading="lazy" decoding="async"></div>
         <div class="gallery-content"><span class="gallery-kicker">04 · Jejak Karya</span><h4>Setiap project menyimpan cerita</h4><p>Project yang saya kerjakan menjadi ruang untuk menguji ide, memahami kebutuhan pengguna, dan mengubah tantangan menjadi pengalaman yang bisa dibagikan.</p><span class="gallery-note"><i class="fas fa-rocket"></i> Siap melangkah ke tantangan berikutnya</span></div>
       </article>
     </div>
@@ -1603,7 +1603,7 @@ button, input, select, textarea { font: inherit; }
     <button type="button" id="personalGalleryLightboxPrevious" aria-label="Foto sebelumnya" class="absolute left-0 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors">
       <i class="fas fa-chevron-left" aria-hidden="true"></i>
     </button>
-    <img id="personalGalleryLightboxImage" class="personal-gallery-lightbox-image max-w-[88vw] sm:max-w-[80vw] rounded-xl" alt="">
+    <img id="personalGalleryLightboxImage" class="personal-gallery-lightbox-image max-w-[88vw] sm:max-w-[80vw] rounded-xl" alt="" loading="lazy" decoding="async">
     <button type="button" id="personalGalleryLightboxNext" aria-label="Foto berikutnya" class="absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors">
       <i class="fas fa-chevron-right" aria-hidden="true"></i>
     </button>
@@ -1743,7 +1743,7 @@ button, input, select, textarea { font: inherit; }
           <div class="relative">
             <div class="absolute -inset-4 bg-gradient-to-tr from-emerald-400 to-pink-400 rounded-[3rem] blur-xl opacity-30 group-hover:opacity-60 transition duration-1000"></div>
             <div class="relative w-64 h-80 rounded-[2.5rem] overflow-hidden border-4 border-white dark:border-slate-500 shadow-2xl rotate-2 group-hover:rotate-0 transition-transform duration-700">
-              <img id="profilePhoto" src="https://i.pinimg.com/736x/f3/33/73/f33373040da49fa6ad4e15373f99f309.jpg" alt="Wilda Rahma" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+              <img id="profilePhoto" src="https://i.pinimg.com/736x/f3/33/73/f33373040da49fa6ad4e15373f99f309.jpg" alt="Wilda Rahma" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async">
             </div>
           </div>
           
@@ -1839,7 +1839,7 @@ button, input, select, textarea { font: inherit; }
                     <!-- GitHub Card -->
                     <div class="p-4 bg-emerald-50/50 rounded-3xl border border-emerald-100 flex items-center justify-between">
                         <div class="flex items-center gap-4">
-                            <img src="https://i1-c.pinimg.com/736x/0f/3c/ab/0f3cab1707fab2d11e7ce7842d48ad79.jpg" class="w-12 h-12 rounded-full border-2 border-white shadow-sm">
+                            <img src="https://i1-c.pinimg.com/736x/0f/3c/ab/0f3cab1707fab2d11e7ce7842d48ad79.jpg" class="w-12 h-12 rounded-full border-2 border-white shadow-sm" loading="lazy" decoding="async">
                             <div>
                                 <p class="text-[10px] font-bold text-emerald-600 uppercase">Developer Profile</p>
                                 <p class="font-bold text-gray-700">github.com/wildarahma</p>
@@ -1852,7 +1852,7 @@ button, input, select, textarea { font: inherit; }
                     <!-- Instagram Card -->
                     <div class="p-4 bg-emerald-50/50 rounded-3xl border border-emerald-100 flex items-center justify-between">
                         <div class="flex items-center gap-4">
-                            <img src="https://i1-c.pinimg.com/736x/8f/94/c6/8f94c616ec0a60bafb4de4e0260719da.jpg" class="w-12 h-12 rounded-full border-2 border-white shadow-sm">
+                            <img src="https://i1-c.pinimg.com/736x/8f/94/c6/8f94c616ec0a60bafb4de4e0260719da.jpg" class="w-12 h-12 rounded-full border-2 border-white shadow-sm" loading="lazy" decoding="async">
                             <div>
                                 <p class="text-[10px] font-bold text-emerald-600 uppercase">Social Lifestyle</p>
                                 <p class="font-bold text-gray-700">@wildarahma</p>
@@ -1918,7 +1918,7 @@ button, input, select, textarea { font: inherit; }
           <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
             🌸
           </div>
-          <img src="https://i1-c.pinimg.com/1200x/af/d8/54/afd854b830730184efc2511ba46ac8d5.jpg" alt="Project 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <img src="https://i1-c.pinimg.com/1200x/af/d8/54/afd854b830730184efc2511ba46ac8d5.jpg" alt="Project 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async">
           <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
             <a href="https://daskiagotik2-ux.github.io/trevel/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
           </div>
@@ -1936,7 +1936,7 @@ button, input, select, textarea { font: inherit; }
           <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
             🌷
           </div>
-          <img src="https://i1-c.pinimg.com/1200x/93/0b/ef/930befe4b46589caa831e809d6d9bb8c.jpg" alt="Project 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <img src="https://i1-c.pinimg.com/1200x/93/0b/ef/930befe4b46589caa831e809d6d9bb8c.jpg" alt="Project 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async">
           <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
             <a href="https://wildarahma52-maker.github.io/_proyekMegaAceh/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
           </div>
@@ -1954,7 +1954,7 @@ button, input, select, textarea { font: inherit; }
           <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
             🌼
           </div>
-          <img src="https://i.pinimg.com/736x/a0/bd/07/a0bd079166e18140b785b97dbf43a04d.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <img src="https://i.pinimg.com/736x/a0/bd/07/a0bd079166e18140b785b97dbf43a04d.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async">
           <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
             <a href="https://daskiagotik2-ux.github.io/trevel/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
           </div>
@@ -1972,7 +1972,7 @@ button, input, select, textarea { font: inherit; }
           <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
             🦢
           </div>
-          <img src="https://i.pinimg.com/736x/a1/3c/44/a13c44e347c97f412009238aa65ed98f.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <img src="https://i.pinimg.com/736x/a1/3c/44/a13c44e347c97f412009238aa65ed98f.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async">
           <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
             <a href="https://presensi.42web.io/index.php" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
           </div>
@@ -1988,9 +1988,9 @@ button, input, select, textarea { font: inherit; }
       <div class="group relative bg-white dark:bg-slate-800 rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 fade-in-up" style="animation-delay: 0.4s;">
         <div class="relative h-64 overflow-hidden">
           <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
-            <img src="sehat-ai-logo.png" alt="Logo SehatAi" class="w-10 h-10 object-contain">
+            <img src="sehat-ai-logo.png" alt="Logo SehatAi" class="w-10 h-10 object-contain" loading="lazy" decoding="async">
           </div>
-          <img src="sehat-ai-logo.png" alt="Logo SehatAi" class="w-full h-full object-contain bg-white p-10 transition-transform duration-700 group-hover:scale-110">
+          <img src="sehat-ai-logo.png" alt="Logo SehatAi" class="w-full h-full object-contain bg-white p-10 transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async">
           <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
             <a href="https://youwaras.rf.gd/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
           </div>
@@ -2009,7 +2009,7 @@ button, input, select, textarea { font: inherit; }
           <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
             🏵️
           </div>
-          <img src="https://i.pinimg.com/736x/5e/23/6b/5e236b19cc9313aa4a44c291aaf347ec.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <img src="https://i.pinimg.com/736x/5e/23/6b/5e236b19cc9313aa4a44c291aaf347ec.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async">
           <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
             <a href="https://wilda.free.nf/?i=1" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
           </div>
@@ -2027,7 +2027,7 @@ button, input, select, textarea { font: inherit; }
           <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
             💻
           </div>
-          <img src="https://i.pinimg.com/736x/68/fe/74/68fe7436c8ace58369f6c13fbd9d0d4d.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <img src="https://i.pinimg.com/736x/68/fe/74/68fe7436c8ace58369f6c13fbd9d0d4d.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async">
           <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
             <a href="https://wokwi.com/projects/461886487004599297" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
           </div>
@@ -2044,7 +2044,7 @@ button, input, select, textarea { font: inherit; }
           <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
             🦀
           </div>
-          <img src="https://i.pinimg.com/736x/1a/d7/3b/1ad73b4da422b21548866d5943624513.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <img src="https://i.pinimg.com/736x/1a/d7/3b/1ad73b4da422b21548866d5943624513.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async">
           <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
             <a href="https://wokwi.com/projects/461560521385657345" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
           </div>
@@ -2063,7 +2063,7 @@ button, input, select, textarea { font: inherit; }
           <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
             ♣️
           </div>
-          <img src="https://i.pinimg.com/736x/be/9e/9a/be9e9ac7ad4948f12d5461b4c9f9ed16.jpg" alt="Project 9" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <img src="https://i.pinimg.com/736x/be/9e/9a/be9e9ac7ad4948f12d5461b4c9f9ed16.jpg" alt="Project 9" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async">
           <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
             <a href="https://wokwi.com/projects/474412924999493633" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
           </div>
@@ -2080,7 +2080,7 @@ button, input, select, textarea { font: inherit; }
           <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
             🎉
           </div>
-          <img src="https://i.pinimg.com/736x/58/f9/5c/58f95cc61701722e0d78f3229a504797.jpg" alt="Project 10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <img src="https://i.pinimg.com/736x/58/f9/5c/58f95cc61701722e0d78f3229a504797.jpg" alt="Project 10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async">
           <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
             <a href="https://wildarahmaarahmaa-web.github.io/ijah/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
           </div>
@@ -2097,7 +2097,7 @@ button, input, select, textarea { font: inherit; }
           <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
             🎉
           </div>
-          <img src="https://i.pinimg.com/736x/b7/f5/06/b7f506ea24d816ecefadb5c0173470f1.jpg" alt="Project 10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <img src="https://i.pinimg.com/736x/b7/f5/06/b7f506ea24d816ecefadb5c0173470f1.jpg" alt="Project 10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async">
           <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
             <a href="https://laravel-512ad.wasmer.app/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
           </div>
@@ -2114,7 +2114,7 @@ button, input, select, textarea { font: inherit; }
           <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
             🎉
           </div>
-          <img src="https://i.pinimg.com/736x/7c/ca/c7/7ccac73f963a02a31d32e7a075c0ed4d.jpg" alt="Project 10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <img src="https://i.pinimg.com/736x/7c/ca/c7/7ccac73f963a02a31d32e7a075c0ed4d.jpg" alt="Project 10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async">
           <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
             <a href="https://warungaceh.free.je/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
           </div>
@@ -2131,7 +2131,7 @@ button, input, select, textarea { font: inherit; }
           <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
             🎉
           </div>
-          <img src="https://i.pinimg.com/736x/58/f9/5c/58f95cc61701722e0d78f3229a504797.jpg" alt="Project 10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <img src="https://i.pinimg.com/736x/58/f9/5c/58f95cc61701722e0d78f3229a504797.jpg" alt="Project 10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async">
           <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
             <a href="https://wildarahmaarahmaa-web.github.io/ijah/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
           </div>
@@ -2148,7 +2148,7 @@ button, input, select, textarea { font: inherit; }
           <div class="absolute top-4 right-4 z-20 bg-white/80 dark:bg-slate-700/80 p-2 rounded-full shadow-md group-hover:rotate-180 transition-transform duration-700">
             🎉
           </div>
-          <img src="https://i.pinimg.com/736x/fc/1a/a9/fc1aa9007ae74a1d2d7a160e4ede5863.jpg" alt="Project 10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          <img src="https://i.pinimg.com/736x/fc/1a/a9/fc1aa9007ae74a1d2d7a160e4ede5863.jpg" alt="Project 10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async">
           <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8">
             <a href="https://kriyaaceh.free.je/" class="px-6 py-3 bg-white text-emerald-700 dark:bg-slate-700 dark:text-emerald-300 font-bold rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-600 transition-all shadow-lg font-bold rounded-xl transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500" target="_blank">Live Demo</a>
           </div>
@@ -2753,7 +2753,7 @@ function openGoogleMaps() {
     const databaseName = 'wilda-portfolio-media';
     const objectStoreName = 'media';
     const videoKey = 'hero-background-video';
-    const publicVideoUrl = 'hero-background.mp4';
+    const publicVideoUrl = backgroundVideo.dataset.src || 'hero-background.mp4';
     const allowedMimeTypes = ['video/mp4', 'video/webm'];
     const maxVideoSize = 50 * 1024 * 1024;
     let savedVideoRecord = null;
@@ -2965,6 +2965,25 @@ function openGoogleMaps() {
 
     const videoReady = restoreSavedVideo();
 
+    function loadPublicBackgroundVideo() {
+      if (reducedMotion.matches) return;
+      if (savedVideoRecord && savedVideoRecord.blob instanceof Blob && !savedVideoTooLarge) return;
+      if (!backgroundVideo.hasAttribute('src')) {
+        backgroundVideo.src = publicVideoUrl;
+        backgroundVideo.load();
+      }
+      playBackgroundVideo();
+    }
+
+    const startPublicVideoAfterPageLoad = () => {
+      videoReady.then(loadPublicBackgroundVideo);
+    };
+    if (document.readyState === 'complete') {
+      window.setTimeout(startPublicVideoAfterPageLoad, 0);
+    } else {
+      window.addEventListener('load', startPublicVideoAfterPageLoad, { once: true });
+    }
+
     function openModal() {
       previousFocus = document.activeElement;
       bodyWasLocked = document.body.classList.contains('overflow-hidden');
@@ -3010,12 +3029,12 @@ function openGoogleMaps() {
     }
 
     const handleMotionPreferenceChange = event => {
-      if (!hero.classList.contains('has-background-video')) return;
       if (event.matches) {
         backgroundVideo.autoplay = false;
         backgroundVideo.pause();
         hero.classList.remove('has-background-video', 'hero-video-active');
       } else {
+        loadPublicBackgroundVideo();
         if (backgroundVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
           hero.classList.add('has-background-video', 'hero-video-active');
         }
