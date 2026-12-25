@@ -2456,22 +2456,6 @@ button, input, select, textarea { font: inherit; }
   closeMenuBtn.addEventListener('click', toggleMenu);
   menuOverlay.addEventListener('click', toggleMenu);
 
-  // Buka showcase hanya saat pengguna memilih menu Portfolio.
-  const portfolioSection = document.getElementById('portfolio');
-
-  function openPortfolio(event) {
-    event.preventDefault();
-    portfolioSection.classList.add('portfolio-open');
-    portfolioSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  document.querySelectorAll('a[href="portfolio.html"]').forEach(link => {
-    link.addEventListener('click', openPortfolio);
-  });
-  if (window.location.hash === '#portfolio') {
-    portfolioSection.classList.add('portfolio-open');
-  }
-
   // Tutup menu otomatis saat klik link di mobile
   mobileLinks.forEach(link => {
     link.addEventListener('click', toggleMenu);
